@@ -52,9 +52,9 @@ def save_model_artifact(model, model_name: str, config: dict, category_levels: d
     else:
         # LightGBM's native writer can fail on Windows paths containing
         # non-ASCII characters. Serialize to text in memory, then let Python
-        # open the Unicode path.
+        # open the Unicode path with LF newlines so Booster(model_file=...) parses cleanly.
         model_text = model.booster_.model_to_string()
-        (folder / "model.txt").write_text(model_text, encoding="utf-8")
+        (folder / "model.txt").write_text(model_text, encoding="utf-8", newline="\n")
     metadata = {
         "model": model_name,
         "target_transform": config["target_transform"],

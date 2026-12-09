@@ -1,6 +1,7 @@
 """Calendar and store-scoped holiday features; no sales-derived features."""
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 
@@ -10,6 +11,45 @@ HOLIDAY_COLUMNS = [
     "is_additional_day", "is_work_day", "is_event",
     "is_transferred_original",
 ]
+
+
+def rich_calendar_features(dates: pd.Series) -> pd.DataFrame:
+    """Payday-distance, cyclical annual/weekly, New Year and earthquake flags."""
+    frame = pd.DataFrame({"date": pd.to_datetime(dates).drop_duplicates()})
+    frame = frame.sort_values("date").reset_index(drop=True)
+    dt = frame["date"].dt
+    day = dt.day.to_numpy(dtype="int16")
+    month = dt.month.to_numpy(dtype="int16")
+    dayofweek = dt.dayofweek.to_numpy(dtype="int16")
+    dayofyear = dt.dayofyear.to_numpy(dtype="int16")
+    days_in_month = dt.days_in_month.to_numpy(dtype="int16")
+    is_month_end = dt.is_month_end.to_numpy(dtype=bool)
+    is_payday = (day == 15) | is_month_end
+
+    days_since_payday = np.where(
+        is_payday, 0, np.where(day > 15, day - 15, day),
+    ).astype("int8")
+    days_to_payday = np.where(
+        is_payday, 0, np.where(day < 15, 15 - day, days_in_month - day),
+    ).astype("int8")
+
+    frame["days_in_month"] = days_in_month.astype("int8")
+    frame["is_month_start"] = day == 1
+    frame["is_month_end"] = is_month_end
+    frame["days_since_payday"] = days_since_payday
+    frame["days_to_payday"] = days_to_payday
+    frame["is_post_payday_1_2"] = (days_since_payday >= 1) & (days_since_payday <= 2)
+    frame["dayofyear"] = dayofyear
+    frame["weekofyear"] = dt.isocalendar().week.to_numpy(dtype="int8")
+    doy_angle = 2.0 * np.pi * dayofyear / 365.25
+    dow_angle = 2.0 * np.pi * dayofweek / 7.0
+    frame["doy_sin"] = np.sin(doy_angle)
+    frame["doy_cos"] = np.cos(doy_angle)
+    frame["dow_sin"] = np.sin(dow_angle)
+    frame["dow_cos"] = np.cos(dow_angle)
+    frame["is_new_year_day"] = (month == 1) & (day == 1)
+    frame["is_earthquake_window"] = frame["date"].between("2016-04-16", "2016-05-16")
+    return frame
 
 
 def calendar_features(dates: pd.Series) -> pd.DataFrame:
