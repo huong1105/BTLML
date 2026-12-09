@@ -3,6 +3,7 @@ venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+catboost_info/
 .vscode/
 .idea/
 .DS_Store
@@ -31,4 +32,3 @@ kaggle.json
 !/outputs/baseline/.gitkeep
 /outputs/models/*
 !/outputs/models/.gitkeep
-configs/*.json
