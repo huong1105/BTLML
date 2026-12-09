@@ -1,0 +1,4544 @@
+{
+  "xgboost_global": [
+    {
+      "feature": "deseason_eb_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.44257114957777094,
+      "shap_share_pct": 15.4473305804251,
+      "gain_share_pct": 31.71513297837965,
+      "mean_signed_shap": 0.013630137000958718
+    },
+    {
+      "feature": "deseason_eb_ewm_7d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.4261374868570756,
+      "shap_share_pct": 14.873736434182225,
+      "gain_share_pct": 22.470314628286513,
+      "mean_signed_shap": -0.047740453009154735
+    },
+    {
+      "feature": "deseason_ewm_3d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.3751130118515751,
+      "shap_share_pct": 13.092798083694246,
+      "gain_share_pct": 18.031346018176382,
+      "mean_signed_shap": -0.05343716247967355
+    },
+    {
+      "feature": "deseason_ewm_7d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.15856274318957903,
+      "shap_share_pct": 5.534412069393285,
+      "gain_share_pct": 12.66055045637502,
+      "mean_signed_shap": -0.030714737961528432
+    },
+    {
+      "feature": "deseason_eb_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.13543385619213086,
+      "shap_share_pct": 4.727130429485813,
+      "gain_share_pct": 7.638684493474208,
+      "mean_signed_shap": 0.0011458155162342451
+    },
+    {
+      "feature": "promo_rolling_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.11295675247883086,
+      "shap_share_pct": 3.9425983788062835,
+      "gain_share_pct": 0.07741020586398174,
+      "mean_signed_shap": 0.08967355756260142
+    },
+    {
+      "feature": "promo_horizon_mean_16",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0962119560271168,
+      "shap_share_pct": 3.358144542313937,
+      "gain_share_pct": 0.08007120917190028,
+      "mean_signed_shap": 0.08003676392839802
+    },
+    {
+      "feature": "deseason_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.048711003152269026,
+      "shap_share_pct": 1.700189832335656,
+      "gain_share_pct": 2.793701200413318,
+      "mean_signed_shap": -0.018031057917395964
+    },
+    {
+      "feature": "promo_regime_level_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.04791120276963858,
+      "shap_share_pct": 1.6722739121031016,
+      "gain_share_pct": 0.1102834685808421,
+      "mean_signed_shap": 0.021828721806920175
+    },
+    {
+      "feature": "family",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.043722960522325084,
+      "shap_share_pct": 1.5260891402152874,
+      "gain_share_pct": 0.010462891464464476,
+      "mean_signed_shap": 0.0028443429325506957
+    },
+    {
+      "feature": "sales_log1p_mean_5",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.03612527748295744,
+      "shap_share_pct": 1.260902578311353,
+      "gain_share_pct": 0.030642319017051944,
+      "mean_signed_shap": -0.023191028664220213
+    },
+    {
+      "feature": "deseason_eb_ewm_56d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.03350646599635627,
+      "shap_share_pct": 1.1694966048312987,
+      "gain_share_pct": 0.2867866742356655,
+      "mean_signed_shap": -0.0035708308692981782
+    },
+    {
+      "feature": "deseason_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.029302955482636308,
+      "shap_share_pct": 1.0227789153351052,
+      "gain_share_pct": 1.674073177630548,
+      "mean_signed_shap": -0.0010196604641204636
+    },
+    {
+      "feature": "day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.028679671064855996,
+      "shap_share_pct": 1.0010240394100347,
+      "gain_share_pct": 0.011942098055690091,
+      "mean_signed_shap": 0.021026996842494112
+    },
+    {
+      "feature": "promo_diff_same_weekday_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.025557088140997067,
+      "shap_share_pct": 0.8920346244071415,
+      "gain_share_pct": 0.03401547514180656,
+      "mean_signed_shap": -0.0012123068925323172
+    },
+    {
+      "feature": "sales_same_weekday_recent_1",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.025027726555133,
+      "shap_share_pct": 0.8735579943303239,
+      "gain_share_pct": 0.12302605393903718,
+      "mean_signed_shap": -0.008416159794875441
+    },
+    {
+      "feature": "sales_log1p_mean_3",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.024281628734084557,
+      "shap_share_pct": 0.8475164873363285,
+      "gain_share_pct": 0.02475591476044114,
+      "mean_signed_shap": -0.0003636152269324258
+    },
+    {
+      "feature": "sales_same_weekday_log1p_median_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.022186750661088054,
+      "shap_share_pct": 0.7743976811282559,
+      "gain_share_pct": 0.26478969900502447,
+      "mean_signed_shap": -0.013631640372824383
+    },
+    {
+      "feature": "family_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.02146858920912366,
+      "shap_share_pct": 0.7493312542515925,
+      "gain_share_pct": 0.01012277059802719,
+      "mean_signed_shap": 0.002847519508923746
+    },
+    {
+      "feature": "family_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.021175971034092755,
+      "shap_share_pct": 0.739117823737978,
+      "gain_share_pct": 0.012788373219403465,
+      "mean_signed_shap": -0.008515224090908026
+    },
+    {
+      "feature": "sales_log1p_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.021061457847972406,
+      "shap_share_pct": 0.7351209002071369,
+      "gain_share_pct": 0.033508762292718264,
+      "mean_signed_shap": -0.014963282121358182
+    },
+    {
+      "feature": "target_lag_28_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.020739464178986512,
+      "shap_share_pct": 0.7238821589236745,
+      "gain_share_pct": 0.008193164485295201,
+      "mean_signed_shap": 0.015048403905002018
+    },
+    {
+      "feature": "cluster_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.020383149460079672,
+      "shap_share_pct": 0.7114454891161728,
+      "gain_share_pct": 0.01725404925141901,
+      "mean_signed_shap": -0.007175976370590391
+    },
+    {
+      "feature": "store_nbr",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.01776265156069897,
+      "shap_share_pct": 0.6199806537430077,
+      "gain_share_pct": 0.0044703062108530645,
+      "mean_signed_shap": 0.0005129747955170946
+    },
+    {
+      "feature": "promo_diff_horizon_mean",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.017133872426805558,
+      "shap_share_pct": 0.5980339923924171,
+      "gain_share_pct": 0.03508651720721226,
+      "mean_signed_shap": 0.012415216691816918
+    },
+    {
+      "feature": "promo_lead_1_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0157067948587659,
+      "shap_share_pct": 0.5482238342326522,
+      "gain_share_pct": 0.01051417708199234,
+      "mean_signed_shap": 0.014588086354071786
+    },
+    {
+      "feature": "state_family_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.015181462674993044,
+      "shap_share_pct": 0.5298878448329413,
+      "gain_share_pct": 0.0197627263320929,
+      "mean_signed_shap": -0.00940913681835626
+    },
+    {
+      "feature": "sales_log1p_mean_90",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.014933975069620383,
+      "shap_share_pct": 0.5212496340991494,
+      "gain_share_pct": 0.008415365469874127,
+      "mean_signed_shap": -0.014903676487471509
+    },
+    {
+      "feature": "promo_share_in_store",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.014880317224229368,
+      "shap_share_pct": 0.519376781617059,
+      "gain_share_pct": 0.019584148913418017,
+      "mean_signed_shap": 0.012587735266697929
+    },
+    {
+      "feature": "sales_log1p_min_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.013572801779950993,
+      "shap_share_pct": 0.4737397731359397,
+      "gain_share_pct": 0.023851591857926003,
+      "mean_signed_shap": 0.013168942154183436
+    },
+    {
+      "feature": "sales_yoy_log1p_mean_15",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.012519981374046557,
+      "shap_share_pct": 0.4369925408155796,
+      "gain_share_pct": 0.005245197932343889,
+      "mean_signed_shap": 0.01061471367441161
+    },
+    {
+      "feature": "sales_yoy_same_weekday_log1p_mean_3",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.012345543814882868,
+      "shap_share_pct": 0.4309040403685562,
+      "gain_share_pct": 0.01133091444913806,
+      "mean_signed_shap": 0.0028732506827075306
+    },
+    {
+      "feature": "sales_log1p_ewm_3d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.012057011835532308,
+      "shap_share_pct": 0.42083323283330515,
+      "gain_share_pct": 0.052669433733230075,
+      "mean_signed_shap": 0.005309373797160553
+    },
+    {
+      "feature": "is_workday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.011998996280177018,
+      "shap_share_pct": 0.4188082805443114,
+      "gain_share_pct": 0.01468651672586071,
+      "mean_signed_shap": -0.001046107836777072
+    },
+    {
+      "feature": "promo_diff_from_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.011952652018636599,
+      "shap_share_pct": 0.417190698536981,
+      "gain_share_pct": 0.022610021172396487,
+      "mean_signed_shap": 0.003992099079520342
+    },
+    {
+      "feature": "sales_yoy_lag_364",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.011654702579808449,
+      "shap_share_pct": 0.40679118767365074,
+      "gain_share_pct": 0.013356495530584126,
+      "mean_signed_shap": 0.00175916112280123
+    },
+    {
+      "feature": "promo_zscore_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.011236984406655081,
+      "shap_share_pct": 0.3922113156772331,
+      "gain_share_pct": 0.014132955436490484,
+      "mean_signed_shap": -0.0008261447775406645
+    },
+    {
+      "feature": "days_since_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.010741273617263314,
+      "shap_share_pct": 0.37490921985981807,
+      "gain_share_pct": 0.005225544866615525,
+      "mean_signed_shap": 0.0024400897908375546
+    },
+    {
+      "feature": "effective_log1p_promo",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.010556439099282349,
+      "shap_share_pct": 0.36845782802225824,
+      "gain_share_pct": 0.06302176838233549,
+      "mean_signed_shap": 0.009548535189336215
+    },
+    {
+      "feature": "family_promo_gt0_rate_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.010461703040113169,
+      "shap_share_pct": 0.3651511976075346,
+      "gain_share_pct": 0.011254882978219815,
+      "mean_signed_shap": -0.006737096619325475
+    },
+    {
+      "feature": "sales_same_weekday_ewm_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.01040049130896584,
+      "shap_share_pct": 0.36301468724680513,
+      "gain_share_pct": 0.21614759787401608,
+      "mean_signed_shap": -0.0008195529617468075
+    },
+    {
+      "feature": "sales_log1p_ewm_7d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.010394917057164676,
+      "shap_share_pct": 0.3628201257386877,
+      "gain_share_pct": 0.09239939222258557,
+      "mean_signed_shap": 0.006063759714440143
+    },
+    {
+      "feature": "trans_same_weekday_log1p_mean_4",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.010159177696140748,
+      "shap_share_pct": 0.3545919711379439,
+      "gain_share_pct": 0.002937280995662212,
+      "mean_signed_shap": -0.0004554935940118038
+    },
+    {
+      "feature": "series_dow_effect_8w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.010011848694755202,
+      "shap_share_pct": 0.34944965720569215,
+      "gain_share_pct": 0.0026957514037145515,
+      "mean_signed_shap": 0.0005757351822597018
+    },
+    {
+      "feature": "sales_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.009179279634341127,
+      "shap_share_pct": 0.32038999183997646,
+      "gain_share_pct": 0.06207053754001117,
+      "mean_signed_shap": -0.002664260143726655
+    },
+    {
+      "feature": "sales_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00894495638751171,
+      "shap_share_pct": 0.31221126473608407,
+      "gain_share_pct": 0.009086600461808645,
+      "mean_signed_shap": 0.003106581646726469
+    },
+    {
+      "feature": "store_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.008767854828397757,
+      "shap_share_pct": 0.3060297810750909,
+      "gain_share_pct": 0.0023885936472552746,
+      "mean_signed_shap": 0.0038324621965900077
+    },
+    {
+      "feature": "series_share_of_store_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.008330407273162647,
+      "shap_share_pct": 0.29076128243083377,
+      "gain_share_pct": 0.003490262350577606,
+      "mean_signed_shap": -6.944995302391021e-05
+    },
+    {
+      "feature": "sales_log1p_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.008006147240345539,
+      "shap_share_pct": 0.27944343686922385,
+      "gain_share_pct": 0.014424647406452818,
+      "mean_signed_shap": 0.00026670781125022285
+    },
+    {
+      "feature": "target_lag_35_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.007913164821852545,
+      "shap_share_pct": 0.27619801484386364,
+      "gain_share_pct": 0.0033097021101565496,
+      "mean_signed_shap": 0.004629400232618528
+    },
+    {
+      "feature": "series_dow_effect_eb_26w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.007476274506008689,
+      "shap_share_pct": 0.26094896586571636,
+      "gain_share_pct": 0.0036761455674567942,
+      "mean_signed_shap": -0.00011054021902058683
+    },
+    {
+      "feature": "sales_same_weekday_recent_3",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.007289087298089103,
+      "shap_share_pct": 0.2544154566572665,
+      "gain_share_pct": 0.009290358080422957,
+      "mean_signed_shap": 0.0052206311781160504
+    },
+    {
+      "feature": "sales_log1p_median_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00705116468722143,
+      "shap_share_pct": 0.24611109875653772,
+      "gain_share_pct": 0.018119279477031496,
+      "mean_signed_shap": -0.0036536655497394974
+    },
+    {
+      "feature": "sales_log1p_mean_140",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.006905180307709675,
+      "shap_share_pct": 0.2410157169810927,
+      "gain_share_pct": 0.01508184348492867,
+      "mean_signed_shap": -0.005603598109588953
+    },
+    {
+      "feature": "sales_log1p_max_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0066820245987711715,
+      "shap_share_pct": 0.23322677725881094,
+      "gain_share_pct": 0.02972258424948645,
+      "mean_signed_shap": -4.285590265447899e-05
+    },
+    {
+      "feature": "onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006575508181335401,
+      "shap_share_pct": 0.22950896981939095,
+      "gain_share_pct": 0.013557298997669626,
+      "mean_signed_shap": 0.005089114326800171
+    },
+    {
+      "feature": "sales_log1p_promo_eq0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006561334267906678,
+      "shap_share_pct": 0.2290142490800009,
+      "gain_share_pct": 0.012014990926544997,
+      "mean_signed_shap": -0.00016792476571232312
+    },
+    {
+      "feature": "promo_ratio_to_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006544874919637749,
+      "shap_share_pct": 0.22843975841541272,
+      "gain_share_pct": 0.014594234446557644,
+      "mean_signed_shap": 6.640177830536722e-05
+    },
+    {
+      "feature": "target_same_dow_mean_21_49",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.006430498411473567,
+      "shap_share_pct": 0.2244476054385808,
+      "gain_share_pct": 0.004421118695405456,
+      "mean_signed_shap": 0.00042286061322783185
+    },
+    {
+      "feature": "promo_streak_days",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0061172545905110705,
+      "shap_share_pct": 0.21351426543370355,
+      "gain_share_pct": 0.011183198691512523,
+      "mean_signed_shap": 0.0034210733504413974
+    },
+    {
+      "feature": "doy_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00605495077267281,
+      "shap_share_pct": 0.21133963730557456,
+      "gain_share_pct": 0.005423920752988529,
+      "mean_signed_shap": -0.0036249817502642095
+    },
+    {
+      "feature": "days_in_month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.005758424895856251,
+      "shap_share_pct": 0.20098981389479464,
+      "gain_share_pct": 0.012731610670390666,
+      "mean_signed_shap": -0.004840126970896918
+    },
+    {
+      "feature": "store_sales_per_tx_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.00565395951865445,
+      "shap_share_pct": 0.197343595162768,
+      "gain_share_pct": 0.002017536001615467,
+      "mean_signed_shap": -0.0034674539598917534
+    },
+    {
+      "feature": "sales_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.005523253788047019,
+      "shap_share_pct": 0.1927814933823532,
+      "gain_share_pct": 0.009947075187704308,
+      "mean_signed_shap": 0.001420036134459517
+    },
+    {
+      "feature": "yoy_projected_log1p",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.005080141142879615,
+      "shap_share_pct": 0.17731526265132208,
+      "gain_share_pct": 0.013054685666010025,
+      "mean_signed_shap": 0.003478231930018962
+    },
+    {
+      "feature": "state_family_yoy_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.005020659469745538,
+      "shap_share_pct": 0.17523913755989784,
+      "gain_share_pct": 0.006142186402507224,
+      "mean_signed_shap": 0.0012680560314380766
+    },
+    {
+      "feature": "sales_log1p_mean_nonzero_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004869331811460088,
+      "shap_share_pct": 0.16995725606869103,
+      "gain_share_pct": 0.0060876528545346685,
+      "mean_signed_shap": -4.773064313548604e-05
+    },
+    {
+      "feature": "is_national_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004854529558354801,
+      "shap_share_pct": 0.16944060400659744,
+      "gain_share_pct": 0.014445014094636341,
+      "mean_signed_shap": 0.0014858372707339741
+    },
+    {
+      "feature": "dow_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004845974986428419,
+      "shap_share_pct": 0.16914201856864713,
+      "gain_share_pct": 0.004869714265619501,
+      "mean_signed_shap": 0.0004983628498898054
+    },
+    {
+      "feature": "sales_zero_rate_promo_eq0_180d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.004587866964379539,
+      "shap_share_pct": 0.16013311695847096,
+      "gain_share_pct": 0.010857283337210253,
+      "mean_signed_shap": -0.0006240794524953573
+    },
+    {
+      "feature": "promo_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004369668867326609,
+      "shap_share_pct": 0.15251721578549132,
+      "gain_share_pct": 0.010729001612678328,
+      "mean_signed_shap": -0.0024398421590512065
+    },
+    {
+      "feature": "family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.004348207619007664,
+      "shap_share_pct": 0.1517681407548039,
+      "gain_share_pct": 0.008547993634872911,
+      "mean_signed_shap": -0.0016916357948636063
+    },
+    {
+      "feature": "dow_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004329968115661664,
+      "shap_share_pct": 0.1511315162525578,
+      "gain_share_pct": 0.003460297644901812,
+      "mean_signed_shap": 0.000869468275727076
+    },
+    {
+      "feature": "sales_promo_lift_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004310427051843378,
+      "shap_share_pct": 0.15044946259184758,
+      "gain_share_pct": 0.007715260563565527,
+      "mean_signed_shap": -0.0007318690463326208
+    },
+    {
+      "feature": "sales_log1p_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004290456577004733,
+      "shap_share_pct": 0.14975242093656813,
+      "gain_share_pct": 0.0036802826439620837,
+      "mean_signed_shap": -0.0015506142771388302
+    },
+    {
+      "feature": "dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004191520512808106,
+      "shap_share_pct": 0.14629919518647233,
+      "gain_share_pct": 0.005427609351807043,
+      "mean_signed_shap": 0.0002981522114314157
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.004145419056399413,
+      "shap_share_pct": 0.1446900879546441,
+      "gain_share_pct": 0.061838673832204066,
+      "mean_signed_shap": -0.0008079360275037987
+    },
+    {
+      "feature": "yoy_origin_log1p_mean_28",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004023807643797119,
+      "shap_share_pct": 0.1404454106985411,
+      "gain_share_pct": 0.004989910748139919,
+      "mean_signed_shap": -0.0006145945366916104
+    },
+    {
+      "feature": "sales_log1p_promo_gt0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0038264465342408276,
+      "shap_share_pct": 0.13355679560028155,
+      "gain_share_pct": 0.0038002273691077532,
+      "mean_signed_shap": 0.0012830734397883
+    },
+    {
+      "feature": "sales_log1p_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003789604497199937,
+      "shap_share_pct": 0.13227087552625535,
+      "gain_share_pct": 0.04278146314468062,
+      "mean_signed_shap": 0.002463337845612557
+    },
+    {
+      "feature": "cluster",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003737844443777624,
+      "shap_share_pct": 0.13046426283395102,
+      "gain_share_pct": 0.0030218800266348703,
+      "mean_signed_shap": 0.0003386240623985931
+    },
+    {
+      "feature": "state_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0037137161870497704,
+      "shap_share_pct": 0.12962209958322823,
+      "gain_share_pct": 0.006554926813846032,
+      "mean_signed_shap": 1.3963784160375356e-05
+    },
+    {
+      "feature": "sales_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003700454161392722,
+      "shap_share_pct": 0.12915920701852773,
+      "gain_share_pct": 0.005989843069148491,
+      "mean_signed_shap": -0.003148760912725543
+    },
+    {
+      "feature": "sales_log1p_ewm_14d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003657688023495293,
+      "shap_share_pct": 0.1276665144415717,
+      "gain_share_pct": 0.09973352410177724,
+      "mean_signed_shap": 0.0007691670020400663
+    },
+    {
+      "feature": "sales_log1p_momentum_14_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003541385418084624,
+      "shap_share_pct": 0.12360713371859117,
+      "gain_share_pct": 0.004023029670784122,
+      "mean_signed_shap": 0.0006083538377844881
+    },
+    {
+      "feature": "sales_nonzero_days_90",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0034594110824298775,
+      "shap_share_pct": 0.12074593351795071,
+      "gain_share_pct": 0.004619283730328707,
+      "mean_signed_shap": -0.0022968039073419442
+    },
+    {
+      "feature": "state_family_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.003397960146997644,
+      "shap_share_pct": 0.11860107406427034,
+      "gain_share_pct": 0.006935713375938099,
+      "mean_signed_shap": 0.0024947326400839884
+    },
+    {
+      "feature": "effective_log1p_promo_clipped",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0033295786401335847,
+      "shap_share_pct": 0.11621431265172799,
+      "gain_share_pct": 0.02182316818656475,
+      "mean_signed_shap": 0.002562840824488415
+    },
+    {
+      "feature": "trans_log1p_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003321458567752253,
+      "shap_share_pct": 0.11593089281622566,
+      "gain_share_pct": 0.0023287893708469694,
+      "mean_signed_shap": 0.0022399662594678156
+    },
+    {
+      "feature": "log1p_onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.003286804231064082,
+      "shap_share_pct": 0.11472133138101182,
+      "gain_share_pct": 0.01409342990052696,
+      "mean_signed_shap": 0.00252942086870459
+    },
+    {
+      "feature": "weekofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.003271391238026971,
+      "shap_share_pct": 0.11418336229083233,
+      "gain_share_pct": 0.005869308554938786,
+      "mean_signed_shap": 0.00033692715164710947
+    },
+    {
+      "feature": "month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.003257861503388768,
+      "shap_share_pct": 0.1137111257163942,
+      "gain_share_pct": 0.014670575315017675,
+      "mean_signed_shap": -0.002749180560746415
+    },
+    {
+      "feature": "sales_log1p_ewm_28d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003213627599665181,
+      "shap_share_pct": 0.11216720281420585,
+      "gain_share_pct": 0.005090187160803363,
+      "mean_signed_shap": -0.003191978328745805
+    },
+    {
+      "feature": "days_since_last_sale",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.003198674920917725,
+      "shap_share_pct": 0.11164530035423934,
+      "gain_share_pct": 0.028695571834258398,
+      "mean_signed_shap": 0.0029113879557299263
+    },
+    {
+      "feature": "dayofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0031594854375286904,
+      "shap_share_pct": 0.11027744592955747,
+      "gain_share_pct": 0.007347238137560432,
+      "mean_signed_shap": -0.00038704777181384874
+    },
+    {
+      "feature": "state_family_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0031057361265735676,
+      "shap_share_pct": 0.1084014009691348,
+      "gain_share_pct": 0.004490971140417013,
+      "mean_signed_shap": 0.0006655412019778028
+    },
+    {
+      "feature": "sales_log1p_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0029027739086564665,
+      "shap_share_pct": 0.10131728697188742,
+      "gain_share_pct": 0.005404475563733554,
+      "mean_signed_shap": -0.0023272852169573498
+    },
+    {
+      "feature": "sales_same_weekday_zero_rate_8",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.002891757960359211,
+      "shap_share_pct": 0.10093279061425788,
+      "gain_share_pct": 0.015021563026366204,
+      "mean_signed_shap": 0.0017984431805197455
+    },
+    {
+      "feature": "doy_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0028552314754215595,
+      "shap_share_pct": 0.09965788444761978,
+      "gain_share_pct": 0.005588669737782449,
+      "mean_signed_shap": 4.429753459734978e-05
+    },
+    {
+      "feature": "sales_same_weekday_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.002778815797359555,
+      "shap_share_pct": 0.09699070146093551,
+      "gain_share_pct": 0.008040170375856984,
+      "mean_signed_shap": -0.002443393410145851
+    },
+    {
+      "feature": "is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002766899022138967,
+      "shap_share_pct": 0.0965747629921477,
+      "gain_share_pct": 0.012749994536828013,
+      "mean_signed_shap": 0.0005129150738412759
+    },
+    {
+      "feature": "is_transfer_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0027642119241072845,
+      "shap_share_pct": 0.09648097357176408,
+      "gain_share_pct": 0.007019004532927017,
+      "mean_signed_shap": 0.002392394188876485
+    },
+    {
+      "feature": "sales_origin_lag_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0027267463905224264,
+      "shap_share_pct": 0.09517329121784322,
+      "gain_share_pct": 0.0026259746346642375,
+      "mean_signed_shap": -0.0012782836067177753
+    },
+    {
+      "feature": "days_to_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002707319064944538,
+      "shap_share_pct": 0.09449520743226096,
+      "gain_share_pct": 0.0027792989664787867,
+      "mean_signed_shap": -0.00023094358687387906
+    },
+    {
+      "feature": "promo_std_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002652799859963882,
+      "shap_share_pct": 0.09259229039141541,
+      "gain_share_pct": 0.006672871239259391,
+      "mean_signed_shap": -0.0015990390656768633
+    },
+    {
+      "feature": "trans_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0026223535112934256,
+      "shap_share_pct": 0.0915296029267487,
+      "gain_share_pct": 0.0020643651045510257,
+      "mean_signed_shap": 0.0008987919231374754
+    },
+    {
+      "feature": "sales_origin_lag_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0025918309707733504,
+      "shap_share_pct": 0.0904642560915159,
+      "gain_share_pct": 0.0028263398505442116,
+      "mean_signed_shap": -0.0009553730576179725
+    },
+    {
+      "feature": "sales_log1p_momentum_3_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0025832962998706354,
+      "shap_share_pct": 0.0901663652711243,
+      "gain_share_pct": 0.005821229218186528,
+      "mean_signed_shap": 0.00048046308936895
+    },
+    {
+      "feature": "city",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0025369041219414743,
+      "shap_share_pct": 0.08854711080887265,
+      "gain_share_pct": 0.002961005874351894,
+      "mean_signed_shap": 7.360367591223168e-05
+    },
+    {
+      "feature": "is_month_start",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0024802458324725894,
+      "shap_share_pct": 0.08656953199836437,
+      "gain_share_pct": 0.01723806619090689,
+      "mean_signed_shap": 0.0007999755725588398
+    },
+    {
+      "feature": "sales_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002468356208953477,
+      "shap_share_pct": 0.08615454122196209,
+      "gain_share_pct": 0.003043222321129551,
+      "mean_signed_shap": -0.0020667118885681567
+    },
+    {
+      "feature": "promo_lag_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0024489597542887917,
+      "shap_share_pct": 0.08547753494267915,
+      "gain_share_pct": 0.0029489200328757675,
+      "mean_signed_shap": 0.0012688629461011704
+    },
+    {
+      "feature": "promo_diff_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002435381868577826,
+      "shap_share_pct": 0.08500361772200035,
+      "gain_share_pct": 0.008160061923300158,
+      "mean_signed_shap": 0.0007079929830461863
+    },
+    {
+      "feature": "yoy_seasonal_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0024074047549806905,
+      "shap_share_pct": 0.0840271154740943,
+      "gain_share_pct": 0.004764183672826328,
+      "mean_signed_shap": 0.00048660450516275274
+    },
+    {
+      "feature": "sales_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0023802390382242707,
+      "shap_share_pct": 0.08307893390466539,
+      "gain_share_pct": 0.014038099802633116,
+      "mean_signed_shap": 5.929138447129708e-05
+    },
+    {
+      "feature": "sales_log1p_trend_7_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002359177248290505,
+      "shap_share_pct": 0.0823438014134654,
+      "gain_share_pct": 0.0034621112648673216,
+      "mean_signed_shap": -0.00037384629493773336
+    },
+    {
+      "feature": "sales_log1p_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0023320755404398034,
+      "shap_share_pct": 0.08139785398588614,
+      "gain_share_pct": 0.0025790135171525554,
+      "mean_signed_shap": -0.00044525565681894107
+    },
+    {
+      "feature": "is_post_payday_1_2",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0023098436829799133,
+      "shap_share_pct": 0.08062188191466674,
+      "gain_share_pct": 0.00926377889784866,
+      "mean_signed_shap": 2.0455293332084554e-05
+    },
+    {
+      "feature": "promo_same_weekday_mean_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0023070737483015485,
+      "shap_share_pct": 0.08052520119631511,
+      "gain_share_pct": 0.005324812390419747,
+      "mean_signed_shap": 0.0010427297083336333
+    },
+    {
+      "feature": "sales_log1p_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002254556998039262,
+      "shap_share_pct": 0.07869217705299912,
+      "gain_share_pct": 0.0070333454064865665,
+      "mean_signed_shap": -0.0013594536621677515
+    },
+    {
+      "feature": "promo_lag_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002220883684396251,
+      "shap_share_pct": 0.07751685686306314,
+      "gain_share_pct": 0.006382392315909214,
+      "mean_signed_shap": -0.0008950811490202968
+    },
+    {
+      "feature": "sales_log1p_trend_7_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0021783604570673543,
+      "shap_share_pct": 0.07603264274173438,
+      "gain_share_pct": 0.004459402922481371,
+      "mean_signed_shap": -5.690057489084931e-05
+    },
+    {
+      "feature": "sales_zero_rate_14",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0021346660536305014,
+      "shap_share_pct": 0.07450755034687885,
+      "gain_share_pct": 0.0051728301448171156,
+      "mean_signed_shap": 4.0049136139621375e-05
+    },
+    {
+      "feature": "is_pre_or_post_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002106470223433537,
+      "shap_share_pct": 0.0735234141001814,
+      "gain_share_pct": 0.007911991288009596,
+      "mean_signed_shap": -0.0002888328546098271
+    },
+    {
+      "feature": "sales_same_weekday_std_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0020791144558663733,
+      "shap_share_pct": 0.07256859907146929,
+      "gain_share_pct": 0.0026455812163869237,
+      "mean_signed_shap": -0.0017375107362001235
+    },
+    {
+      "feature": "sales_same_weekday_log1p_std_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.001949074906453168,
+      "shap_share_pct": 0.06802974941931339,
+      "gain_share_pct": 0.00488177147294813,
+      "mean_signed_shap": -0.00040492708622650984
+    },
+    {
+      "feature": "sales_origin_lag_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0018716175338552255,
+      "shap_share_pct": 0.0653262075333294,
+      "gain_share_pct": 0.003992895763327662,
+      "mean_signed_shap": 0.0017439098993297783
+    },
+    {
+      "feature": "trans_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0018381482860982507,
+      "shap_share_pct": 0.06415800997939172,
+      "gain_share_pct": 0.0022779964837792866,
+      "mean_signed_shap": -0.0005102000351153429
+    },
+    {
+      "feature": "sales_zero_rate_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0017905103795357565,
+      "shap_share_pct": 0.06249527509138038,
+      "gain_share_pct": 0.005014000247370134,
+      "mean_signed_shap": 0.0015043217416208074
+    },
+    {
+      "feature": "promo_is_zero",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0017811241659042593,
+      "shap_share_pct": 0.062167662356111576,
+      "gain_share_pct": 0.0704057430155188,
+      "mean_signed_shap": 0.0016660284278392091
+    },
+    {
+      "feature": "is_pre_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0015830724269557852,
+      "shap_share_pct": 0.05525494179923867,
+      "gain_share_pct": 0.01072160656518312,
+      "mean_signed_shap": 0.0006670455122188656
+    },
+    {
+      "feature": "promo_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0014797251613331687,
+      "shap_share_pct": 0.05164774919714832,
+      "gain_share_pct": 0.004555514368236119,
+      "mean_signed_shap": 0.0008208714095482859
+    },
+    {
+      "feature": "origin_dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0014423788679375426,
+      "shap_share_pct": 0.050344228756229,
+      "gain_share_pct": 0.004771532236315859,
+      "mean_signed_shap": -0.0002928056558816943
+    },
+    {
+      "feature": "sales_log1p_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00144011541143919,
+      "shap_share_pct": 0.05026522595449233,
+      "gain_share_pct": 0.004341466678253011,
+      "mean_signed_shap": 0.0012200324506437422
+    },
+    {
+      "feature": "sales_log1p_mean_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0014369196695539883,
+      "shap_share_pct": 0.05015368302767136,
+      "gain_share_pct": 0.004155542555448827,
+      "mean_signed_shap": 0.0008071558786318251
+    },
+    {
+      "feature": "sales_zero_rate_7",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0013938726727486656,
+      "shap_share_pct": 0.04865118746106988,
+      "gain_share_pct": 0.01296558066146302,
+      "mean_signed_shap": 0.001150653972830201
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0013651300581550396,
+      "shap_share_pct": 0.047647966465311165,
+      "gain_share_pct": 0.005741260366051385,
+      "mean_signed_shap": -0.0001333627035189338
+    },
+    {
+      "feature": "promo_at_origin",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0013418151465808658,
+      "shap_share_pct": 0.04683419189622043,
+      "gain_share_pct": 0.003623342711983621,
+      "mean_signed_shap": -0.000546187740806568
+    },
+    {
+      "feature": "city_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.001302374396776461,
+      "shap_share_pct": 0.04545756736669625,
+      "gain_share_pct": 0.0031987291699786652,
+      "mean_signed_shap": -5.812463305119149e-05
+    },
+    {
+      "feature": "sales_std_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0013016020884486102,
+      "shap_share_pct": 0.04543061101840804,
+      "gain_share_pct": 0.00400011789032175,
+      "mean_signed_shap": -0.0007161196154106109
+    },
+    {
+      "feature": "store_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0012193250795254976,
+      "shap_share_pct": 0.04255884642820272,
+      "gain_share_pct": 0.002179147316026162,
+      "mean_signed_shap": 0.00017051301780911037
+    },
+    {
+      "feature": "series_payday_lift_180d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.001218152792930611,
+      "shap_share_pct": 0.04251792939467378,
+      "gain_share_pct": 0.002509329716113596,
+      "mean_signed_shap": -0.0002184678225524458
+    },
+    {
+      "feature": "sales_same_weekday_recent_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0012001630419703271,
+      "shap_share_pct": 0.041890022152170185,
+      "gain_share_pct": 0.003117848301652132,
+      "mean_signed_shap": 0.0006889986315947742
+    },
+    {
+      "feature": "state",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0011886162582204305,
+      "shap_share_pct": 0.041486997721193374,
+      "gain_share_pct": 0.0026060166338586306,
+      "mean_signed_shap": 0.00018910265908046503
+    },
+    {
+      "feature": "horizon",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.001069445495624648,
+      "shap_share_pct": 0.037327507959841626,
+      "gain_share_pct": 0.002188979426971025,
+      "mean_signed_shap": 0.0001024967290741152
+    },
+    {
+      "feature": "promo_lead_7_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0010610776361526244,
+      "shap_share_pct": 0.037035439460486874,
+      "gain_share_pct": 0.0034755436550199113,
+      "mean_signed_shap": -0.00023609593111242492
+    },
+    {
+      "feature": "is_post_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0010204878082262416,
+      "shap_share_pct": 0.03561870795690922,
+      "gain_share_pct": 0.007719812277401459,
+      "mean_signed_shap": -0.0005897279784813051
+    },
+    {
+      "feature": "sales_observed_days_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00100783578780277,
+      "shap_share_pct": 0.03517710677667387,
+      "gain_share_pct": 0.006468248646267435,
+      "mean_signed_shap": 0.000987792540855708
+    },
+    {
+      "feature": "promo_nonzero_rate_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0010024145637917636,
+      "shap_share_pct": 0.03498788649078663,
+      "gain_share_pct": 0.00461384510166445,
+      "mean_signed_shap": -0.0004898471014600961
+    },
+    {
+      "feature": "is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0009980128799408107,
+      "shap_share_pct": 0.03483425183651452,
+      "gain_share_pct": 0.007115059082258816,
+      "mean_signed_shap": -0.00010310142972816146
+    },
+    {
+      "feature": "trans_at_origin",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0009506075575917574,
+      "shap_share_pct": 0.03317963497706476,
+      "gain_share_pct": 0.0019148812812855441,
+      "mean_signed_shap": -4.2364380923536633e-05
+    },
+    {
+      "feature": "origin_is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0008213616399906652,
+      "shap_share_pct": 0.028668485939764905,
+      "gain_share_pct": 0.00453833127663343,
+      "mean_signed_shap": -0.0006595662719646023
+    },
+    {
+      "feature": "origin_store_zero_rate",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0007886574986270582,
+      "shap_share_pct": 0.027526993360606586,
+      "gain_share_pct": 0.0017775303413099348,
+      "mean_signed_shap": -0.00022947042311156037
+    },
+    {
+      "feature": "target_lag_21_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0007476574716906192,
+      "shap_share_pct": 0.026095944430965013,
+      "gain_share_pct": 0.0016430491379088258,
+      "mean_signed_shap": 0.0002738387834342411
+    },
+    {
+      "feature": "type",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0006771216835371371,
+      "shap_share_pct": 0.023633990825545462,
+      "gain_share_pct": 0.0029039967741729825,
+      "mean_signed_shap": -3.1052406609574344e-06
+    },
+    {
+      "feature": "sales_same_weekday_recent_2",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0006746620489033598,
+      "shap_share_pct": 0.023548140698777663,
+      "gain_share_pct": 0.002036201189255174,
+      "mean_signed_shap": 2.0605830472997655e-05
+    },
+    {
+      "feature": "sales_observed_days_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0005588025448483111,
+      "shap_share_pct": 0.01950422581248221,
+      "gain_share_pct": 0.006797463993100756,
+      "mean_signed_shap": 0.0005587585029681685
+    },
+    {
+      "feature": "sales_nonzero_days_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0005376825007130502,
+      "shap_share_pct": 0.018767060039381552,
+      "gain_share_pct": 0.0034951461461500974,
+      "mean_signed_shap": 0.00031254852940864415
+    },
+    {
+      "feature": "same_weekday_recency_days",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0005149628915210762,
+      "shap_share_pct": 0.017974063672173,
+      "gain_share_pct": 0.0025521011372255623,
+      "mean_signed_shap": 4.309882858586807e-05
+    },
+    {
+      "feature": "is_transferred_original",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0004918904203398631,
+      "shap_share_pct": 0.017168751147884968,
+      "gain_share_pct": 0.0019242950361793105,
+      "mean_signed_shap": -0.0003664058872572666
+    },
+    {
+      "feature": "sales_observed_days_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00032472091662214344,
+      "shap_share_pct": 0.011333932069965297,
+      "gain_share_pct": 0.0152724561704815,
+      "mean_signed_shap": 0.00032453766865063395
+    },
+    {
+      "feature": "is_month_end",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00031044049328161384,
+      "shap_share_pct": 0.010835493750205786,
+      "gain_share_pct": 0.0043543806787742865,
+      "mean_signed_shap": 6.73493537576437e-05
+    },
+    {
+      "feature": "origin_is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00029443131645253784,
+      "shap_share_pct": 0.010276715693761864,
+      "gain_share_pct": 0.003042285947319185,
+      "mean_signed_shap": -0.00029373701147688945
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00021608213358017384,
+      "shap_share_pct": 0.007542046410212217,
+      "gain_share_pct": 0.005287405781371022,
+      "mean_signed_shap": 0.0002151164198350257
+    },
+    {
+      "feature": "is_sierra_region",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.00016397336806776166,
+      "shap_share_pct": 0.005723262407287423,
+      "gain_share_pct": 0.002918280937245605,
+      "mean_signed_shap": 1.4248663212946248e-06
+    },
+    {
+      "feature": "promo_new_surge",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00016356947441635084,
+      "shap_share_pct": 0.005709165060999419,
+      "gain_share_pct": 0.004512595499858144,
+      "mean_signed_shap": 3.5772916040236564e-06
+    },
+    {
+      "feature": "sales_observed_days_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00016081262886609413,
+      "shap_share_pct": 0.00561294120046396,
+      "gain_share_pct": 0.027761923102241494,
+      "mean_signed_shap": 0.0001538812025362238
+    },
+    {
+      "feature": "is_additional_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00012767909119549648,
+      "shap_share_pct": 0.004456461140286088,
+      "gain_share_pct": 0.00686485687640391,
+      "mean_signed_shap": -8.9700343588887e-05
+    },
+    {
+      "feature": "is_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0001118731295032137,
+      "shap_share_pct": 0.003904776025621102,
+      "gain_share_pct": 0.0032166366683258306,
+      "mean_signed_shap": 5.006837308018585e-05
+    },
+    {
+      "feature": "is_store_promo_dropout",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 8.36994706320914e-05,
+      "shap_share_pct": 0.0029214136382229253,
+      "gain_share_pct": 0.004548333519039073,
+      "mean_signed_shap": 1.009315309178967e-05
+    },
+    {
+      "feature": "is_local_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 5.8744692723494505e-05,
+      "shap_share_pct": 0.0020504018149647843,
+      "gain_share_pct": 0.002389406559546561,
+      "mean_signed_shap": 1.5984424396540857e-05
+    },
+    {
+      "feature": "sales_yoy_lag_364_missing",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 4.843144190909522e-05,
+      "shap_share_pct": 0.0016904321358728375,
+      "gain_share_pct": 0.0032851526052061503,
+      "mean_signed_shap": -5.366843087066966e-07
+    },
+    {
+      "feature": "is_event",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 4.418968480286973e-05,
+      "shap_share_pct": 0.0015423795022471605,
+      "gain_share_pct": 0.0034313392249809217,
+      "mean_signed_shap": 2.5007752032639253e-05
+    },
+    {
+      "feature": "sales_origin_lag_7_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 1.80420930143629e-05,
+      "shap_share_pct": 0.000629734169119551,
+      "gain_share_pct": 0.009419097207570747,
+      "mean_signed_shap": 1.7926218158278207e-05
+    },
+    {
+      "feature": "origin_is_jan1",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.0032166398051477e-05,
+      "shap_share_pct": 0.00035015881838746374,
+      "gain_share_pct": 0.0034826817389317344,
+      "mean_signed_shap": 5.33458363955656e-06
+    },
+    {
+      "feature": "sales_origin_lag_28_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 9.904514016842469e-06,
+      "shap_share_pct": 0.00034570328952211575,
+      "gain_share_pct": 0.006053176969075893,
+      "mean_signed_shap": 9.821772505115264e-06
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 8.068049934755415e-06,
+      "shap_share_pct": 0.00028160406434184763,
+      "gain_share_pct": 0.002145421496482997,
+      "mean_signed_shap": -6.3165621389727075e-06
+    },
+    {
+      "feature": "is_bridge_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 7.916235766173893e-06,
+      "shap_share_pct": 0.00027630520188524937,
+      "gain_share_pct": 0.002623780775532287,
+      "mean_signed_shap": 6.4588206349471344e-06
+    },
+    {
+      "feature": "sales_origin_lag_14_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 7.40128067388104e-06,
+      "shap_share_pct": 0.0002583314104342927,
+      "gain_share_pct": 0.0034411611094445358,
+      "mean_signed_shap": 5.846523151345499e-06
+    },
+    {
+      "feature": "has_sale_last_90d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 5.637967960759127e-06,
+      "shap_share_pct": 0.0001967854320707076,
+      "gain_share_pct": 0.0012684870630809985,
+      "mean_signed_shap": 4.594298263707243e-06
+    },
+    {
+      "feature": "is_regional_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 3.682528847182489e-06,
+      "shap_share_pct": 0.00012853354885118532,
+      "gain_share_pct": 0.00125811452908613,
+      "mean_signed_shap": 3.681900009371573e-06
+    },
+    {
+      "feature": "is_work_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 3.2464943394217064e-06,
+      "shap_share_pct": 0.00011331437066417578,
+      "gain_share_pct": 0.001154460681538177,
+      "mean_signed_shap": -3.0028222668873737e-06
+    },
+    {
+      "feature": "sales_same_weekday_recent_4_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 2.5570827000105646e-06,
+      "shap_share_pct": 8.925141601804303e-05,
+      "gain_share_pct": 0.001191241151030427,
+      "mean_signed_shap": -2.5565194059584334e-06
+    },
+    {
+      "feature": "sales_same_weekday_recent_3_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 1.5070336592721328e-06,
+      "shap_share_pct": 5.260091434521657e-05,
+      "gain_share_pct": 0.002377769381693233,
+      "mean_signed_shap": 4.788009600744618e-07
+    },
+    {
+      "feature": "sales_at_origin_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 9.997009632410306e-07,
+      "shap_share_pct": 3.489317203682733e-05,
+      "gain_share_pct": 0.006688181955113393,
+      "mean_signed_shap": -7.759037261486576e-07
+    },
+    {
+      "feature": "sales_same_weekday_recent_1_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 6.092379679987416e-07,
+      "shap_share_pct": 2.1264604127046113e-05,
+      "gain_share_pct": 0.0010647569629980483,
+      "mean_signed_shap": 3.968797193155643e-07
+    },
+    {
+      "feature": "sales_same_weekday_recent_2_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 1.5276737268490148e-07,
+      "shap_share_pct": 5.332132720395486e-06,
+      "gain_share_pct": 0.0011990078846350314,
+      "mean_signed_shap": 5.42076531602102e-08
+    },
+    {
+      "feature": "is_earthquake_window",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_new_year_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    }
+  ],
+  "lightgbm_global": [
+    {
+      "feature": "deseason_eb_ewm_7d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.5222376542894357,
+      "shap_share_pct": 18.68592357574303,
+      "gain_share_pct": 30.917391271789562,
+      "mean_signed_shap": -0.05483273467331061
+    },
+    {
+      "feature": "deseason_ewm_3d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.40546585148874315,
+      "shap_share_pct": 14.507770267544055,
+      "gain_share_pct": 24.414509413318658,
+      "mean_signed_shap": -0.06499995347267544
+    },
+    {
+      "feature": "deseason_ewm_7d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.24814387534589974,
+      "shap_share_pct": 8.878711545246736,
+      "gain_share_pct": 17.333360870068926,
+      "mean_signed_shap": -0.05294934218536195
+    },
+    {
+      "feature": "deseason_eb_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.193149921735396,
+      "shap_share_pct": 6.911000473757618,
+      "gain_share_pct": 12.846031548266403,
+      "mean_signed_shap": -0.006462061599318381
+    },
+    {
+      "feature": "deseason_eb_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.13654033466724408,
+      "shap_share_pct": 4.885481231854007,
+      "gain_share_pct": 5.041603899995986,
+      "mean_signed_shap": 0.019961632629041083
+    },
+    {
+      "feature": "promo_rolling_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.12687334826065544,
+      "shap_share_pct": 4.539591639792633,
+      "gain_share_pct": 0.1045388471081195,
+      "mean_signed_shap": 0.10174724714181443
+    },
+    {
+      "feature": "promo_horizon_mean_16",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.09440775854584642,
+      "shap_share_pct": 3.3779566575779416,
+      "gain_share_pct": 0.10239117893802184,
+      "mean_signed_shap": 0.08316156538198399
+    },
+    {
+      "feature": "deseason_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.07569119773573088,
+      "shap_share_pct": 2.708268782668917,
+      "gain_share_pct": 6.044718749756189,
+      "mean_signed_shap": -0.018983993204209133
+    },
+    {
+      "feature": "promo_regime_level_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0622496118382655,
+      "shap_share_pct": 2.227322139404431,
+      "gain_share_pct": 0.1797487672198154,
+      "mean_signed_shap": 0.03388097614609257
+    },
+    {
+      "feature": "deseason_eb_ewm_56d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.047622843739328465,
+      "shap_share_pct": 1.7039690862265067,
+      "gain_share_pct": 0.4644921956160871,
+      "mean_signed_shap": -0.0089829203355392
+    },
+    {
+      "feature": "family",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.031510157570553886,
+      "shap_share_pct": 1.1274491438655752,
+      "gain_share_pct": 0.09848084431429237,
+      "mean_signed_shap": -0.003647105084031303
+    },
+    {
+      "feature": "day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.030801171376521278,
+      "shap_share_pct": 1.102081264454475,
+      "gain_share_pct": 0.05748175423569063,
+      "mean_signed_shap": 0.020606398475401293
+    },
+    {
+      "feature": "sales_log1p_mean_3",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.026935035546848517,
+      "shap_share_pct": 0.9637489974236707,
+      "gain_share_pct": 0.028723967720271377,
+      "mean_signed_shap": 0.0003841552417892821
+    },
+    {
+      "feature": "promo_diff_same_weekday_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.025655523001031296,
+      "shap_share_pct": 0.9179674007713272,
+      "gain_share_pct": 0.04204038217886084,
+      "mean_signed_shap": -0.0021625794782290306
+    },
+    {
+      "feature": "family_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.023435965027602874,
+      "shap_share_pct": 0.8385505101607768,
+      "gain_share_pct": 0.044018680751073014,
+      "mean_signed_shap": -0.005316265060629512
+    },
+    {
+      "feature": "sales_same_weekday_recent_1",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.023407818381650417,
+      "shap_share_pct": 0.8375434091391226,
+      "gain_share_pct": 0.15159680448475657,
+      "mean_signed_shap": -0.007799083560823337
+    },
+    {
+      "feature": "sales_same_weekday_log1p_median_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.02314452296207448,
+      "shap_share_pct": 0.8281225677891567,
+      "gain_share_pct": 0.1945906258974982,
+      "mean_signed_shap": -0.015734131186613196
+    },
+    {
+      "feature": "sales_log1p_mean_5",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.02227146069169245,
+      "shap_share_pct": 0.7968839645838394,
+      "gain_share_pct": 0.021797484408895326,
+      "mean_signed_shap": -0.012608424915486355
+    },
+    {
+      "feature": "cluster_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.021051065978817465,
+      "shap_share_pct": 0.7532176334609897,
+      "gain_share_pct": 0.030360876434326268,
+      "mean_signed_shap": -0.007958323644929386
+    },
+    {
+      "feature": "deseason_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.020933395413219216,
+      "shap_share_pct": 0.749007321971913,
+      "gain_share_pct": 0.32947980419822254,
+      "mean_signed_shap": -0.011865116228782616
+    },
+    {
+      "feature": "sales_log1p_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.02053747763512255,
+      "shap_share_pct": 0.7348411865294998,
+      "gain_share_pct": 0.13728691323971273,
+      "mean_signed_shap": 0.01629585180900381
+    },
+    {
+      "feature": "promo_diff_horizon_mean",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.01755646447605541,
+      "shap_share_pct": 0.6281790498354248,
+      "gain_share_pct": 0.0438238738222189,
+      "mean_signed_shap": 0.01287714812188242
+    },
+    {
+      "feature": "sales_log1p_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.01748096080976367,
+      "shap_share_pct": 0.6254774910212955,
+      "gain_share_pct": 0.020824230955002212,
+      "mean_signed_shap": -0.008304523713367245
+    },
+    {
+      "feature": "sales_log1p_mean_90",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.016870552567054085,
+      "shap_share_pct": 0.6036367798439405,
+      "gain_share_pct": 0.008452056966015434,
+      "mean_signed_shap": -0.015687095830183132
+    },
+    {
+      "feature": "family_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.016048558185489673,
+      "shap_share_pct": 0.5742254111549068,
+      "gain_share_pct": 0.025966587533472363,
+      "mean_signed_shap": 0.001450005185056116
+    },
+    {
+      "feature": "sales_log1p_ewm_3d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.015511053182457577,
+      "shap_share_pct": 0.5549932142312609,
+      "gain_share_pct": 0.039045237051190874,
+      "mean_signed_shap": 0.008291504018430863
+    },
+    {
+      "feature": "promo_lead_1_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.014953483741496213,
+      "shap_share_pct": 0.5350431017175441,
+      "gain_share_pct": 0.004222128873402093,
+      "mean_signed_shap": 0.014236585867959744
+    },
+    {
+      "feature": "target_lag_28_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.014942387630796656,
+      "shap_share_pct": 0.5346460773459445,
+      "gain_share_pct": 0.009059188695751147,
+      "mean_signed_shap": 0.011480238478434417
+    },
+    {
+      "feature": "store_nbr",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.014754753059088193,
+      "shap_share_pct": 0.5279324188452335,
+      "gain_share_pct": 0.06366653592932979,
+      "mean_signed_shap": 0.00014112136204643276
+    },
+    {
+      "feature": "sales_yoy_log1p_mean_15",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.013736957417234737,
+      "shap_share_pct": 0.49151518346745365,
+      "gain_share_pct": 0.015422125911323163,
+      "mean_signed_shap": 0.012444242062067123
+    },
+    {
+      "feature": "sales_log1p_min_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.013307877227643506,
+      "shap_share_pct": 0.47616248041222076,
+      "gain_share_pct": 0.014155253547477561,
+      "mean_signed_shap": 0.013236099551259844
+    },
+    {
+      "feature": "sales_yoy_lag_364",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.01290512249763558,
+      "shap_share_pct": 0.4617517154225976,
+      "gain_share_pct": 0.041276733408207,
+      "mean_signed_shap": -0.0029825108792030184
+    },
+    {
+      "feature": "sales_yoy_same_weekday_log1p_mean_3",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.012719854670800593,
+      "shap_share_pct": 0.45512274023314503,
+      "gain_share_pct": 0.02835534989122126,
+      "mean_signed_shap": 0.0033633444304458104
+    },
+    {
+      "feature": "family_promo_gt0_rate_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.012478059122671211,
+      "shap_share_pct": 0.44647117499997935,
+      "gain_share_pct": 0.027736036572025235,
+      "mean_signed_shap": -0.008712480427765372
+    },
+    {
+      "feature": "promo_zscore_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.011014435792680839,
+      "shap_share_pct": 0.39410200272134255,
+      "gain_share_pct": 0.022269234896178127,
+      "mean_signed_shap": -0.00043463088932618727
+    },
+    {
+      "feature": "sales_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.010982755429682701,
+      "shap_share_pct": 0.3929684635424404,
+      "gain_share_pct": 0.01125934406536638,
+      "mean_signed_shap": 0.0049849576420792465
+    },
+    {
+      "feature": "sales_same_weekday_ewm_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.01089861976313489,
+      "shap_share_pct": 0.389958047456596,
+      "gain_share_pct": 0.0382074241249117,
+      "mean_signed_shap": 0.001747918592543903
+    },
+    {
+      "feature": "is_workday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.009899256567121158,
+      "shap_share_pct": 0.35420033417846963,
+      "gain_share_pct": 0.007947052523985938,
+      "mean_signed_shap": -0.0012656595410877093
+    },
+    {
+      "feature": "days_since_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.009863987767911767,
+      "shap_share_pct": 0.352938398963301,
+      "gain_share_pct": 0.009835228615798282,
+      "mean_signed_shap": 0.0023499239156194282
+    },
+    {
+      "feature": "sales_same_weekday_recent_3",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.009760607175811495,
+      "shap_share_pct": 0.34923938984870717,
+      "gain_share_pct": 0.004741520762976579,
+      "mean_signed_shap": 0.007482983404343635
+    },
+    {
+      "feature": "state_family_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.009630374929553428,
+      "shap_share_pct": 0.34457961516435076,
+      "gain_share_pct": 0.024353189879954044,
+      "mean_signed_shap": -0.00437233880105812
+    },
+    {
+      "feature": "promo_diff_from_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.009592449381128389,
+      "shap_share_pct": 0.34322262013801036,
+      "gain_share_pct": 0.020624448938646157,
+      "mean_signed_shap": 0.0027178359670904815
+    },
+    {
+      "feature": "series_dow_effect_8w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.009494151329251688,
+      "shap_share_pct": 0.33970546684596825,
+      "gain_share_pct": 0.006377762499078998,
+      "mean_signed_shap": 0.0005483645451638793
+    },
+    {
+      "feature": "promo_share_in_store",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.009220995961764882,
+      "shap_share_pct": 0.32993183164513756,
+      "gain_share_pct": 0.0088304737210764,
+      "mean_signed_shap": 0.00791052158969587
+    },
+    {
+      "feature": "store_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.007529121854451594,
+      "shap_share_pct": 0.2693957327840753,
+      "gain_share_pct": 0.007266257524901957,
+      "mean_signed_shap": 0.003882438757485587
+    },
+    {
+      "feature": "sales_log1p_ewm_7d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0074482475288001285,
+      "shap_share_pct": 0.26650200910109184,
+      "gain_share_pct": 0.04192825492206713,
+      "mean_signed_shap": 0.00320284938711197
+    },
+    {
+      "feature": "trans_same_weekday_log1p_mean_4",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.007382760717498113,
+      "shap_share_pct": 0.2641588583513178,
+      "gain_share_pct": 0.0045423606835196815,
+      "mean_signed_shap": 2.920995638027989e-06
+    },
+    {
+      "feature": "sales_log1p_ewm_14d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.007228410914288574,
+      "shap_share_pct": 0.2586361454580304,
+      "gain_share_pct": 0.05637321843618031,
+      "mean_signed_shap": 0.004098668042733902
+    },
+    {
+      "feature": "onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.007078045678703803,
+      "shap_share_pct": 0.2532560023804337,
+      "gain_share_pct": 0.007434160790456717,
+      "mean_signed_shap": 0.005938863602566012
+    },
+    {
+      "feature": "effective_log1p_promo",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00661545630747138,
+      "shap_share_pct": 0.23670432410368997,
+      "gain_share_pct": 0.0059058384221462425,
+      "mean_signed_shap": 0.005207076496795662
+    },
+    {
+      "feature": "promo_ratio_to_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006374919503942351,
+      "shap_share_pct": 0.2280977973797362,
+      "gain_share_pct": 0.014650951048118952,
+      "mean_signed_shap": 0.0008116647925728756
+    },
+    {
+      "feature": "sales_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.006250370405866663,
+      "shap_share_pct": 0.223641368570066,
+      "gain_share_pct": 0.010651057773101642,
+      "mean_signed_shap": 0.0006577291274827003
+    },
+    {
+      "feature": "target_lag_35_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.006213253761354898,
+      "shap_share_pct": 0.22231331652893438,
+      "gain_share_pct": 0.0050432128257250795,
+      "mean_signed_shap": 0.003041782534792349
+    },
+    {
+      "feature": "log1p_onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006118897213756008,
+      "shap_share_pct": 0.21893719222456426,
+      "gain_share_pct": 0.005022834264749273,
+      "mean_signed_shap": 0.005555942643305212
+    },
+    {
+      "feature": "doy_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.005735881602818713,
+      "shap_share_pct": 0.20523270275409752,
+      "gain_share_pct": 0.023888853988236588,
+      "mean_signed_shap": -0.004100307320543393
+    },
+    {
+      "feature": "sales_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.005648728597232331,
+      "shap_share_pct": 0.20211432477348398,
+      "gain_share_pct": 0.017848683107194643,
+      "mean_signed_shap": 0.00016995223081589956
+    },
+    {
+      "feature": "state_family_yoy_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00555790248227621,
+      "shap_share_pct": 0.1988645211087886,
+      "gain_share_pct": 0.027456693909581623,
+      "mean_signed_shap": 0.0016264830350386811
+    },
+    {
+      "feature": "sales_log1p_max_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.005522397923107192,
+      "shap_share_pct": 0.1975941502847518,
+      "gain_share_pct": 0.013362065383632611,
+      "mean_signed_shap": 0.00036106070322868174
+    },
+    {
+      "feature": "series_dow_effect_eb_26w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0051602313360914805,
+      "shap_share_pct": 0.18463564928223195,
+      "gain_share_pct": 0.009849735160240111,
+      "mean_signed_shap": -0.00026357220199096123
+    },
+    {
+      "feature": "sales_zero_rate_promo_eq0_180d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.005146540850940158,
+      "shap_share_pct": 0.1841457968996026,
+      "gain_share_pct": 0.024399767159311036,
+      "mean_signed_shap": 0.0015941900163932291
+    },
+    {
+      "feature": "yoy_projected_log1p",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.005026954976613744,
+      "shap_share_pct": 0.17986695470956138,
+      "gain_share_pct": 0.02492430859962037,
+      "mean_signed_shap": 0.0010237018078187046
+    },
+    {
+      "feature": "series_share_of_store_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.004879778475952888,
+      "shap_share_pct": 0.17460090615694232,
+      "gain_share_pct": 0.004352223443862953,
+      "mean_signed_shap": 0.001600556686478735
+    },
+    {
+      "feature": "is_national_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0048334512186860995,
+      "shap_share_pct": 0.17294329380047824,
+      "gain_share_pct": 0.007667680804689649,
+      "mean_signed_shap": 0.0014933373075969735
+    },
+    {
+      "feature": "store_sales_per_tx_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.00481240830835266,
+      "shap_share_pct": 0.17219036798007398,
+      "gain_share_pct": 0.004047222147322687,
+      "mean_signed_shap": -0.0034122837587989402
+    },
+    {
+      "feature": "target_same_dow_mean_21_49",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.004733426008376767,
+      "shap_share_pct": 0.16936434191882793,
+      "gain_share_pct": 0.006530479805316772,
+      "mean_signed_shap": 0.0006582753341990571
+    },
+    {
+      "feature": "yoy_origin_log1p_mean_28",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004656573599114172,
+      "shap_share_pct": 0.16661452440893104,
+      "gain_share_pct": 0.012851135686135615,
+      "mean_signed_shap": -0.0015124216113047107
+    },
+    {
+      "feature": "dow_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004550573135649472,
+      "shap_share_pct": 0.16282177499106357,
+      "gain_share_pct": 0.006203972051809717,
+      "mean_signed_shap": 0.0013543248658720397
+    },
+    {
+      "feature": "sales_log1p_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004537381830528706,
+      "shap_share_pct": 0.16234978351873985,
+      "gain_share_pct": 0.00429935625776206,
+      "mean_signed_shap": 0.003868121517169003
+    },
+    {
+      "feature": "sales_log1p_mean_140",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004503149290471771,
+      "shap_share_pct": 0.16112492617256138,
+      "gain_share_pct": 0.009494165102593892,
+      "mean_signed_shap": -0.0034007557535196244
+    },
+    {
+      "feature": "sales_log1p_median_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004289051145122081,
+      "shap_share_pct": 0.1534643878164064,
+      "gain_share_pct": 0.004176318190535201,
+      "mean_signed_shap": -0.002559662450414347
+    },
+    {
+      "feature": "sales_log1p_promo_eq0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004102017516799486,
+      "shap_share_pct": 0.14677223136957734,
+      "gain_share_pct": 0.017928313020355333,
+      "mean_signed_shap": -0.0017592539218472898
+    },
+    {
+      "feature": "month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004087128088144237,
+      "shap_share_pct": 0.14623948019077346,
+      "gain_share_pct": 0.01753478431837271,
+      "mean_signed_shap": -0.003926218432481127
+    },
+    {
+      "feature": "dow_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004021584884965003,
+      "shap_share_pct": 0.14389431171152436,
+      "gain_share_pct": 0.0022720753039888668,
+      "mean_signed_shap": 0.0010204082811191167
+    },
+    {
+      "feature": "sales_log1p_mean_nonzero_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0039338605241442445,
+      "shap_share_pct": 0.1407554903558373,
+      "gain_share_pct": 0.01006083701958162,
+      "mean_signed_shap": -0.0002684044842809986
+    },
+    {
+      "feature": "promo_streak_days",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.003775224186085503,
+      "shap_share_pct": 0.13507940310905575,
+      "gain_share_pct": 0.0017992539253800376,
+      "mean_signed_shap": 0.0017057774815229213
+    },
+    {
+      "feature": "family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003633200271361514,
+      "shap_share_pct": 0.1299977166495239,
+      "gain_share_pct": 0.0300923059062484,
+      "mean_signed_shap": 0.0010073518063623318
+    },
+    {
+      "feature": "dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0034685334929382386,
+      "shap_share_pct": 0.12410585724067358,
+      "gain_share_pct": 0.008191912451382784,
+      "mean_signed_shap": 0.0004758215310518641
+    },
+    {
+      "feature": "trans_log1p_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0031608878772558806,
+      "shap_share_pct": 0.1130981437680121,
+      "gain_share_pct": 0.003535832832663622,
+      "mean_signed_shap": 0.002110145729978938
+    },
+    {
+      "feature": "doy_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0030696371820148273,
+      "shap_share_pct": 0.10983314840909311,
+      "gain_share_pct": 0.02657353258098632,
+      "mean_signed_shap": -0.0013746561245031725
+    },
+    {
+      "feature": "sales_promo_lift_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0030200497684791153,
+      "shap_share_pct": 0.10805888603632759,
+      "gain_share_pct": 0.021977084929807232,
+      "mean_signed_shap": 0.0007127027976377468
+    },
+    {
+      "feature": "dayofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0028446804596276415,
+      "shap_share_pct": 0.10178408475416388,
+      "gain_share_pct": 0.03505561410194803,
+      "mean_signed_shap": -0.0010675412422871604
+    },
+    {
+      "feature": "sales_same_weekday_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.002833961070248936,
+      "shap_share_pct": 0.10140053965919814,
+      "gain_share_pct": 0.005184776250423696,
+      "mean_signed_shap": -0.0026251513113920797
+    },
+    {
+      "feature": "sales_log1p_momentum_14_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002827679792353753,
+      "shap_share_pct": 0.10117579240525473,
+      "gain_share_pct": 0.010140842161243243,
+      "mean_signed_shap": 0.0004590318983107848
+    },
+    {
+      "feature": "sales_nonzero_days_90",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.002804939015804217,
+      "shap_share_pct": 0.10036211608535045,
+      "gain_share_pct": 0.005787586875500658,
+      "mean_signed_shap": -0.0019406654687196487
+    },
+    {
+      "feature": "days_to_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0028029421807971994,
+      "shap_share_pct": 0.1002906683334926,
+      "gain_share_pct": 0.005017409270453373,
+      "mean_signed_shap": -0.0004256751247929898
+    },
+    {
+      "feature": "sales_log1p_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0027812873537468178,
+      "shap_share_pct": 0.09951584782795107,
+      "gain_share_pct": 0.0055688636577429255,
+      "mean_signed_shap": -0.0014341134499596471
+    },
+    {
+      "feature": "cluster",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0027354190281502775,
+      "shap_share_pct": 0.09787465627539935,
+      "gain_share_pct": 0.009477774306338008,
+      "mean_signed_shap": 4.22769858429939e-05
+    },
+    {
+      "feature": "sales_log1p_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0027241707898194075,
+      "shap_share_pct": 0.09747218870132454,
+      "gain_share_pct": 0.00985846807223725,
+      "mean_signed_shap": -0.0006190617129934434
+    },
+    {
+      "feature": "state_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0027174854524647006,
+      "shap_share_pct": 0.09723298399851912,
+      "gain_share_pct": 0.006644699856505797,
+      "mean_signed_shap": -2.6988558481526802e-05
+    },
+    {
+      "feature": "is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002708816559743533,
+      "shap_share_pct": 0.0969228066960141,
+      "gain_share_pct": 0.0052950751854400225,
+      "mean_signed_shap": 0.0006233527776798959
+    },
+    {
+      "feature": "is_transfer_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0026935957088183556,
+      "shap_share_pct": 0.09637819706319734,
+      "gain_share_pct": 0.0007281580303590596,
+      "mean_signed_shap": 0.002297141366071731
+    },
+    {
+      "feature": "effective_log1p_promo_clipped",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002652983501421146,
+      "shap_share_pct": 0.09492507203968861,
+      "gain_share_pct": 0.0024701083893584456,
+      "mean_signed_shap": 0.0022049292268172586
+    },
+    {
+      "feature": "weekofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002534382980511637,
+      "shap_share_pct": 0.09068148628604597,
+      "gain_share_pct": 0.014170272932483333,
+      "mean_signed_shap": -0.00039743018612008733
+    },
+    {
+      "feature": "sales_log1p_trend_7_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0025227118136093595,
+      "shap_share_pct": 0.09026388611688078,
+      "gain_share_pct": 0.009073327441939383,
+      "mean_signed_shap": -0.0003986929609849857
+    },
+    {
+      "feature": "state_family_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0025211674298600373,
+      "shap_share_pct": 0.09020862729654405,
+      "gain_share_pct": 0.00899341245920542,
+      "mean_signed_shap": 0.000417145587395328
+    },
+    {
+      "feature": "sales_log1p_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002459432230484841,
+      "shap_share_pct": 0.0879997110914731,
+      "gain_share_pct": 0.0050221202433158455,
+      "mean_signed_shap": -0.000779667499730268
+    },
+    {
+      "feature": "promo_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0023729493086417294,
+      "shap_share_pct": 0.08490530904119177,
+      "gain_share_pct": 0.0042396504186796346,
+      "mean_signed_shap": -0.0011713300765638257
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0023257880058093297,
+      "shap_share_pct": 0.08321785411866663,
+      "gain_share_pct": 0.023908708992476314,
+      "mean_signed_shap": 0.0009751481237086144
+    },
+    {
+      "feature": "promo_is_zero",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0023214852150757626,
+      "shap_share_pct": 0.08306389812152727,
+      "gain_share_pct": 0.0021505120734775737,
+      "mean_signed_shap": 0.0021426682270191395
+    },
+    {
+      "feature": "promo_lag_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0023186298130965406,
+      "shap_share_pct": 0.08296173041545796,
+      "gain_share_pct": 0.0020260992174737282,
+      "mean_signed_shap": -0.001446239420834059
+    },
+    {
+      "feature": "is_month_start",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.002318103205739977,
+      "shap_share_pct": 0.08294288814175681,
+      "gain_share_pct": 0.002307084787929253,
+      "mean_signed_shap": 0.000770981660355808
+    },
+    {
+      "feature": "sales_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0023024389385190363,
+      "shap_share_pct": 0.08238241285286028,
+      "gain_share_pct": 0.004066917134637317,
+      "mean_signed_shap": -0.002097205710726441
+    },
+    {
+      "feature": "city_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.002231340030938031,
+      "shap_share_pct": 0.07983845850091849,
+      "gain_share_pct": 0.007394765139559151,
+      "mean_signed_shap": 4.227911145327212e-05
+    },
+    {
+      "feature": "sales_same_weekday_zero_rate_8",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0021873820969042336,
+      "shap_share_pct": 0.07826562171070142,
+      "gain_share_pct": 0.004757444744595673,
+      "mean_signed_shap": 0.0010397621435419505
+    },
+    {
+      "feature": "is_pre_or_post_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0021821732973994097,
+      "shap_share_pct": 0.0780792482681335,
+      "gain_share_pct": 0.0028171665318330167,
+      "mean_signed_shap": -0.00034068442023018106
+    },
+    {
+      "feature": "yoy_seasonal_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00215985782199405,
+      "shap_share_pct": 0.07728078943515586,
+      "gain_share_pct": 0.014364220739681986,
+      "mean_signed_shap": 0.0005551202292435267
+    },
+    {
+      "feature": "city",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0020708427012293565,
+      "shap_share_pct": 0.07409578404530563,
+      "gain_share_pct": 0.012222817069383619,
+      "mean_signed_shap": 0.00012154560769373572
+    },
+    {
+      "feature": "promo_std_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0020651812369716113,
+      "shap_share_pct": 0.073893214032251,
+      "gain_share_pct": 0.0065428694100329665,
+      "mean_signed_shap": -0.0010779840844061743
+    },
+    {
+      "feature": "sales_zero_rate_14",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0019662854406621894,
+      "shap_share_pct": 0.07035467314646507,
+      "gain_share_pct": 0.002729353426700865,
+      "mean_signed_shap": 0.000638354222135938
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.001947021150812917,
+      "shap_share_pct": 0.06966538725352377,
+      "gain_share_pct": 0.011518597711715728,
+      "mean_signed_shap": -0.0009791581544800801
+    },
+    {
+      "feature": "state_family_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0019342446417588736,
+      "shap_share_pct": 0.06920823739121926,
+      "gain_share_pct": 0.004936261870877722,
+      "mean_signed_shap": 0.0015791303552670007
+    },
+    {
+      "feature": "sales_origin_lag_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0018963744057520593,
+      "shap_share_pct": 0.06785322147077302,
+      "gain_share_pct": 0.002230238494198635,
+      "mean_signed_shap": -0.00013936004764271336
+    },
+    {
+      "feature": "promo_same_weekday_mean_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0018917954053229247,
+      "shap_share_pct": 0.06768938255305171,
+      "gain_share_pct": 0.0017023107438684003,
+      "mean_signed_shap": 3.9547784591648086e-05
+    },
+    {
+      "feature": "is_post_payday_1_2",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0018770890407700993,
+      "shap_share_pct": 0.06716318149907942,
+      "gain_share_pct": 0.0014607626698573894,
+      "mean_signed_shap": 0.00016473483119413605
+    },
+    {
+      "feature": "sales_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0018509839977042847,
+      "shap_share_pct": 0.0662291300463304,
+      "gain_share_pct": 0.005415993118849469,
+      "mean_signed_shap": -0.000214190520781391
+    },
+    {
+      "feature": "promo_diff_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.001766751527204091,
+      "shap_share_pct": 0.06321525026681851,
+      "gain_share_pct": 0.0007840485799903112,
+      "mean_signed_shap": -0.00012350559414500432
+    },
+    {
+      "feature": "sales_zero_rate_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0017449800618637725,
+      "shap_share_pct": 0.0624362563851256,
+      "gain_share_pct": 0.0037186697859207508,
+      "mean_signed_shap": 0.0008446164846670051
+    },
+    {
+      "feature": "sales_log1p_momentum_3_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.001729462623617241,
+      "shap_share_pct": 0.06188103471011918,
+      "gain_share_pct": 0.009338306634524693,
+      "mean_signed_shap": 0.00034721539969412334
+    },
+    {
+      "feature": "sales_same_weekday_log1p_std_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0017101986633370624,
+      "shap_share_pct": 0.06119176060932433,
+      "gain_share_pct": 0.01628900344998091,
+      "mean_signed_shap": -0.0006999336935304568
+    },
+    {
+      "feature": "sales_log1p_mean_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0016976875605174185,
+      "shap_share_pct": 0.06074410711437629,
+      "gain_share_pct": 0.0041603921176001065,
+      "mean_signed_shap": 0.000687154426735914
+    },
+    {
+      "feature": "sales_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0015855572094093412,
+      "shap_share_pct": 0.05673202726123432,
+      "gain_share_pct": 0.004382778644962502,
+      "mean_signed_shap": -0.0010525199774528333
+    },
+    {
+      "feature": "origin_dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0015385456859233146,
+      "shap_share_pct": 0.05504993151837875,
+      "gain_share_pct": 0.003727439960358853,
+      "mean_signed_shap": -0.0010864602347959696
+    },
+    {
+      "feature": "sales_zero_rate_7",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0015140368760276982,
+      "shap_share_pct": 0.05417299408408933,
+      "gain_share_pct": 0.004793739954578977,
+      "mean_signed_shap": -0.0009933986149777499
+    },
+    {
+      "feature": "promo_lag_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0015061334853099535,
+      "shap_share_pct": 0.05389020682482524,
+      "gain_share_pct": 0.001184253604362548,
+      "mean_signed_shap": 0.000996853418670132
+    },
+    {
+      "feature": "sales_std_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0014701533835240357,
+      "shap_share_pct": 0.05260282084892528,
+      "gain_share_pct": 0.005304676490186502,
+      "mean_signed_shap": -0.000143384286846203
+    },
+    {
+      "feature": "trans_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0014636168687560407,
+      "shap_share_pct": 0.05236894109245185,
+      "gain_share_pct": 0.002550181184880545,
+      "mean_signed_shap": -0.0002513471161072122
+    },
+    {
+      "feature": "days_in_month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.001456124811168595,
+      "shap_share_pct": 0.05210087153761564,
+      "gain_share_pct": 0.005477470053675051,
+      "mean_signed_shap": -4.11109263933735e-05
+    },
+    {
+      "feature": "sales_origin_lag_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0014416451033213507,
+      "shap_share_pct": 0.0515827803735443,
+      "gain_share_pct": 0.0015487701863129222,
+      "mean_signed_shap": -0.0005985079450321711
+    },
+    {
+      "feature": "trans_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0013955349168923857,
+      "shap_share_pct": 0.049932934919854795,
+      "gain_share_pct": 0.0027523328558350306,
+      "mean_signed_shap": 0.00024102010955285376
+    },
+    {
+      "feature": "sales_log1p_trend_7_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0013550836593230228,
+      "shap_share_pct": 0.04848556876141059,
+      "gain_share_pct": 0.014782914999592878,
+      "mean_signed_shap": 0.00013062489688561778
+    },
+    {
+      "feature": "is_pre_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0013499600856007202,
+      "shap_share_pct": 0.04830224473982142,
+      "gain_share_pct": 0.004586273772426208,
+      "mean_signed_shap": 0.0005377111162203815
+    },
+    {
+      "feature": "sales_log1p_promo_gt0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.001342922090355457,
+      "shap_share_pct": 0.048050421761912314,
+      "gain_share_pct": 0.011341739526193504,
+      "mean_signed_shap": 0.0002116196264129493
+    },
+    {
+      "feature": "promo_at_origin",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0013362826502275097,
+      "shap_share_pct": 0.047812859284757446,
+      "gain_share_pct": 0.000826893559294483,
+      "mean_signed_shap": -0.0006225691492255496
+    },
+    {
+      "feature": "sales_same_weekday_recent_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0013337867903707827,
+      "shap_share_pct": 0.047723556175041974,
+      "gain_share_pct": 0.0016119728018563193,
+      "mean_signed_shap": -0.0005673950660851972
+    },
+    {
+      "feature": "days_since_last_sale",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0013136708362605119,
+      "shap_share_pct": 0.047003797310336756,
+      "gain_share_pct": 0.007888077295723281,
+      "mean_signed_shap": 0.00041990878901568697
+    },
+    {
+      "feature": "sales_same_weekday_std_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0011893456683968351,
+      "shap_share_pct": 0.04255538083526858,
+      "gain_share_pct": 0.0021055977871497385,
+      "mean_signed_shap": -0.00034029439164175813
+    },
+    {
+      "feature": "sales_log1p_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.001178971075874616,
+      "shap_share_pct": 0.04218417274368923,
+      "gain_share_pct": 0.0026981634849670196,
+      "mean_signed_shap": 0.000960407622527902
+    },
+    {
+      "feature": "sales_log1p_ewm_28d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.001161023973843818,
+      "shap_share_pct": 0.04154201648743488,
+      "gain_share_pct": 0.001903463002674857,
+      "mean_signed_shap": -0.0005400515857827247
+    },
+    {
+      "feature": "sales_log1p_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00107392524426114,
+      "shap_share_pct": 0.03842558052928733,
+      "gain_share_pct": 0.0016718048767346368,
+      "mean_signed_shap": -0.0007907669164302817
+    },
+    {
+      "feature": "sales_origin_lag_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0010301503545618739,
+      "shap_share_pct": 0.03685929315659679,
+      "gain_share_pct": 0.0032957582573659022,
+      "mean_signed_shap": 0.0007761232632390814
+    },
+    {
+      "feature": "promo_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0009594732036393469,
+      "shap_share_pct": 0.03433042946811666,
+      "gain_share_pct": 0.0028921942618174716,
+      "mean_signed_shap": 0.0003512940942578016
+    },
+    {
+      "feature": "is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0009515575531832618,
+      "shap_share_pct": 0.03404720354930398,
+      "gain_share_pct": 0.0014904772893818028,
+      "mean_signed_shap": 2.9683026150947053e-05
+    },
+    {
+      "feature": "sales_nonzero_days_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0009446043252025827,
+      "shap_share_pct": 0.033798413586373276,
+      "gain_share_pct": 0.002306992277977984,
+      "mean_signed_shap": 0.0005175865908550024
+    },
+    {
+      "feature": "is_post_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0009077224789223372,
+      "shap_share_pct": 0.03247876274299879,
+      "gain_share_pct": 0.002144424583956868,
+      "mean_signed_shap": -0.0005776622572683791
+    },
+    {
+      "feature": "sales_observed_days_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0008885345082090676,
+      "shap_share_pct": 0.03179220758678434,
+      "gain_share_pct": 0.002669942397324001,
+      "mean_signed_shap": 0.0008519740951200034
+    },
+    {
+      "feature": "store_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0008611557357617968,
+      "shap_share_pct": 0.03081258146188638,
+      "gain_share_pct": 0.0036689784925782037,
+      "mean_signed_shap": -0.0001103505387644604
+    },
+    {
+      "feature": "state",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0008378725169271886,
+      "shap_share_pct": 0.02997949628664609,
+      "gain_share_pct": 0.00446482900302467,
+      "mean_signed_shap": 1.7705770724899743e-06
+    },
+    {
+      "feature": "horizon",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0008209407823454904,
+      "shap_share_pct": 0.029373670383822485,
+      "gain_share_pct": 0.001694615392976617,
+      "mean_signed_shap": 9.62087200328769e-05
+    },
+    {
+      "feature": "origin_is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0008113595306116876,
+      "shap_share_pct": 0.029030848421087167,
+      "gain_share_pct": 0.0005847068006213708,
+      "mean_signed_shap": -0.0007807531779188461
+    },
+    {
+      "feature": "promo_nonzero_rate_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0007745415926609383,
+      "shap_share_pct": 0.02771348424959666,
+      "gain_share_pct": 0.0023453270083758407,
+      "mean_signed_shap": 5.014021788329086e-05
+    },
+    {
+      "feature": "is_month_end",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0006569702222198673,
+      "shap_share_pct": 0.023506722012686717,
+      "gain_share_pct": 0.00038773313928601547,
+      "mean_signed_shap": 0.00020474416476858016
+    },
+    {
+      "feature": "series_payday_lift_180d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0006246843747147724,
+      "shap_share_pct": 0.022351518296326693,
+      "gain_share_pct": 0.004432589109713376,
+      "mean_signed_shap": -4.309974758962511e-05
+    },
+    {
+      "feature": "origin_store_zero_rate",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0006170286731684856,
+      "shap_share_pct": 0.0220775934790761,
+      "gain_share_pct": 0.0010806681714664514,
+      "mean_signed_shap": -0.0002322351309872323
+    },
+    {
+      "feature": "type",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0005886192644634245,
+      "shap_share_pct": 0.021061090675161837,
+      "gain_share_pct": 0.0011200948231841375,
+      "mean_signed_shap": -2.9405698434793887e-05
+    },
+    {
+      "feature": "trans_at_origin",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0005542865652407573,
+      "shap_share_pct": 0.019832649584109872,
+      "gain_share_pct": 0.0025014314322223978,
+      "mean_signed_shap": -1.0443491850379735e-06
+    },
+    {
+      "feature": "is_sierra_region",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0005098352687509584,
+      "shap_share_pct": 0.01824216003930441,
+      "gain_share_pct": 0.00029563406565943516,
+      "mean_signed_shap": 2.979313296749476e-05
+    },
+    {
+      "feature": "promo_lead_7_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0004529938517534424,
+      "shap_share_pct": 0.016208345806974344,
+      "gain_share_pct": 0.0005174397748001127,
+      "mean_signed_shap": -0.00014676112305221599
+    },
+    {
+      "feature": "target_lag_21_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00042975796008563823,
+      "shap_share_pct": 0.015376954021352161,
+      "gain_share_pct": 0.0015340862653862974,
+      "mean_signed_shap": -4.475947629811684e-05
+    },
+    {
+      "feature": "sales_observed_days_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.00038037487797528546,
+      "shap_share_pct": 0.01361000272883338,
+      "gain_share_pct": 0.0012224675329333573,
+      "mean_signed_shap": 0.0003784968220441016
+    },
+    {
+      "feature": "sales_observed_days_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.000333473239744256,
+      "shap_share_pct": 0.011931838735173048,
+      "gain_share_pct": 0.0011595536786162138,
+      "mean_signed_shap": 0.0003333847696823692
+    },
+    {
+      "feature": "sales_same_weekday_recent_2",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00029995611654020445,
+      "shap_share_pct": 0.01073257936058463,
+      "gain_share_pct": 0.0006650862267311849,
+      "mean_signed_shap": 2.1566659569922428e-05
+    },
+    {
+      "feature": "is_transferred_original",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00024751479953298713,
+      "shap_share_pct": 0.008856202899102814,
+      "gain_share_pct": 5.3796855728414436e-05,
+      "mean_signed_shap": -0.00017169518912576963
+    },
+    {
+      "feature": "origin_is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00024433078119661246,
+      "shap_share_pct": 0.008742277135978336,
+      "gain_share_pct": 0.00019818647732568081,
+      "mean_signed_shap": -0.00024371744488203107
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00022608204776128007,
+      "shap_share_pct": 0.008089328357723942,
+      "gain_share_pct": 0.0008935828586443748,
+      "mean_signed_shap": 0.00014903302924323768
+    },
+    {
+      "feature": "same_weekday_recency_days",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00020097875057332275,
+      "shap_share_pct": 0.007191119871797031,
+      "gain_share_pct": 0.00021594824004342647,
+      "mean_signed_shap": 3.906776091982002e-05
+    },
+    {
+      "feature": "is_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00018834579927962195,
+      "shap_share_pct": 0.006739106577712824,
+      "gain_share_pct": 7.057147866619668e-05,
+      "mean_signed_shap": 0.00010481273593189404
+    },
+    {
+      "feature": "promo_new_surge",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00014518061488224843,
+      "shap_share_pct": 0.0051946347646268385,
+      "gain_share_pct": 0.0002776983038682914,
+      "mean_signed_shap": 3.3797484965519994e-05
+    },
+    {
+      "feature": "sales_observed_days_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0001177712753394266,
+      "shap_share_pct": 0.004213914933814132,
+      "gain_share_pct": 0.001649788821247477,
+      "mean_signed_shap": 0.00011496360917399322
+    },
+    {
+      "feature": "is_additional_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 9.685544952612464e-05,
+      "shap_share_pct": 0.003465536260884688,
+      "gain_share_pct": 0.0012645122595642615,
+      "mean_signed_shap": -7.025025464600024e-05
+    },
+    {
+      "feature": "is_local_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 8.619041222326395e-05,
+      "shap_share_pct": 0.00308393591028405,
+      "gain_share_pct": 0.00010325277011396361,
+      "mean_signed_shap": 2.9483828956280835e-05
+    },
+    {
+      "feature": "is_store_promo_dropout",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 6.07125516763592e-05,
+      "shap_share_pct": 0.0021723253606758287,
+      "gain_share_pct": 0.00031121147838964695,
+      "mean_signed_shap": 2.7738162060616392e-05
+    },
+    {
+      "feature": "is_event",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 4.1663051777665384e-05,
+      "shap_share_pct": 0.0014907247592265938,
+      "gain_share_pct": 0.00021575354187536048,
+      "mean_signed_shap": 3.594253493119089e-05
+    },
+    {
+      "feature": "sales_origin_lag_7_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 2.3263227201414042e-05,
+      "shap_share_pct": 0.0008323698646399241,
+      "gain_share_pct": 0.00011455092315498727,
+      "mean_signed_shap": 2.3221060694764576e-05
+    },
+    {
+      "feature": "origin_is_jan1",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.68484143583265e-05,
+      "shap_share_pct": 0.0006028446637010509,
+      "gain_share_pct": 4.3558096437790423e-05,
+      "mean_signed_shap": 1.6837559007726977e-05
+    },
+    {
+      "feature": "sales_yoy_lag_364_missing",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.5356130045389245e-05,
+      "shap_share_pct": 0.0005494499871667322,
+      "gain_share_pct": 5.622833748145225e-05,
+      "mean_signed_shap": 2.960200009388076e-06
+    },
+    {
+      "feature": "sales_origin_lag_14_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 1.0355085020838875e-05,
+      "shap_share_pct": 0.0003705101034566109,
+      "gain_share_pct": 4.2335337248999574e-05,
+      "mean_signed_shap": 1.0316313483060656e-05
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 8.090358346017285e-06,
+      "shap_share_pct": 0.0002894770541962276,
+      "gain_share_pct": 2.590178987611337e-05,
+      "mean_signed_shap": -7.919237840877684e-06
+    },
+    {
+      "feature": "sales_origin_lag_28_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 7.108413783308256e-06,
+      "shap_share_pct": 0.00025434258829992485,
+      "gain_share_pct": 2.3542805894172155e-05,
+      "mean_signed_shap": 6.913263362896517e-06
+    },
+    {
+      "feature": "sales_same_weekday_recent_3_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 3.236740299993614e-06,
+      "shap_share_pct": 0.000115812181261614,
+      "gain_share_pct": 3.299185942336407e-06,
+      "mean_signed_shap": -3.236587500311475e-06
+    },
+    {
+      "feature": "sales_same_weekday_recent_4_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 3.1243521314209705e-06,
+      "shap_share_pct": 0.00011179087657108274,
+      "gain_share_pct": 8.482930607527937e-06,
+      "mean_signed_shap": -2.1311813849278046e-06
+    },
+    {
+      "feature": "is_bridge_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.3350508937201525e-06,
+      "shap_share_pct": 4.7768786422964836e-05,
+      "gain_share_pct": 4.26626385817972e-06,
+      "mean_signed_shap": 1.3104986192178198e-06
+    },
+    {
+      "feature": "sales_at_origin_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 9.067722197543961e-07,
+      "shap_share_pct": 3.244476199632062e-05,
+      "gain_share_pct": 3.2594260818905503e-06,
+      "mean_signed_shap": 9.067722197544977e-07
+    },
+    {
+      "feature": "sales_same_weekday_recent_2_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 3.296435965985825e-07,
+      "shap_share_pct": 1.179481219456523e-05,
+      "gain_share_pct": 1.5195366211737565e-06,
+      "mean_signed_shap": 3.2964359659858384e-07
+    },
+    {
+      "feature": "is_regional_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.6846489082547518e-07,
+      "shap_share_pct": 6.027757763740403e-06,
+      "gain_share_pct": 8.731583954749428e-07,
+      "mean_signed_shap": 1.6846489082547566e-07
+    },
+    {
+      "feature": "is_work_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 1.168219281652214e-07,
+      "shap_share_pct": 4.179946818726409e-06,
+      "gain_share_pct": 9.620938739718212e-07,
+      "mean_signed_shap": -1.1682192816523514e-07
+    },
+    {
+      "feature": "is_earthquake_window",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_new_year_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "has_sale_last_90d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_same_weekday_recent_1_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    }
+  ],
+  "catboost_ctr_d8": [
+    {
+      "feature": "promo_rolling_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.30569029645902535,
+      "shap_share_pct": 10.22809015656981,
+      "gain_share_pct": 2.536280542328466,
+      "mean_signed_shap": -0.06321135341045984
+    },
+    {
+      "feature": "deseason_eb_ewm_7d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.2868757326386612,
+      "shap_share_pct": 9.598573756342773,
+      "gain_share_pct": 18.939601333570682,
+      "mean_signed_shap": 0.0369364497315399
+    },
+    {
+      "feature": "promo_horizon_mean_16",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.20863900619741677,
+      "shap_share_pct": 6.980851503247974,
+      "gain_share_pct": 1.6078451293971308,
+      "mean_signed_shap": -0.025710194503533262
+    },
+    {
+      "feature": "deseason_ewm_3d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.19010915109328808,
+      "shap_share_pct": 6.360861170585886,
+      "gain_share_pct": 12.171236765510894,
+      "mean_signed_shap": 0.015373345318647778
+    },
+    {
+      "feature": "deseason_eb_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.15733573373849616,
+      "shap_share_pct": 5.264295557196739,
+      "gain_share_pct": 4.753045822901354,
+      "mean_signed_shap": 0.01876890694088255
+    },
+    {
+      "feature": "deseason_eb_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.1405162010111873,
+      "shap_share_pct": 4.701530892701245,
+      "gain_share_pct": 12.525851359701354,
+      "mean_signed_shap": -0.0015001051791843718
+    },
+    {
+      "feature": "cluster_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.1273216476315213,
+      "shap_share_pct": 4.260054394735317,
+      "gain_share_pct": 1.7140875948698937,
+      "mean_signed_shap": -0.00919687670362238
+    },
+    {
+      "feature": "deseason_eb_ewm_56d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.12726237580073133,
+      "shap_share_pct": 4.258071218834456,
+      "gain_share_pct": 2.5228336857921407,
+      "mean_signed_shap": -0.008977935688822162
+    },
+    {
+      "feature": "deseason_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.08615274877128089,
+      "shap_share_pct": 2.8825844061003183,
+      "gain_share_pct": 3.403719645002266,
+      "mean_signed_shap": 0.027182264701925748
+    },
+    {
+      "feature": "sales_same_weekday_log1p_median_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.08167355768268886,
+      "shap_share_pct": 2.73271517304547,
+      "gain_share_pct": 4.530054086435003,
+      "mean_signed_shap": 0.018233750058737636
+    },
+    {
+      "feature": "sales_zero_rate_7",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.06955944556852793,
+      "shap_share_pct": 2.3273891541770872,
+      "gain_share_pct": 1.440634783774121,
+      "mean_signed_shap": 0.01810942631739952
+    },
+    {
+      "feature": "family_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.060629964145912395,
+      "shap_share_pct": 2.0286176782752703,
+      "gain_share_pct": 0.5657405156915293,
+      "mean_signed_shap": 0.0008110046301828026
+    },
+    {
+      "feature": "family_promo_gt0_rate_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.05071864522514945,
+      "shap_share_pct": 1.6969949062529084,
+      "gain_share_pct": 0.9542182051736036,
+      "mean_signed_shap": 0.007579303020407309
+    },
+    {
+      "feature": "sales_log1p_promo_eq0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.04905419308107368,
+      "shap_share_pct": 1.6413040099827194,
+      "gain_share_pct": 3.847650801517148,
+      "mean_signed_shap": -0.0029252156816793992
+    },
+    {
+      "feature": "sales_zero_rate_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.04879664790479,
+      "shap_share_pct": 1.6326868071701588,
+      "gain_share_pct": 0.499592778709411,
+      "mean_signed_shap": -0.003860277951150601
+    },
+    {
+      "feature": "sales_zero_rate_promo_eq0_180d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.04225813050318807,
+      "shap_share_pct": 1.4139145849290478,
+      "gain_share_pct": 1.0096241700047364,
+      "mean_signed_shap": 0.0026704788468826252
+    },
+    {
+      "feature": "promo_diff_same_weekday_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.040850768231382846,
+      "shap_share_pct": 1.366825657456637,
+      "gain_share_pct": 0.6833569092118302,
+      "mean_signed_shap": -0.01235648306891438
+    },
+    {
+      "feature": "family",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.038742321607978254,
+      "shap_share_pct": 1.2962791520415133,
+      "gain_share_pct": 0.610855622071585,
+      "mean_signed_shap": 0.0009213795022311064
+    },
+    {
+      "feature": "day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.03636597500758421,
+      "shap_share_pct": 1.216768982586899,
+      "gain_share_pct": 0.7965920846731901,
+      "mean_signed_shap": 0.023354501428632893
+    },
+    {
+      "feature": "family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.02977875060993476,
+      "shap_share_pct": 0.9963670731996778,
+      "gain_share_pct": 0.7179787800234145,
+      "mean_signed_shap": -0.02789008239477818
+    },
+    {
+      "feature": "sales_zero_rate_14",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.027929307074455005,
+      "shap_share_pct": 0.9344865508556928,
+      "gain_share_pct": 0.8066598753513742,
+      "mean_signed_shap": 0.009890894155899365
+    },
+    {
+      "feature": "deseason_ewm_7d_pred",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.026045701075476387,
+      "shap_share_pct": 0.8714629868100757,
+      "gain_share_pct": 1.6526905259338656,
+      "mean_signed_shap": -0.0020194642965308384
+    },
+    {
+      "feature": "family_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.024663695475923425,
+      "shap_share_pct": 0.8252224681123986,
+      "gain_share_pct": 0.5726844698531025,
+      "mean_signed_shap": 0.002500739553446122
+    },
+    {
+      "feature": "sales_same_weekday_recent_1",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.024434789112782608,
+      "shap_share_pct": 0.8175634912108187,
+      "gain_share_pct": 0.9550170379391304,
+      "mean_signed_shap": 0.005943593990064342
+    },
+    {
+      "feature": "sales_log1p_mean_140",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.024090077041698004,
+      "shap_share_pct": 0.8060297716850379,
+      "gain_share_pct": 0.3164182342699252,
+      "mean_signed_shap": 0.002758268502277346
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.02378150797151015,
+      "shap_share_pct": 0.7957053606521436,
+      "gain_share_pct": 1.21848304516493,
+      "mean_signed_shap": 0.0024165709776433376
+    },
+    {
+      "feature": "promo_regime_level_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.02341531116941884,
+      "shap_share_pct": 0.7834527836151112,
+      "gain_share_pct": 0.6801333125822173,
+      "mean_signed_shap": 0.0054560916498592885
+    },
+    {
+      "feature": "sales_same_weekday_zero_rate_8",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.023381645726649556,
+      "shap_share_pct": 0.7823263717276759,
+      "gain_share_pct": 1.0155031353683786,
+      "mean_signed_shap": 0.0014119155114160381
+    },
+    {
+      "feature": "sales_log1p_promo_gt0_mean_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.023313968641328328,
+      "shap_share_pct": 0.7800619644559449,
+      "gain_share_pct": 0.20154656654027275,
+      "mean_signed_shap": -0.003177470178890529
+    },
+    {
+      "feature": "state_family_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.022803649978858403,
+      "shap_share_pct": 0.7629872147868066,
+      "gain_share_pct": 0.30518130781275415,
+      "mean_signed_shap": -0.00039570699348811703
+    },
+    {
+      "feature": "promo_is_zero",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.022330961324472202,
+      "shap_share_pct": 0.7471715273768604,
+      "gain_share_pct": 0.1387904839272162,
+      "mean_signed_shap": 0.0006998015373080806
+    },
+    {
+      "feature": "sales_yoy_lag_364",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.021401340287026057,
+      "shap_share_pct": 0.716067341563368,
+      "gain_share_pct": 0.38803369026312345,
+      "mean_signed_shap": -0.001242043766275688
+    },
+    {
+      "feature": "sales_same_weekday_log1p_mean_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.02072503719582647,
+      "shap_share_pct": 0.6934389196929884,
+      "gain_share_pct": 0.4399410904645207,
+      "mean_signed_shap": 0.0013988926309865975
+    },
+    {
+      "feature": "sales_yoy_same_weekday_log1p_mean_3",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.020310173477480507,
+      "shap_share_pct": 0.6795579965394428,
+      "gain_share_pct": 0.20185177396371753,
+      "mean_signed_shap": 0.003084599786870839
+    },
+    {
+      "feature": "trans_same_weekday_log1p_mean_4",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.017491185603103445,
+      "shap_share_pct": 0.5852374948310399,
+      "gain_share_pct": 0.15513969564059704,
+      "mean_signed_shap": -0.0026159880125233874
+    },
+    {
+      "feature": "series_dow_effect_eb_26w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0170110961866253,
+      "shap_share_pct": 0.5691741853579123,
+      "gain_share_pct": 0.44236500327379963,
+      "mean_signed_shap": -0.0012301325156484954
+    },
+    {
+      "feature": "promo_zscore_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.01469139622671358,
+      "shap_share_pct": 0.4915593555743026,
+      "gain_share_pct": 0.3103462917543924,
+      "mean_signed_shap": -0.002190372204850185
+    },
+    {
+      "feature": "series_dow_effect_8w",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.013695683809703577,
+      "shap_share_pct": 0.45824381861037594,
+      "gain_share_pct": 0.2188590514992313,
+      "mean_signed_shap": -0.0003247393845084324
+    },
+    {
+      "feature": "deseason_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.013475868610470279,
+      "shap_share_pct": 0.4508890229181814,
+      "gain_share_pct": 1.1669756313710304,
+      "mean_signed_shap": 0.009118568878706972
+    },
+    {
+      "feature": "sales_log1p_mean_90",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.013431971675742862,
+      "shap_share_pct": 0.44942027559060876,
+      "gain_share_pct": 0.07413941620175779,
+      "mean_signed_shap": 0.003757283802784604
+    },
+    {
+      "feature": "is_workday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.013119064770783163,
+      "shap_share_pct": 0.43895072496498067,
+      "gain_share_pct": 0.27351935036674885,
+      "mean_signed_shap": 0.00019486451793335102
+    },
+    {
+      "feature": "promo_diff_horizon_mean",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.01304320930790932,
+      "shap_share_pct": 0.4364126773981159,
+      "gain_share_pct": 0.25299035873455333,
+      "mean_signed_shap": -0.0023287070883419255
+    },
+    {
+      "feature": "sales_log1p_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.012396519820027789,
+      "shap_share_pct": 0.4147750969384926,
+      "gain_share_pct": 0.5136174866681263,
+      "mean_signed_shap": 0.0006592582248111611
+    },
+    {
+      "feature": "days_since_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.012180245591992015,
+      "shap_share_pct": 0.4075387785845375,
+      "gain_share_pct": 0.20043363100981068,
+      "mean_signed_shap": 0.0031251527676803828
+    },
+    {
+      "feature": "sales_log1p_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.011130635417800686,
+      "shap_share_pct": 0.37241987682273153,
+      "gain_share_pct": 0.5836701054961512,
+      "mean_signed_shap": -0.0023364115284568603
+    },
+    {
+      "feature": "yoy_origin_log1p_mean_28",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.010524826247557097,
+      "shap_share_pct": 0.3521501107140166,
+      "gain_share_pct": 0.11758348176494356,
+      "mean_signed_shap": 0.0016053496552864191
+    },
+    {
+      "feature": "sales_nonzero_days_90",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.010355736523246655,
+      "shap_share_pct": 0.3464925384428975,
+      "gain_share_pct": 0.05710701544610896,
+      "mean_signed_shap": 0.009960555455794433
+    },
+    {
+      "feature": "series_share_of_store_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.00981904877544437,
+      "shap_share_pct": 0.32853550567465606,
+      "gain_share_pct": 0.07017638646032366,
+      "mean_signed_shap": -0.0069109651164399955
+    },
+    {
+      "feature": "promo_ratio_to_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00937579456406553,
+      "shap_share_pct": 0.3137046651514937,
+      "gain_share_pct": 0.18019129768132286,
+      "mean_signed_shap": 0.002458897697305195
+    },
+    {
+      "feature": "store_total_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.009238453906626327,
+      "shap_share_pct": 0.3091093847558694,
+      "gain_share_pct": 0.16057200987014975,
+      "mean_signed_shap": 0.003912068592006727
+    },
+    {
+      "feature": "state_family_yoy_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.007740939756158287,
+      "shap_share_pct": 0.25900406600958326,
+      "gain_share_pct": 0.58659605306421,
+      "mean_signed_shap": 0.0008342783172647991
+    },
+    {
+      "feature": "is_national_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0072231307626909845,
+      "shap_share_pct": 0.2416786973916882,
+      "gain_share_pct": 0.1955216099181044,
+      "mean_signed_shap": 0.003042466082115167
+    },
+    {
+      "feature": "sales_mean_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0069876275242148865,
+      "shap_share_pct": 0.23379899567004536,
+      "gain_share_pct": 0.421851093457627,
+      "mean_signed_shap": 0.002226851602675995
+    },
+    {
+      "feature": "sales_same_weekday_mean_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.006661779385812372,
+      "shap_share_pct": 0.22289644437699807,
+      "gain_share_pct": 0.8020462616659291,
+      "mean_signed_shap": 0.0015689934243125518
+    },
+    {
+      "feature": "promo_diff_from_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.006440955283347957,
+      "shap_share_pct": 0.21550789179645388,
+      "gain_share_pct": 0.0957119597398324,
+      "mean_signed_shap": 0.0005771220445825852
+    },
+    {
+      "feature": "trans_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0060322251890683135,
+      "shap_share_pct": 0.20183219354099477,
+      "gain_share_pct": 0.07408459560219631,
+      "mean_signed_shap": 0.002081634847468425
+    },
+    {
+      "feature": "sales_log1p_mean_3",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.005804135068926872,
+      "shap_share_pct": 0.1942005273099988,
+      "gain_share_pct": 0.20766372272830808,
+      "mean_signed_shap": -0.002146107212176956
+    },
+    {
+      "feature": "sales_log1p_momentum_14_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.005785559431863134,
+      "shap_share_pct": 0.1935790051589707,
+      "gain_share_pct": 0.30749029484401014,
+      "mean_signed_shap": 0.0005421780444055293
+    },
+    {
+      "feature": "doy_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0056517476254979646,
+      "shap_share_pct": 0.18910179657443235,
+      "gain_share_pct": 0.47724029024471576,
+      "mean_signed_shap": -0.001161705146115899
+    },
+    {
+      "feature": "promo_lead_1_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0054428121657594634,
+      "shap_share_pct": 0.18211102603358137,
+      "gain_share_pct": 0.036740942123957225,
+      "mean_signed_shap": 0.0015735391685510007
+    },
+    {
+      "feature": "promo_mean_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.005112578878355878,
+      "shap_share_pct": 0.17106175206123256,
+      "gain_share_pct": 0.026152567878662405,
+      "mean_signed_shap": -0.0022960390078522997
+    },
+    {
+      "feature": "sales_same_weekday_log1p_std_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0049073735799618,
+      "shap_share_pct": 0.16419578897083476,
+      "gain_share_pct": 0.513386830680898,
+      "mean_signed_shap": 0.0005363205138557656
+    },
+    {
+      "feature": "yoy_projected_log1p",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004888231397400345,
+      "shap_share_pct": 0.16355531077672783,
+      "gain_share_pct": 0.23469948879413816,
+      "mean_signed_shap": -0.0003965079693291313
+    },
+    {
+      "feature": "promo_lag_7",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004880197927853359,
+      "shap_share_pct": 0.1632865189578562,
+      "gain_share_pct": 0.03987042348850926,
+      "mean_signed_shap": 0.0007840232597783048
+    },
+    {
+      "feature": "promo_std_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004746441131647474,
+      "shap_share_pct": 0.15881115095797235,
+      "gain_share_pct": 0.2560748026501771,
+      "mean_signed_shap": 0.002219360653812866
+    },
+    {
+      "feature": "target_same_dow_mean_21_49",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.004657483362675269,
+      "shap_share_pct": 0.1558347133944824,
+      "gain_share_pct": 0.32435062120879987,
+      "mean_signed_shap": 0.0018182883724609852
+    },
+    {
+      "feature": "yoy_seasonal_delta",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004430676274821508,
+      "shap_share_pct": 0.14824597613461896,
+      "gain_share_pct": 0.17440384455291005,
+      "mean_signed_shap": 0.000991897182179304
+    },
+    {
+      "feature": "sales_log1p_ewm_7d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004314897992339754,
+      "shap_share_pct": 0.1443721511388199,
+      "gain_share_pct": 0.07962943666422746,
+      "mean_signed_shap": 0.0002614862544966348
+    },
+    {
+      "feature": "sales_log1p_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.004268974540678007,
+      "shap_share_pct": 0.1428355985909042,
+      "gain_share_pct": 0.18825868838755738,
+      "mean_signed_shap": -0.0010814195318575152
+    },
+    {
+      "feature": "dow_cos",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004162753442704779,
+      "shap_share_pct": 0.13928154738553453,
+      "gain_share_pct": 0.0785358433163067,
+      "mean_signed_shap": 0.000816623353786802
+    },
+    {
+      "feature": "promo_streak_days",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.004107950376561968,
+      "shap_share_pct": 0.13744789185947417,
+      "gain_share_pct": 0.02474751896651085,
+      "mean_signed_shap": 0.0014555897229224586
+    },
+    {
+      "feature": "dow_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.004082844598380668,
+      "shap_share_pct": 0.13660787774825228,
+      "gain_share_pct": 0.16173086711791182,
+      "mean_signed_shap": -0.00016797728103078163
+    },
+    {
+      "feature": "dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0040534170349993195,
+      "shap_share_pct": 0.13562326104684203,
+      "gain_share_pct": 0.18832408933872719,
+      "mean_signed_shap": 0.0017062472239018933
+    },
+    {
+      "feature": "is_pre_or_post_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.003973607123926713,
+      "shap_share_pct": 0.13295290161674528,
+      "gain_share_pct": 0.16071964106243591,
+      "mean_signed_shap": -0.0004269642031289735
+    },
+    {
+      "feature": "sales_log1p_trend_7_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0038241628337360506,
+      "shap_share_pct": 0.12795264583119872,
+      "gain_share_pct": 0.13203459348353278,
+      "mean_signed_shap": -0.00028567686185044806
+    },
+    {
+      "feature": "sales_log1p_mean_5",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0038159226331266273,
+      "shap_share_pct": 0.12767693699870492,
+      "gain_share_pct": 0.18780004043757187,
+      "mean_signed_shap": 0.0015863347537890668
+    },
+    {
+      "feature": "sales_log1p_mean_nonzero_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003769862444762718,
+      "shap_share_pct": 0.1261358093781303,
+      "gain_share_pct": 0.053113069244089116,
+      "mean_signed_shap": -0.0018591280022104049
+    },
+    {
+      "feature": "sales_log1p_trend_7_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.003734597542601206,
+      "shap_share_pct": 0.12495588118659572,
+      "gain_share_pct": 0.12375483400319769,
+      "mean_signed_shap": 0.0001809742960347983
+    },
+    {
+      "feature": "sales_yoy_log1p_mean_15",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.003637680554593953,
+      "shap_share_pct": 0.1217131361517554,
+      "gain_share_pct": 0.05636665530614486,
+      "mean_signed_shap": -0.0020303727596620836
+    },
+    {
+      "feature": "is_sierra_region",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003589058051835853,
+      "shap_share_pct": 0.12008627606620938,
+      "gain_share_pct": 0.07675421446646447,
+      "mean_signed_shap": -4.116953170227602e-05
+    },
+    {
+      "feature": "doy_sin",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0035728973084566853,
+      "shap_share_pct": 0.11954555383133965,
+      "gain_share_pct": 0.41557779680111034,
+      "mean_signed_shap": 0.000732104780229811
+    },
+    {
+      "feature": "state_family_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0034365441309470893,
+      "shap_share_pct": 0.11498331352192291,
+      "gain_share_pct": 0.16883344913041912,
+      "mean_signed_shap": 0.0010175898135476324
+    },
+    {
+      "feature": "days_to_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0033860648151878797,
+      "shap_share_pct": 0.11329432633911794,
+      "gain_share_pct": 0.0701766720300799,
+      "mean_signed_shap": -0.00041559791780693725
+    },
+    {
+      "feature": "cluster",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0032603115562565275,
+      "shap_share_pct": 0.10908674865434592,
+      "gain_share_pct": 0.09791926418034543,
+      "mean_signed_shap": -0.0004166553097686787
+    },
+    {
+      "feature": "trans_log1p_trend_7_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003208976819517003,
+      "shap_share_pct": 0.10736913994508154,
+      "gain_share_pct": 0.051297856448172204,
+      "mean_signed_shap": 0.002166513299114791
+    },
+    {
+      "feature": "state_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0031892781286879954,
+      "shap_share_pct": 0.10671004154353156,
+      "gain_share_pct": 0.047047861030750836,
+      "mean_signed_shap": -0.0023537556679516366
+    },
+    {
+      "feature": "promo_mean_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.003119643191185924,
+      "shap_share_pct": 0.1043801265051137,
+      "gain_share_pct": 0.029601060166684394,
+      "mean_signed_shap": 0.0017473691114499972
+    },
+    {
+      "feature": "dayofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.003095200715482261,
+      "shap_share_pct": 0.10356230582829565,
+      "gain_share_pct": 0.4066524038209305,
+      "mean_signed_shap": 0.0024256071769205704
+    },
+    {
+      "feature": "type",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.003014835924755568,
+      "shap_share_pct": 0.10087338068252592,
+      "gain_share_pct": 0.10543302904770993,
+      "mean_signed_shap": -0.000280936134806924
+    },
+    {
+      "feature": "store_sales_per_tx_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0030044603181246074,
+      "shap_share_pct": 0.10052622331024474,
+      "gain_share_pct": 0.1020629641739183,
+      "mean_signed_shap": -0.001020977648686238
+    },
+    {
+      "feature": "store_nbr",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0029927491356253584,
+      "shap_share_pct": 0.10013437891142059,
+      "gain_share_pct": 0.05883623507995349,
+      "mean_signed_shap": 0.00036683841397082477
+    },
+    {
+      "feature": "sales_promo_lift_180d",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002938386300257787,
+      "shap_share_pct": 0.09831545306474815,
+      "gain_share_pct": 0.22085942929147243,
+      "mean_signed_shap": 0.0011200181699344747
+    },
+    {
+      "feature": "state",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.002794165796317997,
+      "shap_share_pct": 0.09348997991820415,
+      "gain_share_pct": 0.1207512930278384,
+      "mean_signed_shap": 9.916870422466056e-05
+    },
+    {
+      "feature": "sales_same_weekday_std_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0027684465974353316,
+      "shap_share_pct": 0.09262944136669042,
+      "gain_share_pct": 0.03197633120383707,
+      "mean_signed_shap": 0.0010961911193248244
+    },
+    {
+      "feature": "sales_log1p_ewm_14d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0024999414149027397,
+      "shap_share_pct": 0.0836455277578471,
+      "gain_share_pct": 0.014879891030135218,
+      "mean_signed_shap": 0.0016211994755868952
+    },
+    {
+      "feature": "city_family_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0024890397955585333,
+      "shap_share_pct": 0.08328077052872748,
+      "gain_share_pct": 0.03425267766485719,
+      "mean_signed_shap": 0.0013572882011450955
+    },
+    {
+      "feature": "weekofyear",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0024808345192922315,
+      "shap_share_pct": 0.08300623022966194,
+      "gain_share_pct": 0.20979490928514197,
+      "mean_signed_shap": 0.00020151107512246552
+    },
+    {
+      "feature": "sales_log1p_min_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002469935900172656,
+      "shap_share_pct": 0.08264157338504378,
+      "gain_share_pct": 0.0578997271277201,
+      "mean_signed_shap": 0.0016438611863921243
+    },
+    {
+      "feature": "sales_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0024485274751696023,
+      "shap_share_pct": 0.08192526899600099,
+      "gain_share_pct": 0.020830527484551522,
+      "mean_signed_shap": -0.0005694394131016357
+    },
+    {
+      "feature": "promo_diff_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.002439069032122804,
+      "shap_share_pct": 0.0816087989956639,
+      "gain_share_pct": 0.01791759662242803,
+      "mean_signed_shap": 0.00017899808829199815
+    },
+    {
+      "feature": "target_lag_28_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0023498874780672574,
+      "shap_share_pct": 0.07862487380814849,
+      "gain_share_pct": 0.14137679204831566,
+      "mean_signed_shap": 0.0003648859273211672
+    },
+    {
+      "feature": "trans_log1p_mean_7",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0023430315486876203,
+      "shap_share_pct": 0.07839548130006342,
+      "gain_share_pct": 0.034679071272924245,
+      "mean_signed_shap": 0.000731014678357563
+    },
+    {
+      "feature": "sales_log1p_at_origin",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.002267093367219262,
+      "shap_share_pct": 0.07585466605214326,
+      "gain_share_pct": 0.01698928811034141,
+      "mean_signed_shap": 1.731388638959399e-05
+    },
+    {
+      "feature": "city",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0022310284721654776,
+      "shap_share_pct": 0.0746479709022801,
+      "gain_share_pct": 0.06347892890262684,
+      "mean_signed_shap": 0.00021451479960080168
+    },
+    {
+      "feature": "sales_log1p_median_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0022302066924550913,
+      "shap_share_pct": 0.07462047497890918,
+      "gain_share_pct": 0.032039368608927726,
+      "mean_signed_shap": 0.000655319510424912
+    },
+    {
+      "feature": "sales_log1p_momentum_3_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0022032446854579834,
+      "shap_share_pct": 0.07371835331668151,
+      "gain_share_pct": 0.13882164418706372,
+      "mean_signed_shap": -9.526749385112153e-05
+    },
+    {
+      "feature": "sales_same_weekday_ewm_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00217879671738008,
+      "shap_share_pct": 0.07290034887054021,
+      "gain_share_pct": 0.008087238428173297,
+      "mean_signed_shap": -0.0011775301214695347
+    },
+    {
+      "feature": "promo_same_weekday_mean_4",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00208604259715251,
+      "shap_share_pct": 0.06979688920868579,
+      "gain_share_pct": 0.014618532055181105,
+      "mean_signed_shap": 0.0006423749974045609
+    },
+    {
+      "feature": "origin_dayofweek",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0020703976194248854,
+      "shap_share_pct": 0.06927342397426636,
+      "gain_share_pct": 0.0525634092640077,
+      "mean_signed_shap": 0.0016573623454022664
+    },
+    {
+      "feature": "horizon",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0019654513160998525,
+      "shap_share_pct": 0.06576202611688937,
+      "gain_share_pct": 0.03907478808889172,
+      "mean_signed_shap": 0.00025835537958583416
+    },
+    {
+      "feature": "store_log1p_mean_28",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.0019053613502159944,
+      "shap_share_pct": 0.06375147623786276,
+      "gain_share_pct": 0.055109338030729066,
+      "mean_signed_shap": -0.00015106138629090779
+    },
+    {
+      "feature": "promo_nonzero_rate_28",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0019019707396373724,
+      "shap_share_pct": 0.0636380298148468,
+      "gain_share_pct": 0.03430336604118416,
+      "mean_signed_shap": 0.000780586876426898
+    },
+    {
+      "feature": "sales_log1p_ewm_28d_nohol",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0018825531571959322,
+      "shap_share_pct": 0.0629883370174822,
+      "gain_share_pct": 0.0192014721006948,
+      "mean_signed_shap": -3.0526992960962015e-05
+    },
+    {
+      "feature": "sales_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0018519701043575505,
+      "shap_share_pct": 0.061965058799895605,
+      "gain_share_pct": 0.014643075935570009,
+      "mean_signed_shap": 0.001722530052271693
+    },
+    {
+      "feature": "sales_log1p_max_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.001845609179337872,
+      "shap_share_pct": 0.06175222864030573,
+      "gain_share_pct": 0.005446976867610259,
+      "mean_signed_shap": 0.0016987915706386848
+    },
+    {
+      "feature": "days_in_month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0018275382242636882,
+      "shap_share_pct": 0.061147592641534826,
+      "gain_share_pct": 0.21917680483710905,
+      "mean_signed_shap": 0.0011380259627932375
+    },
+    {
+      "feature": "sales_std_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0017265475406803672,
+      "shap_share_pct": 0.05776854584603971,
+      "gain_share_pct": 0.022640553899339902,
+      "mean_signed_shap": 0.0010236202705823068
+    },
+    {
+      "feature": "is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0016512026685605388,
+      "shap_share_pct": 0.05524758213275376,
+      "gain_share_pct": 0.06370973156158012,
+      "mean_signed_shap": 0.0003988683618031572
+    },
+    {
+      "feature": "month",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0015799563921292557,
+      "shap_share_pct": 0.052863753312865996,
+      "gain_share_pct": 0.15428918024373842,
+      "mean_signed_shap": -0.0014473564490509656
+    },
+    {
+      "feature": "is_month_start",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.001579334104677084,
+      "shap_share_pct": 0.052842932200001635,
+      "gain_share_pct": 0.020744678717107667,
+      "mean_signed_shap": 0.0005914083713420545
+    },
+    {
+      "feature": "sales_log1p_ewm_3d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0015750933220466663,
+      "shap_share_pct": 0.052701039874400314,
+      "gain_share_pct": 0.018123497905749106,
+      "mean_signed_shap": 0.0010807949858957816
+    },
+    {
+      "feature": "sales_observed_days_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.001538920756979601,
+      "shap_share_pct": 0.05149074219408149,
+      "gain_share_pct": 0.08550030382945008,
+      "mean_signed_shap": 0.0015213130549002168
+    },
+    {
+      "feature": "sales_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0015253814093800554,
+      "shap_share_pct": 0.05103772922797366,
+      "gain_share_pct": 0.013385828365765705,
+      "mean_signed_shap": 0.0005327512183571279
+    },
+    {
+      "feature": "sales_nonzero_days_28",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0015016476103213011,
+      "shap_share_pct": 0.05024362015960357,
+      "gain_share_pct": 0.0217824587181682,
+      "mean_signed_shap": 0.00040590286546640284
+    },
+    {
+      "feature": "sales_std_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0014672044429690375,
+      "shap_share_pct": 0.04909118638909298,
+      "gain_share_pct": 0.0302960032755242,
+      "mean_signed_shap": -0.0004123719758492351
+    },
+    {
+      "feature": "sales_std_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0014586164198416374,
+      "shap_share_pct": 0.048803839764645814,
+      "gain_share_pct": 0.03585646426328518,
+      "mean_signed_shap": 0.0008661828543791706
+    },
+    {
+      "feature": "is_pre_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0014139338883860536,
+      "shap_share_pct": 0.04730880715993003,
+      "gain_share_pct": 0.10513192432469386,
+      "mean_signed_shap": 0.0004352484520774973
+    },
+    {
+      "feature": "sales_log1p_mean_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0013878756620535938,
+      "shap_share_pct": 0.04643692509060688,
+      "gain_share_pct": 0.0048742741594335615,
+      "mean_signed_shap": -5.324475301383322e-05
+    },
+    {
+      "feature": "promo_share_in_store",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0012974243833729368,
+      "shap_share_pct": 0.04341051619297678,
+      "gain_share_pct": 0.0147030191746756,
+      "mean_signed_shap": -0.00021200708463984456
+    },
+    {
+      "feature": "effective_log1p_promo",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0012422159202705085,
+      "shap_share_pct": 0.04156329649199754,
+      "gain_share_pct": 0.002944526021244046,
+      "mean_signed_shap": 0.0007450387716201658
+    },
+    {
+      "feature": "is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.001233317461448891,
+      "shap_share_pct": 0.04126556300115307,
+      "gain_share_pct": 0.032868163836052705,
+      "mean_signed_shap": -0.00041848447432769057
+    },
+    {
+      "feature": "sales_log1p_ewm_28d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0012295646064377941,
+      "shap_share_pct": 0.04113999624341603,
+      "gain_share_pct": 0.010254394543368052,
+      "mean_signed_shap": 0.0006312075694924019
+    },
+    {
+      "feature": "series_payday_lift_180d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0011975610071058753,
+      "shap_share_pct": 0.04006918796754562,
+      "gain_share_pct": 0.04090490665889251,
+      "mean_signed_shap": -4.8292810634953855e-05
+    },
+    {
+      "feature": "sales_log1p_mean_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0010854940333169874,
+      "shap_share_pct": 0.03631953963142209,
+      "gain_share_pct": 0.024820554583858255,
+      "mean_signed_shap": -0.00019569237677272283
+    },
+    {
+      "feature": "trans_at_origin",
+      "pillar": "5_Store_Hierarchy_Transactions",
+      "mean_abs_shap": 0.001033723491658998,
+      "shap_share_pct": 0.034587349327490274,
+      "gain_share_pct": 0.03142570799597765,
+      "mean_signed_shap": 0.0001868768790991299
+    },
+    {
+      "feature": "sales_log1p_mean_56",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0010097191217598302,
+      "shap_share_pct": 0.03378418723067426,
+      "gain_share_pct": 0.021514616621575562,
+      "mean_signed_shap": -0.00045319000706875754
+    },
+    {
+      "feature": "is_transfer_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0009951741742953127,
+      "shap_share_pct": 0.033297527903528766,
+      "gain_share_pct": 0.00587373995369254,
+      "mean_signed_shap": 0.0007569255238699001
+    },
+    {
+      "feature": "target_lag_21_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0009634967128148093,
+      "shap_share_pct": 0.032237631872457706,
+      "gain_share_pct": 0.003766840800650932,
+      "mean_signed_shap": 0.00013380617441061078
+    },
+    {
+      "feature": "state_family_promo_on_date",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0009077217618055245,
+      "shap_share_pct": 0.030371458055331993,
+      "gain_share_pct": 0.005901255030326674,
+      "mean_signed_shap": -6.920804480363229e-05
+    },
+    {
+      "feature": "origin_is_weekend",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.000849174478004956,
+      "shap_share_pct": 0.028412524768698343,
+      "gain_share_pct": 0.011543153587025179,
+      "mean_signed_shap": 0.0006298064692564098
+    },
+    {
+      "feature": "sales_origin_lag_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0007147938424644941,
+      "shap_share_pct": 0.02391628373152422,
+      "gain_share_pct": 0.0034981027016972254,
+      "mean_signed_shap": -0.00041450276305114774
+    },
+    {
+      "feature": "sales_origin_lag_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0006851557399676171,
+      "shap_share_pct": 0.022924622602861773,
+      "gain_share_pct": 0.008243822625001198,
+      "mean_signed_shap": 0.0003897918608554195
+    },
+    {
+      "feature": "promo_at_origin",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0006791279926726937,
+      "shap_share_pct": 0.0227229402351594,
+      "gain_share_pct": 0.003677190241059188,
+      "mean_signed_shap": -5.4821306060819655e-06
+    },
+    {
+      "feature": "target_lag_35_log1p",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00065347904351652,
+      "shap_share_pct": 0.021864752168905936,
+      "gain_share_pct": 0.009556501263502791,
+      "mean_signed_shap": -0.00021860172947653955
+    },
+    {
+      "feature": "sales_log1p_ewm_14d",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.000600554575461449,
+      "shap_share_pct": 0.02009395264721316,
+      "gain_share_pct": 0.008499759292429339,
+      "mean_signed_shap": -9.088971028427803e-05
+    },
+    {
+      "feature": "origin_store_zero_rate",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0005581954218918078,
+      "shap_share_pct": 0.018676657931990328,
+      "gain_share_pct": 0.019194622970645305,
+      "mean_signed_shap": 0.00027301709855434304
+    },
+    {
+      "feature": "sales_observed_days_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0005348205094540441,
+      "shap_share_pct": 0.01789455684934305,
+      "gain_share_pct": 0.013777283004847147,
+      "mean_signed_shap": 0.0001040007448524694
+    },
+    {
+      "feature": "is_post_holiday_1d",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00045994050368291665,
+      "shap_share_pct": 0.015389147096978804,
+      "gain_share_pct": 0.01650354197258741,
+      "mean_signed_shap": -0.00011165784345395889
+    },
+    {
+      "feature": "promo_lag_1",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00042290077059195524,
+      "shap_share_pct": 0.014149834845925996,
+      "gain_share_pct": 0.002585858690727427,
+      "mean_signed_shap": 8.166913424425999e-05
+    },
+    {
+      "feature": "sales_yoy_lag_364_missing",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0003718035690335595,
+      "shap_share_pct": 0.012440173825142682,
+      "gain_share_pct": 0.009269845692870992,
+      "mean_signed_shap": -0.0002894473563052758
+    },
+    {
+      "feature": "promo_new_surge",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00034362690934129663,
+      "shap_share_pct": 0.01149741110423937,
+      "gain_share_pct": 0.009849838591765869,
+      "mean_signed_shap": -0.0001836924921915919
+    },
+    {
+      "feature": "origin_is_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0003047914134034702,
+      "shap_share_pct": 0.010198014432744328,
+      "gain_share_pct": 0.008292184026635426,
+      "mean_signed_shap": -0.0002948893982060059
+    },
+    {
+      "feature": "sales_origin_lag_28",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0003013198426492193,
+      "shap_share_pct": 0.010081859163602025,
+      "gain_share_pct": 0.005331931096277547,
+      "mean_signed_shap": 0.00010010064320017789
+    },
+    {
+      "feature": "promo_lead_7_log1p",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0002562295099376491,
+      "shap_share_pct": 0.008573181938626757,
+      "gain_share_pct": 0.0026000081564022145,
+      "mean_signed_shap": 5.426279060013025e-05
+    },
+    {
+      "feature": "sales_observed_days_14",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0002537828186013299,
+      "shap_share_pct": 0.008491318104991706,
+      "gain_share_pct": 0.019091344415132206,
+      "mean_signed_shap": 0.00023227093756676714
+    },
+    {
+      "feature": "sales_same_weekday_recent_3",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00024568444245652257,
+      "shap_share_pct": 0.008220354576576253,
+      "gain_share_pct": 0.0005947023415401184,
+      "mean_signed_shap": 0.00016042329216812672
+    },
+    {
+      "feature": "days_since_last_sale",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.00023138924431540016,
+      "shap_share_pct": 0.007742051610839074,
+      "gain_share_pct": 0.00386844271640401,
+      "mean_signed_shap": -5.144878347575404e-05
+    },
+    {
+      "feature": "sales_observed_days_7",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0002202411834949049,
+      "shap_share_pct": 0.007369048697551532,
+      "gain_share_pct": 0.05643861808158814,
+      "mean_signed_shap": 0.00019442550686073258
+    },
+    {
+      "feature": "onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.00018871586296578314,
+      "shap_share_pct": 0.0063142431498398165,
+      "gain_share_pct": 0.0016001206271010107,
+      "mean_signed_shap": 0.00013968805398711188
+    },
+    {
+      "feature": "sales_same_weekday_recent_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00018022168919725818,
+      "shap_share_pct": 0.006030036630639137,
+      "gain_share_pct": 0.0007061410964839282,
+      "mean_signed_shap": 9.746680776265588e-05
+    },
+    {
+      "feature": "is_transferred_original",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.00014725711232182933,
+      "shap_share_pct": 0.004927075011769903,
+      "gain_share_pct": 0.0015191002641842754,
+      "mean_signed_shap": -4.2426989586292674e-05
+    },
+    {
+      "feature": "sales_same_weekday_recent_2",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.00012563114144620402,
+      "shap_share_pct": 0.004203491756424743,
+      "gain_share_pct": 0.0011394545190431518,
+      "mean_signed_shap": 1.1162248707818467e-05
+    },
+    {
+      "feature": "is_store_promo_dropout",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 8.961733168609086e-05,
+      "shap_share_pct": 0.0029985058691564337,
+      "gain_share_pct": 0.020796165888477283,
+      "mean_signed_shap": 3.46883358195637e-05
+    },
+    {
+      "feature": "is_additional_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 8.837258407574004e-05,
+      "shap_share_pct": 0.0029568578648582356,
+      "gain_share_pct": 0.018406223656473583,
+      "mean_signed_shap": 1.4602806438195434e-05
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_8",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 5.403555247482325e-05,
+      "shap_share_pct": 0.001807975289940655,
+      "gain_share_pct": 0.005867048683662284,
+      "mean_signed_shap": 2.2657393983991234e-05
+    },
+    {
+      "feature": "is_post_payday_1_2",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 4.439667820405514e-05,
+      "shap_share_pct": 0.0014854682421499774,
+      "gain_share_pct": 0.0005411196523748883,
+      "mean_signed_shap": 4.587218571427762e-06
+    },
+    {
+      "feature": "is_month_end",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 4.157445846390219e-05,
+      "shap_share_pct": 0.0013910396054601485,
+      "gain_share_pct": 0.00019878401190728115,
+      "mean_signed_shap": -3.795655468498972e-05
+    },
+    {
+      "feature": "is_event",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 3.5329143947637684e-05,
+      "shap_share_pct": 0.0011820776571470468,
+      "gain_share_pct": 0.005298366821584693,
+      "mean_signed_shap": 2.1224597492886268e-05
+    },
+    {
+      "feature": "same_weekday_recency_days",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 1.5033436705663949e-05,
+      "shap_share_pct": 0.0005030036863117345,
+      "gain_share_pct": 0.00010710355372727537,
+      "mean_signed_shap": -5.716554905848751e-07
+    },
+    {
+      "feature": "is_local_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 8.417198459711946e-06,
+      "shap_share_pct": 0.0002816310027139316,
+      "gain_share_pct": 0.0004659569551140117,
+      "mean_signed_shap": 2.590355054549609e-06
+    },
+    {
+      "feature": "sales_target_weekday_observed_weeks_4",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 6.46943610511527e-06,
+      "shap_share_pct": 0.000216460831474761,
+      "gain_share_pct": 0.0001559228599726085,
+      "mean_signed_shap": 5.308778042943195e-07
+    },
+    {
+      "feature": "is_regional_holiday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 7.306169399108117e-07,
+      "shap_share_pct": 2.4445708672753324e-05,
+      "gain_share_pct": 0.00012615701911816515,
+      "mean_signed_shap": 1.306750349681377e-07
+    },
+    {
+      "feature": "is_work_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 3.5210080338713687e-07,
+      "shap_share_pct": 1.1780939084296437e-05,
+      "gain_share_pct": 3.935700863124698e-05,
+      "mean_signed_shap": -1.630515414339826e-07
+    },
+    {
+      "feature": "is_new_year_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 3.042886739502948e-07,
+      "shap_share_pct": 1.0181193275802465e-05,
+      "gain_share_pct": 1.6258531447459864e-05,
+      "mean_signed_shap": 2.959509237382966e-07
+    },
+    {
+      "feature": "sales_origin_lag_14_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_at_origin_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_origin_lag_28_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_earthquake_window",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_bridge_day",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_payday",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_origin_lag_7_missing",
+      "pillar": "1_Deseason_EWMA_Baseline",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "has_sale_last_90d",
+      "pillar": "4_Sparsity_Zeros",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_same_weekday_recent_1_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_same_weekday_recent_2_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_same_weekday_recent_3_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "sales_same_weekday_recent_4_missing",
+      "pillar": "2_Weekday_Target_Lags",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "origin_is_jan1",
+      "pillar": "6_Calendar_Holidays_Payday_YoY",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "log1p_onpromotion",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "effective_log1p_promo_clipped",
+      "pillar": "3_Promotions",
+      "mean_abs_shap": 0.0,
+      "shap_share_pct": 0.0,
+      "gain_share_pct": 0.0,
+      "mean_signed_shap": 0.0
+    }
+  ]
+}

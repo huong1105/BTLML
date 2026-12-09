@@ -472,6 +472,8 @@ def fit_predict_multi_seed(
     raw_target: bool = False,
     log_period: int = 200,
     exclude_columns: set[str] | None = None,
+    save_dir: Path | None = None,
+    artifact_name: str | None = None,
 ) -> tuple[np.ndarray, list[tuple[str, float]]]:
     """Fit one or more random seeds (Direct log1p, Residual log1p, or Raw Tweedie) and average in log1p space."""
     import gc
@@ -502,6 +504,7 @@ def fit_predict_multi_seed(
     cb_train_pool = None
     cb_fc_pool = None
     cb_columns = columns
+    cb_cats: list[str] = []
     if name == "catboost":
         from catboost import Pool
 
@@ -542,7 +545,7 @@ def fit_predict_multi_seed(
             model.fit(cb_train_pool)
             if s_idx == 1:
                 try:
-                    imp = model.get_feature_importance(cb_train_pool)
+                    imp = model.get_feature_importance()
                     tot = float(np.sum(imp)) or 1.0
                     top_gain = [
                         (k, round(100.0 * float(v) / tot, 2))
@@ -567,6 +570,33 @@ def fit_predict_multi_seed(
         else:
             pred_log = np.maximum((base_fc + pred_raw) if base_fc is not None else pred_raw, 0.0)
         acc_log += pred_log / len(seed_list)
+        if s_idx == 1 and save_dir is not None:
+            art_label = artifact_name or name
+            folder = Path(save_dir) / art_label
+            folder.mkdir(parents=True, exist_ok=True)
+            if name == "xgboost":
+                model.save_model(str(folder / "model.json"))
+            elif name == "lightgbm":
+                model_text = model.booster_.model_to_string()
+                (folder / "model.txt").write_text(model_text, encoding="utf-8", newline="\n")
+            elif name == "catboost":
+                model.save_model(str(folder / "model.cbm"))
+            metadata = {
+                "model_type": name,
+                "artifact_name": art_label,
+                "seed": int(seed),
+                "feature_columns": columns,
+                "categorical_features": categoricals,
+                "category_levels": levels,
+                "target_transform": config["target_transform"],
+                "residual_base_col": residual_base_col,
+                "raw_target": bool(raw_target),
+                "catboost_extra_cat_cols": [c for c in cb_cats if c not in categoricals] if name == "catboost" else [],
+            }
+            (folder / "metadata.json").write_text(
+                json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
         del model
         gc.collect()
     del cb_train_pool, cb_fc_pool

@@ -1,0 +1,27 @@
+{
+  "method": "same_weekday_mean_28d",
+  "aggregation": "arithmetic_mean",
+  "window_days": 28,
+  "horizon_days": 16,
+  "origin": "2017-07-14",
+  "history_start": "2017-06-17",
+  "history_end": "2017-07-14",
+  "last_observed_history_date": "2017-07-14",
+  "validation_start": "2017-07-15",
+  "validation_end": "2017-07-30",
+  "n_rows": 28512,
+  "n_series": 1782,
+  "rmsle": 0.4426829234092229,
+  "fallback_counts": {
+    "same_weekday": 28512
+  },
+  "raw_train_sha256": "99a1b7f4241821df10fa71f23abdd71c634f71f901e3cab1400c0f0c583f862c",
+  "raw_train_unchanged": true,
+  "predictions_path": "outputs/baseline/tuning/validation_predictions.csv",
+  "predictions_sha256": "633cd053946f4db902206d7d807cce7bcbfa90cb90de650cee1f9aff1b2b42cc",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  }
+}

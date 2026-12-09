@@ -58,6 +58,14 @@ def parse_args():
                         help="Fit joint ensemble weights across saved OOF predictions from --oof-stages")
     parser.add_argument("--oof-stages", nargs="+", default=["tuning", "validation"],
                         help="Stages to stack when --calibrate-only is set")
+    parser.add_argument("--save-models", action="store_true",
+                        help="Save seed-1 trained global models and metadata under output_dir/saved_models/stage")
+    parser.add_argument("--pillars", nargs="+", default=None,
+                        help="Optional subset of pillars to train and save predictions for")
+    parser.add_argument("--assemble-only", action="store_true",
+                        help="Load saved per-pillar predictions for --stage and run scoring/ensemble/submission")
+    parser.add_argument("--single-seed", action="store_true",
+                        help="Override multi-seed lists to run only config['random_state'] for faster tuning")
     return parser.parse_args()
 
 
@@ -202,203 +210,271 @@ def main():
     train_path = stage_dir / "train.parquet"
     forecast_path = stage_dir / "features.parquet"
     labels_path = stage_dir / "labels.parquet"
-    for path in (train_path, forecast_path):
-        if not path.is_file():
-            raise SystemExit(f"Missing input file: {path}")
+    if not forecast_path.is_file():
+        raise SystemExit(f"Missing input file: {forecast_path}")
+    if not args.assemble_only and not train_path.is_file():
+        raise SystemExit(f"Missing input file: {train_path}")
+
+    pillar_names = active_pillar_names(config)
+    total_pillars = len(pillar_names)
+    if args.pillars is not None:
+        unknown = [p for p in args.pillars if p not in pillar_names]
+        if unknown:
+            raise SystemExit(f"Unknown pillar(s) {unknown}; valid pillars: {pillar_names}")
+        selected_pillars = set(args.pillars)
+    else:
+        selected_pillars = set(pillar_names)
 
     t_start = time.perf_counter()
-    print(f"Loading {args.stage} datasets from {stage_dir} ...", flush=True)
-    train = pd.read_parquet(train_path)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     forecast = pd.read_parquet(forecast_path)
     labels = pd.read_parquet(labels_path) if labels_path.is_file() else None
     if labels is not None and set(forecast["id"]) != set(labels["id"]):
         raise ValueError("Forecast feature IDs and label IDs do not match")
-    print(f"Loaded train={len(train):,} rows, forecast={len(forecast):,} rows "
-          f"({len(forecast.columns)} cols) in {time.perf_counter()-t_start:.1f}s", flush=True)
 
-    # Normalize dtypes once in-place so prepare_features avoids duplicating multi-GB frames.
-    all_cols = feature_columns(train, config)
-    dropped = [c for c in config.get("drop_features", []) if c in train.columns]
-    if dropped:
-        print(f"Active model features: {len(all_cols)} (dropped {len(dropped)}: {dropped})", flush=True)
-    cat_cols = [c for c in config["categorical_features"] if c in all_cols]
-    cat_levels = categories_from_train(train, cat_cols)
-    for c in cat_cols:
-        train[c] = pd.Categorical(train[c], categories=cat_levels[c], ordered=False)
-        forecast[c] = pd.Categorical(forecast[c], categories=cat_levels[c], ordered=False)
-    for c in all_cols:
-        if c in cat_cols:
-            continue
-        if pd.api.types.is_bool_dtype(train[c].dtype):
-            train[c] = train[c].astype("uint8")
-            forecast[c] = forecast[c].astype("uint8")
-        elif pd.api.types.is_float_dtype(train[c].dtype) and train[c].dtype != np.float32:
-            train[c] = train[c].astype("float32")
-            forecast[c] = forecast[c].astype("float32")
-    gc.collect()
-
-    sr_filter = config.get("seasonal_recent_filter")
-    if sr_filter and sr_filter.get("enabled", False):
-        tr_dates = pd.to_datetime(train["date"])
-        recent_cutoff = tr_dates.max() - pd.Timedelta(days=int(sr_filter.get("recent_days", 410)))
-        hist_months = set(sr_filter.get("historical_months", [7, 8, 9]))
-        keep_mask = (tr_dates >= recent_cutoff) | (tr_dates.dt.month.isin(hist_months))
-        train = train.loc[keep_mask].reset_index(drop=True)
-        gc.collect()
-        print(f"Seasonal+Recent filter kept {len(train):,} rows", flush=True)
-
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    pillar_names = active_pillar_names(config)
-    total_pillars = len(pillar_names)
-    global_seeds = config.get("global_seeds", [int(config.get("random_state", 42))])
-    per_family_cfg = config["per_family_models"] if "per_family_models" in config else config.get("models", {})
     pillar_preds: dict[str, np.ndarray] = {}
     top_features: dict[str, list] = {}
-    step_no = 0
 
-    # 1. Global Direct Models (XGBoost, LightGBM, CatBoost)
-    models_cfg = config.get("models", {})
-    for m_name in ("xgboost", "lightgbm", "catboost"):
-        if m_name not in models_cfg:
-            continue
-        m_seeds = config.get(f"{m_name}_global_seeds", global_seeds)
-        step_no += 1
-        print(f"\n=== [{step_no}/{total_pillars}] Global Direct {m_name.upper()} (seeds={m_seeds}) ===", flush=True)
-        t_m = time.perf_counter()
-        pillar_preds[f"{m_name}_global"], top_features[f"{m_name}_global"] = fit_predict_multi_seed(
-            m_name, config, train, forecast, seeds=m_seeds, log_period=args.log_period,
-        )
-        print(f"  {m_name}_global done in {time.perf_counter()-t_m:.1f}s", flush=True)
+    if args.assemble_only:
+        all_cols = [c for c in feature_columns(forecast, config)]
+        dropped = [c for c in config.get("drop_features", []) if c in forecast.columns]
+        print(f"Assembling {args.stage} from saved pillar predictions in {args.output_dir} ...", flush=True)
+        for pname in pillar_names:
+            pred_path = args.output_dir / f"{args.stage}_{pname}_predictions.parquet"
+            if not pred_path.is_file():
+                raise SystemExit(f"Missing saved pillar prediction file: {pred_path}")
+            df_p = pd.read_parquet(pred_path).set_index("id").loc[forecast["id"], "sales_pred"]
+            pillar_preds[pname] = df_p.to_numpy(dtype=np.float64)
+            tf_path = args.output_dir / f"{args.stage}_{pname}_top_features.json"
+            if tf_path.is_file():
+                top_features[pname] = json.loads(tf_path.read_text(encoding="utf-8"))
+    else:
+        print(f"Loading {args.stage} datasets from {stage_dir} ...", flush=True)
+        train = pd.read_parquet(train_path)
+        print(f"Loaded train={len(train):,} rows, forecast={len(forecast):,} rows "
+              f"({len(forecast.columns)} cols) in {time.perf_counter()-t_start:.1f}s", flush=True)
 
-    # 1b. Named CatBoost Multi-Depth / Multi-Seed Global Variants
-    for v_name, v_spec in config.get("catboost_variants", {}).items():
-        v_seeds = v_spec.get("seeds", config.get("catboost_global_seeds", global_seeds))
-        step_no += 1
-        print(f"\n=== [{step_no}/{total_pillars}] CatBoost Variant {v_name} (seeds={v_seeds}) ===", flush=True)
-        t_v = time.perf_counter()
-        pillar_preds[v_name], top_features[v_name] = fit_predict_multi_seed(
-            "catboost", config, train, forecast, seeds=v_seeds,
-            params_override=v_spec["params"], log_period=args.log_period,
-        )
-        print(f"  {v_name} done in {time.perf_counter()-t_v:.1f}s", flush=True)
-
-    # 2. Optional Tweedie-Loss Models (raw sales count/intermittent objective)
-    tw_cfg = config.get("tweedie_models", {})
-    if tw_cfg.get("enabled", False):
-        for m_name in ("xgboost", "lightgbm", "catboost"):
-            if m_name not in tw_cfg:
+        # Normalize dtypes once in-place so prepare_features avoids duplicating multi-GB frames.
+        all_cols = feature_columns(train, config)
+        dropped = [c for c in config.get("drop_features", []) if c in train.columns]
+        if dropped:
+            print(f"Active model features: {len(all_cols)} (dropped {len(dropped)}: {dropped})", flush=True)
+        cat_cols = [c for c in config["categorical_features"] if c in all_cols]
+        cat_levels = categories_from_train(train, cat_cols)
+        for c in cat_cols:
+            train[c] = pd.Categorical(train[c], categories=cat_levels[c], ordered=False)
+            forecast[c] = pd.Categorical(forecast[c], categories=cat_levels[c], ordered=False)
+        for c in all_cols:
+            if c in cat_cols:
                 continue
-            tw_seeds = tw_cfg.get(f"{m_name}_seeds", tw_cfg.get("seeds", [int(config.get("random_state", 42))]))
-            step_no += 1
-            print(f"\n=== [{step_no}/{total_pillars}] Tweedie-Loss {m_name.upper()} (seeds={tw_seeds}) ===", flush=True)
-            t_tw = time.perf_counter()
-            pillar_preds[f"{m_name}_tweedie"], top_features[f"{m_name}_tweedie"] = fit_predict_multi_seed(
-                m_name, config, train, forecast, seeds=tw_seeds,
-                params_override=tw_cfg[m_name], raw_target=True, log_period=args.log_period,
-            )
-            print(f"  {m_name}_tweedie done in {time.perf_counter()-t_tw:.1f}s", flush=True)
-
-    # 3. Optional Holiday-Clean Residual Target Models
-    res_cfg = config.get("residual_models", {})
-    if res_cfg.get("enabled", False):
-        res_base = config.get("residual_base_column", "deseason_ewm_14d_nohol")
-        for m_name in ("xgboost", "lightgbm", "catboost"):
-            if m_name not in res_cfg:
-                continue
-            res_seeds = res_cfg.get(f"{m_name}_seeds", res_cfg.get("seeds", global_seeds))
-            step_no += 1
-            print(f"\n=== [{step_no}/{total_pillars}] Residual-Target {m_name.upper()} (base={res_base}, seeds={res_seeds}) ===", flush=True)
-            t_r = time.perf_counter()
-            pillar_preds[f"{m_name}_residual"], top_features[f"{m_name}_residual"] = fit_predict_multi_seed(
-                m_name, config, train, forecast, seeds=res_seeds,
-                params_override=res_cfg[m_name], residual_base_col=res_base, log_period=args.log_period,
-            )
-            print(f"  {m_name}_residual done in {time.perf_counter()-t_r:.1f}s", flush=True)
-
-    # 4. Optional Two-Stage Bayes Hurdle Models (P(Y>0) * E[log1p(Y) | Y>0])
-    hur_cfg = config.get("hurdle_models", {})
-    if hur_cfg.get("enabled", False):
-        for m_name in ("xgboost", "lightgbm", "catboost"):
-            if m_name not in hur_cfg:
-                continue
-            step_no += 1
-            print(f"\n=== [{step_no}/{total_pillars}] Two-Stage Hurdle {m_name.upper()} (P>0 * E[log1p|Y>0]) ===", flush=True)
-            t_h = time.perf_counter()
-            pillar_preds[f"{m_name}_hurdle"] = fit_predict_hurdle(
-                m_name, config, train, forecast,
-                clf_params=hur_cfg[m_name]["classifier"],
-                reg_params=hur_cfg[m_name]["regressor"],
-                log_period=args.log_period,
-            )
-            print(f"  {m_name}_hurdle done in {time.perf_counter()-t_h:.1f}s", flush=True)
-
-    # 5. Seasonal+Recent slice (recent_days + historical Jul/Aug/Sep) shared by recent, horizon, and per-family models
-    rec_cfg = config.get("recent_models", {})
-    hor_cfg = config.get("horizon_models", {})
-    need_sr_stage = rec_cfg.get("enabled", False) or hor_cfg.get("enabled", False) or bool(per_family_cfg)
-    pf_sr = config.get("per_family_seasonal_recent_filter")
-    if need_sr_stage and pf_sr and pf_sr.get("enabled", False):
-        pf_dates = pd.to_datetime(train["date"])
-        pf_recent = pf_dates.max() - pd.Timedelta(days=int(pf_sr.get("recent_days", 410)))
-        pf_months = set(pf_sr.get("historical_months", [7, 8, 9]))
-        pf_mask = (pf_dates >= pf_recent) | (pf_dates.dt.month.isin(pf_months))
-        train = train.loc[pf_mask].reset_index(drop=True)
-        del pf_dates, pf_mask
+            if pd.api.types.is_bool_dtype(train[c].dtype):
+                train[c] = train[c].astype("uint8")
+                forecast[c] = forecast[c].astype("uint8")
+            elif pd.api.types.is_float_dtype(train[c].dtype) and train[c].dtype != np.float32:
+                train[c] = train[c].astype("float32")
+                forecast[c] = forecast[c].astype("float32")
         gc.collect()
-        print(f"\nSeasonal+Recent filter kept {len(train):,} rows", flush=True)
 
-    pf_sw = config.get("per_family_sample_weighting")
-    pf_config = {**config, "sample_weighting": pf_sw} if pf_sw is not None else config
+        sr_filter = config.get("seasonal_recent_filter")
+        if sr_filter and sr_filter.get("enabled", False):
+            tr_dates = pd.to_datetime(train["date"])
+            recent_cutoff = tr_dates.max() - pd.Timedelta(days=int(sr_filter.get("recent_days", 410)))
+            hist_months = set(sr_filter.get("historical_months", [7, 8, 9]))
+            keep_mask = (tr_dates >= recent_cutoff) | (tr_dates.dt.month.isin(hist_months))
+            train = train.loc[keep_mask].reset_index(drop=True)
+            gc.collect()
+            print(f"Seasonal+Recent filter kept {len(train):,} rows", flush=True)
 
-    # 5a. Optional Recent-Regime Global Models (fast, focused on 2016-2017 + Jul-Sep)
-    rec_cfg = config.get("recent_models", {})
-    if rec_cfg.get("enabled", False):
+        global_seeds = config.get("global_seeds", [int(config.get("random_state", 42))])
+        per_family_cfg = config["per_family_models"] if "per_family_models" in config else config.get("models", {})
+        save_dir = (args.output_dir / "saved_models" / args.stage) if args.save_models else None
+        step_no = 0
+
+        # 1. Global Direct Models (XGBoost, LightGBM, CatBoost)
+        models_cfg = config.get("models", {})
         for m_name in ("xgboost", "lightgbm", "catboost"):
-            if m_name not in rec_cfg:
+            if m_name not in models_cfg:
                 continue
-            r_seeds = rec_cfg.get(f"{m_name}_seeds", rec_cfg.get("seeds", [int(config.get("random_state", 42))]))
+            pname = f"{m_name}_global"
             step_no += 1
-            print(f"\n=== [{step_no}/{total_pillars}] Seasonal+Recent {m_name.upper()} (seeds={r_seeds}) ===", flush=True)
-            t_rc = time.perf_counter()
-            pillar_preds[f"{m_name}_recent"], top_features[f"{m_name}_recent"] = fit_predict_multi_seed(
-                m_name, pf_config, train, forecast, seeds=r_seeds,
-                params_override=rec_cfg[m_name], log_period=args.log_period,
+            if pname not in selected_pillars:
+                continue
+            m_seeds = [int(config.get("random_state", 42))] if args.single_seed else config.get(f"{m_name}_global_seeds", global_seeds)
+            print(f"\n=== [{step_no}/{total_pillars}] Global Direct {m_name.upper()} (seeds={m_seeds}) ===", flush=True)
+            t_m = time.perf_counter()
+            pillar_preds[pname], top_features[pname] = fit_predict_multi_seed(
+                m_name, config, train, forecast, seeds=m_seeds, log_period=args.log_period,
+                save_dir=save_dir, artifact_name=pname,
             )
-            print(f"  {m_name}_recent done in {time.perf_counter()-t_rc:.1f}s", flush=True)
+            print(f"  {pname} done in {time.perf_counter()-t_m:.1f}s", flush=True)
 
-    # 5b. Optional Horizon-Bucketed Models (e.g., Near h=1..7 vs Far h=8..16)
-    hor_cfg = config.get("horizon_models", {})
-    if hor_cfg.get("enabled", False):
-        buckets = [tuple(b) for b in hor_cfg.get("buckets", [[1, 7], [8, 16]])]
+        # 1b. Named CatBoost Multi-Depth / Multi-Seed Global Variants
+        for v_name, v_spec in config.get("catboost_variants", {}).items():
+            step_no += 1
+            if v_name not in selected_pillars:
+                continue
+            v_seeds = [int(config.get("random_state", 42))] if args.single_seed else v_spec.get("seeds", config.get("catboost_global_seeds", global_seeds))
+            print(f"\n=== [{step_no}/{total_pillars}] CatBoost Variant {v_name} (seeds={v_seeds}) ===", flush=True)
+            t_v = time.perf_counter()
+            pillar_preds[v_name], top_features[v_name] = fit_predict_multi_seed(
+                "catboost", config, train, forecast, seeds=v_seeds,
+                params_override=v_spec["params"], log_period=args.log_period,
+                save_dir=save_dir, artifact_name=v_name,
+            )
+            print(f"  {v_name} done in {time.perf_counter()-t_v:.1f}s", flush=True)
+
+        # 2. Optional Tweedie-Loss Models (raw sales count/intermittent objective)
+        tw_cfg = config.get("tweedie_models", {})
+        if tw_cfg.get("enabled", False):
+            for m_name in ("xgboost", "lightgbm", "catboost"):
+                if m_name not in tw_cfg:
+                    continue
+                pname = f"{m_name}_tweedie"
+                step_no += 1
+                if pname not in selected_pillars:
+                    continue
+                tw_seeds = tw_cfg.get(f"{m_name}_seeds", tw_cfg.get("seeds", [int(config.get("random_state", 42))]))
+                print(f"\n=== [{step_no}/{total_pillars}] Tweedie-Loss {m_name.upper()} (seeds={tw_seeds}) ===", flush=True)
+                t_tw = time.perf_counter()
+                pillar_preds[pname], top_features[pname] = fit_predict_multi_seed(
+                    m_name, config, train, forecast, seeds=tw_seeds,
+                    params_override=tw_cfg[m_name], raw_target=True, log_period=args.log_period,
+                    save_dir=save_dir, artifact_name=pname,
+                )
+                print(f"  {pname} done in {time.perf_counter()-t_tw:.1f}s", flush=True)
+
+        # 3. Optional Holiday-Clean Residual Target Models
+        res_cfg = config.get("residual_models", {})
+        if res_cfg.get("enabled", False):
+            res_base = config.get("residual_base_column", "deseason_ewm_14d_nohol")
+            for m_name in ("xgboost", "lightgbm", "catboost"):
+                if m_name not in res_cfg:
+                    continue
+                pname = f"{m_name}_residual"
+                step_no += 1
+                if pname not in selected_pillars:
+                    continue
+                res_seeds = res_cfg.get(f"{m_name}_seeds", res_cfg.get("seeds", global_seeds))
+                print(f"\n=== [{step_no}/{total_pillars}] Residual-Target {m_name.upper()} (base={res_base}, seeds={res_seeds}) ===", flush=True)
+                t_r = time.perf_counter()
+                pillar_preds[pname], top_features[pname] = fit_predict_multi_seed(
+                    m_name, config, train, forecast, seeds=res_seeds,
+                    params_override=res_cfg[m_name], residual_base_col=res_base, log_period=args.log_period,
+                    save_dir=save_dir, artifact_name=pname,
+                )
+                print(f"  {pname} done in {time.perf_counter()-t_r:.1f}s", flush=True)
+
+        # 4. Optional Two-Stage Bayes Hurdle Models (P(Y>0) * E[log1p(Y) | Y>0])
+        hur_cfg = config.get("hurdle_models", {})
+        if hur_cfg.get("enabled", False):
+            for m_name in ("xgboost", "lightgbm", "catboost"):
+                if m_name not in hur_cfg:
+                    continue
+                pname = f"{m_name}_hurdle"
+                step_no += 1
+                if pname not in selected_pillars:
+                    continue
+                print(f"\n=== [{step_no}/{total_pillars}] Two-Stage Hurdle {m_name.upper()} (P>0 * E[log1p|Y>0]) ===", flush=True)
+                t_h = time.perf_counter()
+                pillar_preds[pname] = fit_predict_hurdle(
+                    m_name, config, train, forecast,
+                    clf_params=hur_cfg[m_name]["classifier"],
+                    reg_params=hur_cfg[m_name]["regressor"],
+                    log_period=args.log_period,
+                )
+                print(f"  {pname} done in {time.perf_counter()-t_h:.1f}s", flush=True)
+
+        # 5. Seasonal+Recent slice (recent_days + historical Jul/Aug/Sep) shared by recent, horizon, and per-family models
+        rec_cfg = config.get("recent_models", {})
+        hor_cfg = config.get("horizon_models", {})
+        sr_candidates = (
+            [f"{m}_recent" for m in ("xgboost", "lightgbm", "catboost") if rec_cfg.get("enabled", False) and m in rec_cfg]
+            + [f"{m}_horizon" for m in ("xgboost", "lightgbm", "catboost") if hor_cfg.get("enabled", False) and m in hor_cfg]
+            + [f"{m}_family" for m in ("xgboost", "lightgbm", "catboost") if m in per_family_cfg]
+        )
+        need_sr_stage = any(p in selected_pillars for p in sr_candidates)
+        pf_sr = config.get("per_family_seasonal_recent_filter")
+        if need_sr_stage and pf_sr and pf_sr.get("enabled", False):
+            pf_dates = pd.to_datetime(train["date"])
+            pf_recent = pf_dates.max() - pd.Timedelta(days=int(pf_sr.get("recent_days", 410)))
+            pf_months = set(pf_sr.get("historical_months", [7, 8, 9]))
+            pf_mask = (pf_dates >= pf_recent) | (pf_dates.dt.month.isin(pf_months))
+            train = train.loc[pf_mask].reset_index(drop=True)
+            del pf_dates, pf_mask
+            gc.collect()
+            print(f"\nSeasonal+Recent filter kept {len(train):,} rows", flush=True)
+
+        pf_sw = config.get("per_family_sample_weighting")
+        pf_config = {**config, "sample_weighting": pf_sw} if pf_sw is not None else config
+
+        # 5a. Optional Recent-Regime Global Models (fast, focused on 2016-2017 + Jul-Sep)
+        if rec_cfg.get("enabled", False):
+            for m_name in ("xgboost", "lightgbm", "catboost"):
+                if m_name not in rec_cfg:
+                    continue
+                pname = f"{m_name}_recent"
+                step_no += 1
+                if pname not in selected_pillars:
+                    continue
+                r_seeds = rec_cfg.get(f"{m_name}_seeds", rec_cfg.get("seeds", [int(config.get("random_state", 42))]))
+                print(f"\n=== [{step_no}/{total_pillars}] Seasonal+Recent {m_name.upper()} (seeds={r_seeds}) ===", flush=True)
+                t_rc = time.perf_counter()
+                pillar_preds[pname], top_features[pname] = fit_predict_multi_seed(
+                    m_name, pf_config, train, forecast, seeds=r_seeds,
+                    params_override=rec_cfg[m_name], log_period=args.log_period,
+                    save_dir=save_dir, artifact_name=pname,
+                )
+                print(f"  {pname} done in {time.perf_counter()-t_rc:.1f}s", flush=True)
+
+        # 5b. Optional Horizon-Bucketed Models (e.g., Near h=1..7 vs Far h=8..16)
+        if hor_cfg.get("enabled", False):
+            buckets = [tuple(b) for b in hor_cfg.get("buckets", [[1, 7], [8, 16]])]
+            for m_name in ("xgboost", "lightgbm", "catboost"):
+                if m_name not in hor_cfg:
+                    continue
+                pname = f"{m_name}_horizon"
+                step_no += 1
+                if pname not in selected_pillars:
+                    continue
+                print(f"\n=== [{step_no}/{total_pillars}] Horizon-Bucketed {m_name.upper()} (buckets={buckets}) ===", flush=True)
+                t_hb = time.perf_counter()
+                pillar_preds[pname] = fit_predict_horizon_buckets(
+                    m_name, pf_config, train, forecast, buckets,
+                    params_override=hor_cfg[m_name], log_period=args.log_period,
+                )
+                print(f"  {pname} done in {time.perf_counter()-t_hb:.1f}s", flush=True)
+
+        # 5c. Dedicated 33 Per-Family Models
         for m_name in ("xgboost", "lightgbm", "catboost"):
-            if m_name not in hor_cfg:
+            if m_name not in per_family_cfg:
                 continue
+            pname = f"{m_name}_family"
             step_no += 1
-            print(f"\n=== [{step_no}/{total_pillars}] Horizon-Bucketed {m_name.upper()} (buckets={buckets}) ===", flush=True)
-            t_hb = time.perf_counter()
-            pillar_preds[f"{m_name}_horizon"] = fit_predict_horizon_buckets(
-                m_name, pf_config, train, forecast, buckets,
-                params_override=hor_cfg[m_name], log_period=args.log_period,
+            if pname not in selected_pillars:
+                continue
+            print(f"\n=== [{step_no}/{total_pillars}] 33 Per-Family {m_name.upper()} ===", flush=True)
+            pillar_preds[pname] = fit_predict_per_family(
+                m_name, pf_config, train, forecast, params_override=per_family_cfg[m_name],
             )
-            print(f"  {m_name}_horizon done in {time.perf_counter()-t_hb:.1f}s", flush=True)
 
-    # 5c. Dedicated 33 Per-Family Models
-    for m_name in ("xgboost", "lightgbm", "catboost"):
-        if m_name not in per_family_cfg:
-            continue
-        step_no += 1
-        print(f"\n=== [{step_no}/{total_pillars}] 33 Per-Family {m_name.upper()} ===", flush=True)
-        pillar_preds[f"{m_name}_family"] = fit_predict_per_family(
-            m_name, pf_config, train, forecast, params_override=per_family_cfg[m_name],
-        )
+        del train
+        gc.collect()
 
-    del train
-    gc.collect()
+        for pname, pred in pillar_preds.items():
+            aligned_predictions(forecast, pred).to_parquet(
+                args.output_dir / f"{args.stage}_{pname}_predictions.parquet", index=False,
+            )
+            if pname in top_features:
+                (args.output_dir / f"{args.stage}_{pname}_top_features.json").write_text(
+                    json.dumps(top_features[pname], ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
 
-    for pname, pred in pillar_preds.items():
-        aligned_predictions(forecast, pred).to_parquet(
-            args.output_dir / f"{args.stage}_{pname}_predictions.parquet", index=False,
-        )
+        if selected_pillars != set(pillar_names):
+            print(f"\nSaved pillars {sorted(pillar_preds)} to {args.output_dir} "
+                  f"(elapsed={time.perf_counter()-t_start:.1f}s). Run --assemble-only once all pillars finish.",
+                  flush=True)
+            return
 
     xgb_pillars = [p for p in pillar_names if p.startswith("xgboost_")]
     lgb_pillars = [p for p in pillar_names if p.startswith("lightgbm_")]
