@@ -1,13 +1,13 @@
-# Báo cáo Đánh giá, Phân tích lỗi và Giải thích mô hình (TV4 — `v6 Clean`)
+# Báo cáo Đánh giá, Phân tích lỗi và Giải thích mô hình (TV4 — GBDT `v6 Clean` & Deep Learning TV3)
 
 ## 1. Thiết kế đánh giá & kiểm tra hợp đồng dữ liệu
 
 - **Thước đo chính:** `RMSLE = sqrt(mean((log1p(sales_pred) - log1p(sales))^2))` trên toàn bộ `28,512` dòng (`1,782` chuỗi × `16` ngày) của mỗi giai đoạn.
 - **Các mốc kiểm định nhân quả (chống rò rỉ tương lai):**
-  - `tuning` (`origin = 2017-07-14`, dự báo `15/07–30/07/2017`): dùng `1-seed [42]` cho các mô hình global để tối ưu thời gian chạy (~30 phút) phục vụ chấm đối sánh và fit trọng số độc lập.
-  - `validation` (`origin = 2017-07-30`, dự báo `31/07–15/08/2017`): chạy đầy đủ cấu hình `2-seed [42, 2024]` của bản `v6 Clean` và lưu artifact model cho TreeSHAP.
+  - `tuning` (`origin = 2017-07-14`, dự báo `15/07–30/07/2017`): dùng `1-seed [42]` cho các mô hình GBDT global và chạy đầy đủ Deep Learning TV3 (`offset=32`), phục vụ chấm đối sánh và fit trọng số độc lập.
+  - `validation` (`origin = 2017-07-30`, dự báo `31/07–15/08/2017`): chấm cấu hình khóa của cả GBDT `2-seed [42, 2024]` (`v6 Clean`) và Deep Learning TV3 (`offset=16`), đồng thời lưu artifact model cho Exact Native TreeSHAP và Deep Learning XAI.
   - `test` (`origin = 2017-08-15`, dự báo `16/08–31/08/2017`): chấm độc lập qua **Kaggle Public Leaderboard**.
-- **Kiểm tra hợp đồng đầu ra (`validate_prediction_contract`):** toàn bộ dự báo baseline và 7 trụ cột GBDT đều khớp chính xác `28,512` ID, không trùng, không thiếu, không âm và hữu hạn.
+- **Kiểm tra hợp đồng đầu ra (`validate_prediction_contract`):** toàn bộ dự báo baseline, 7 trụ cột GBDT, 4 nhánh mạng nơ-ron + `v13`/`v14` Deep Learning, và tổ hợp lai ghép GBDT+DL đều khớp chính xác `28,512` ID, không trùng, không thiếu, không âm và hữu hạn.
 
 ## 2. Kết quả bậc thang Baseline (`B0–B6`)
 
@@ -25,9 +25,9 @@
 - Đã xuất sẵn 2 file submission cho Kaggle tại `outputs/baseline/submission_baseline_arith28.csv` (`B4`) và `outputs/baseline/submission_baseline_log56_nohol_zero.csv` (`B6`).
 - Lưu ý: giai đoạn `validation` (`31/07–15/08`) khó hơn `tuning` đáng kể đối với mọi baseline giản đơn do chứa đợt trả lương đầu tháng 8 và **ngày Quốc khánh `11/08/2017`**.
 
-## 3. Bảng tổng hợp mô hình & Kiểm toán Calibration
+## 3. Bảng tổng hợp mô hình (Baseline, GBDT, Deep Learning & Lai ghép) & Kiểm toán Calibration
 
-| Mô hình | Loại | Tuning RMSLE (1-seed) | Validation RMSLE (2-seed) | Kaggle LB | Cải thiện vs B4 (Val) | Val RMSE | Val MAE | Log Bias |
+| Mô hình | Loại | Tuning RMSLE | Validation RMSLE | Kaggle LB | Cải thiện vs B4 (Val) | Val RMSE | Val MAE | Log Bias |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `B0_zero` | baseline | 4.419289 | 4.419500 | — | -732.09% | 1332.91 | 467.14 | -3.6274 |
 | `B1_last_origin` | baseline | 0.588076 | 0.659484 | — | -24.17% | 725.69 | 207.51 | +0.1641 |
@@ -47,9 +47,17 @@
 | `pure_lightgbm` | gbdt_library_blend | 0.383382 | 0.375898 | **0.36994** | 29.23% | 192.92 | 54.73 | +0.0153 |
 | `pure_catboost` | gbdt_library_blend | 0.383199 | 0.375253 | — | 29.35% | 203.45 | 57.96 | +0.0226 |
 | `ensemble_v6` | ensemble | 0.382438 | 0.373881 | **0.36871** | 29.61% | 199.38 | 55.90 | +0.0198 |
-| `gru_dl (TV3)` | deep_learning_pending | Chờ TV3 | Chờ TV3 | — | — | — | — | — |
+| `dl_branch1_campaign_net` | deep_learning_branch | 0.383046 | 0.387118 | — | 27.11% | 194.74 | 57.85 | +0.0201 |
+| `dl_branch2_peer_net` | deep_learning_branch | 0.383058 | 0.398170 | — | 25.03% | 225.13 | 64.03 | +0.0445 |
+| `dl_branch3_chain_panel` | deep_learning_branch | 0.385307 | 0.392596 | — | 26.08% | 229.21 | 64.55 | +0.0271 |
+| `dl_branch4_missing_promo_net` | deep_learning_branch | 0.388987 | 0.398849 | — | 24.91% | 234.91 | 66.49 | +0.0225 |
+| `dl_v13_neural_blend` | deep_learning_ensemble | 0.380717 | 0.387254 | — | 27.09% | 197.09 | 58.01 | +0.0241 |
+| `dl_v14_attention_only` | deep_learning_branch | 0.394474 | 0.410595 | — | 22.69% | 250.50 | 69.22 | -0.0073 |
+| `dl_v14_deep_ensemble` | deep_learning_ensemble | 0.379480 | 0.391765 | — | 26.24% | 198.01 | 58.25 | +0.0261 |
+| `dl_v14_global_weight_oos` | deep_learning_diagnostic | 0.380716 | 0.387207 | — | 27.10% | 197.25 | 58.00 | +0.0239 |
+| `gbdt_v6_plus_dl_v13_oos_blend` | hybrid_gbdt_dl_ensemble | 0.379794 | 0.379207 | — | 28.60% | 193.33 | 56.21 | +0.0225 |
 
-### Kiểm toán rò rỉ trọng số Ensemble trên `validation`
+### Kiểm toán rò rỉ trọng số Ensemble GBDT trên `validation`
 
 | Chiến lược chọn trọng số | RMSLE trên Validation | Trọng số (`xgboost_global, lightgbm_global, catboost_ctr_d8, catboost_onehot_d8, xgboost_family, lightgbm_family, catboost_family`) |
 |---|---:|---|
@@ -60,7 +68,7 @@
 
 - **Kết luận kiểm toán:** Chênh lệch giữa trọng số hoàn toàn out-of-sample (fit trên `tuning`: **`0.374030`**) và trọng số fit trực tiếp trên `validation` (**`0.373881`**) là **`+0.000149` RMSLE** — cực nhỏ nhờ `prior_shrinkage = 0.16`, chứng minh mô hình **không bị overfit trọng số** và điểm **Kaggle LB `0.36871`** hoàn toàn đáng tin cậy.
 
-## 4. Tương quan sai số giữa 7 trụ cột
+## 4. Tương quan sai số giữa 7 trụ cột GBDT
 
 Hình tham khảo: `outputs/figures/tv4/01_model_comparison_and_error_corr.png`.
 
@@ -74,9 +82,9 @@ Hình tham khảo: `outputs/figures/tv4/01_model_comparison_and_error_corr.png`.
 | `lightgbm_family` | 0.9684 | 0.9622 | 0.9554 | 0.9641 | 0.9926 | 1.0000 | 0.9849 |
 | `catboost_family` | 0.9692 | 0.9624 | 0.9584 | 0.9682 | 0.9834 | 0.9849 | 1.0000 |
 
-## 5. Phân tích lỗi đa chiều & Đề xuất cải tiến lên Top 1 lớp (`< 0.36408`)
+## 5. Phân tích lỗi đa chiều (`Error Analysis`)
 
-### 5.1. Tổng quan lỗi `sales == 0` vs `sales > 0` (Validation)
+### 5.1. Tổng quan lỗi `sales == 0` vs `sales > 0` (Validation — GBDT `Ensemble v6`)
 - Số dòng thực tế `= 0`: **4,156** (`14.58%`), đóng góp **19.14%** tổng sai số bình phương log.
 - Số dòng thực tế `> 0`: **24,356**, đóng góp **80.86%** tổng sai số.
 - Dòng `sales == 0` bị dự báo `> 1.0`: **429** dòng; dòng `sales > 0` bị dự báo nhầm thành `0.0`: **7** dòng.
@@ -98,7 +106,7 @@ Hình tham khảo: `outputs/figures/tv4/01_model_comparison_and_error_corr.png`.
 | 11 | `PET SUPPLIES` | 864 | 0.4600 | 0.5218 | **4.59%** | +0.0544 | 8.4 |
 | 12 | `BEAUTY` | 864 | 0.4590 | 0.5775 | **4.57%** | -0.0425 | 6.7 |
 
-### 5.3. Lỗi theo Horizon (`1..16`), Ngày lễ (`2017-08-11`), Kỳ lương & Top 10 Cửa hàng
+### 5.3. Lỗi theo Horizon (`1..16`), Ngày lễ (`2017-08-11`), Kỳ lương & Top 5 Cửa hàng
 
 - **Horizon gần vs xa:**
   - `far_h8_16`: RMSLE=0.3796 (Baseline B4=0.5513), %SLE=57.97%, bias=+0.0223
@@ -128,13 +136,7 @@ Hình tham khảo: `outputs/figures/tv4/01_model_comparison_and_error_corr.png`.
 | 34 | `LADIESWEAR` | Guayaquil (B) | **0.9065** | 0.33% | +0.6720 | 1.8 | 3.5 | 5/16 |
 | 33 | `CELEBRATION` | Quevedo (C) | **0.9060** | 0.33% | +0.1778 | 8.4 | 7.2 | 2/16 |
 
-### 5.5. Đề xuất cải tiến cụ thể gửi TV1 & TV2 (dựa trên dữ liệu lỗi thật)
-1. **Đánh trúng Top nhóm hàng tốn lỗi nhất:** Top 3 nhóm trên `validation` là `LINGERIE` (8.0%), `GROCERY II` (6.5%), `SCHOOL AND OFFICE SUPPLIES` (6.5%) (trên `tuning` là `GROCERY II` (8.9%), `LINGERIE` (8.0%), `SCHOOL AND OFFICE SUPPLIES` (7.3%)). Cần kiểm tra lại các chuỗi bán thưa và nhóm `SCHOOL AND OFFICE SUPPLIES` trong nửa cuối tháng 8 (mùa tựu trường Sierra) — bổ sung YoY 2 năm (`2015` + `2016`) và linear damped trend × `horizon`.
-2. **Tách ngày lễ cho đường nền `deseason_ewm_3d/7d`:** Hiện `deseason_ewm_3d_pred` và `deseason_ewm_7d_pred` tính trên `log_56` chưa loại ngày lễ (ví dụ Quốc khánh `11/08/2017` ngay sát `origin` tập Test `15/08/2017`). Cần chuyển sang tính trên `nohol_log1p_sales` và mask thêm `d-1` + lễ địa phương.
-3. **Bật trụ cột `residual_models` & `horizon_models` đã có sẵn trong config:** Giảm sự phụ thuộc quá mức (~96% gain) vào tái lập đường nền `deseason_*`, giải phóng cây quyết định để học hiệu ứng `promo`, `holiday` và `payday`.
-4. **Trộn thêm mô hình Deep Learning (TV3 — GRU/TCN) và tối ưu trọng số theo `family`:** Sai số mạng nơ-ron ít tương quan với GBDT, đặc biệt hữu ích để kéo giảm lỗi ở các nhóm có biến động chuỗi mạnh.
-
-## 6. Giải thích mô hình bằng Exact Native TreeSHAP (XAI)
+## 6. Giải thích mô hình GBDT bằng Exact Native TreeSHAP (XAI)
 
 Tính chính xác trên toàn bộ **`28,512` dòng `validation`** (không gian `log1p(sales)`):
 - `xgboost_global`: `n_rows=28,512`, `n_features=189`, `base_value_mean=3.5584`, `max_additivity_error=2.27e-05` (< `1e-4`).
@@ -180,11 +182,95 @@ Tính chính xác trên toàn bộ **`28,512` dòng `validation`** (không gian 
 | 5. Cửa hàng, Cụm/Vùng & Giao dịch | 2.03% | 4.21% | 1.56% | 2.72% |
 | 6. Lịch, Lễ, Payday, YoY & Horizon | 2.67% | 1.79% | 2.56% | 3.66% |
 
-### 6.4. Nhận xét & Giới hạn diễn giải XAI
+### 6.4. Nhận xét & Giới hạn diễn giải TreeSHAP
 - **Khác biệt Gain vs SHAP:** Tree Gain trên XGBoost/LightGBM dồn rất mạnh vào các nhánh chia gốc (`deseason_*`), trong khi **Grouped SHAP** cho thấy các trụ cột điều chỉnh biên (như khuyến mãi, lịch/lễ/YoY, cửa hàng/cụm, độ thưa số 0) đóng góp thực chất hơn nhiều vào giá trị dự báo cuối cùng trên từng dòng.
 - **Giới hạn:** SHAP phản ánh cấu trúc cộng tính mô hình học được trong không gian `log1p(sales)`, **không khẳng định quan hệ nhân quả kinh tế** giữa các biến tương quan cao.
 
-## 7. Hạng mục còn lại chờ TV3 (GRU)
-- Nhận `tuning_gru_dl_predictions.parquet` và `validation_gru_dl_predictions.parquet` để điền vào bảng tổng hợp.
-- Chạy `notebooks/08_tv4_xai_gru.ipynb` (`explain_gru_occlusion`) để đo độ nhạy của GRU theo nhóm feature và theo các cửa sổ lịch sử `0–7d`, `8–28d`, `29–56d`.
-- Kiểm tra ghép trọng số Ensemble có chứa GRU và xác nhận `submission.csv` cuối cùng trước deadline.
+## 7. Đánh giá & Giải thích mô hình Deep Learning của TV3 (`store_sales_v14_deep.ipynb`)
+
+### 7.1. Kiểm toán kiến trúc & tính hợp lệ theo thời gian
+- **Kiến trúc PyTorch đa nhánh của TV3:**
+  1. `CampaignNet` (2-seed `1371` & `6079`, `11,100` bước): Entity Embeddings (`store`, `family`, `series`, `weekday`, `cluster`, `city`) + MLP `224→144→96` + đầu ra hurdle hỗn hợp (`mean = 0.5*(base+residual) + 0.5*sigmoid(logit)*level`) và per-family expert head.
+  2. `PeerNet` (seed `607`, `5,700` bước): `CampaignNet` bổ sung ma trận khuyến mãi chéo của `54` cửa hàng cùng ngày và độ bất ngờ khuyến mãi theo nhóm cửa hàng.
+  3. `ChainPanel` (seed `732`, `4,500` bước): mạng đa tác vụ dự báo đồng thời **toàn bộ 33 nhóm hàng trong một cửa hàng**, kèm nhánh phụ dự báo độ lệch lượng khách (`0.16 * traffic_loss`).
+  4. `MissingPromoNet` (seed `211`, `5,200` bước): kiến trúc 2 luồng (`prior` không có khuyến mãi ngày đích + `uplift` cộng thêm khuyến mãi ngày đích), tự động trộn `0.25*full + 0.75*no_promo` vào ngày lịch khuyến mãi bị nhiễu bất thường.
+  5. `BlendNet` (`v13`, `450` bước): mạng cổng Softmax động học trọng số 4 nhánh + độ lệch giới hạn `±0.08*tanh` trên 3 kỳ lịch sử trước tháng 7 (`offsets = [364, 64, 48]`), sau đó giữ nguyên để chấm out-of-sample trên `tuning` (`15/07`) và `validation` (`31/07`).
+  6. `HistoricalAttention` (`v14`, `1,800` bước): mạng **4-head Attention** trên `26` ngày tham chiếu cùng thứ (`20` tuần gần + `6` tuần cùng mùa năm trước `50–55w`), ghép theo từng nhóm hàng với `v13` bằng trọng số hồi quy Ridge fit trên `tuning`.
+- **Kiểm toán chống rò rỉ dữ liệu:** toàn bộ doanh số, giao dịch và giá dầu đầu vào đều tra ở `<= origin - 1` (`t < cutoff`, `o = min(t - h, cutoff - 16)`), và `BlendNet` được huấn luyện hoàn toàn trước kỳ `15/07/2017` — không có rò rỉ nhãn tương lai.
+
+### 7.2. Kiểm toán từng bước hậu xử lý của `v13` & Chẩn đoán vì sao `v14` kém hơn `v13` trên `validation`
+
+| Bước xử lý (`v13`) | Tuning RMSLE | Validation RMSLE | Val Log Bias |
+|---|---:|---:|---:|
+| 1. Uniform Mean (4 neural branches) | 0.381308 | 0.386978 | +0.02856 |
+| 2. BlendNet Softmax Gating (raw) | 0.380802 | 0.387321 | +0.02441 |
+| 3. + Store Promo-Gap Repair | 0.380731 | 0.387298 | +0.02451 |
+| 4. + 90d Inactive-Zero Rule | 0.380727 | 0.387279 | +0.02413 |
+| 5. + Clean Promo Floor (TV3 v13 final) | 0.380717 | 0.387254 | +0.02414 |
+
+- **Chẩn đoán `v14` vs `v13`:** TV3 fit `33` trọng số riêng theo nhóm hàng (`mean=0.071`, `min=0.000`, `max=0.650`) chỉ trên 1 kỳ `16` ngày (`tuning`), giúp `tuning` giảm từ `0.380717` xuống `0.379480` nhưng trên `validation` (out-of-sample) tăng lên **`0.391765`** (kém hơn `v13`: `0.387254`). Điểm bùng phát lớn nhất là nhóm `SCHOOL AND OFFICE SUPPLIES` bị gắn kịch trần `w=0.65` cho `HistoricalAttention` (`val=0.8480`), đẩy lỗi nhóm này từ `0.6718` lên `0.7531`. Khi TV4 kiểm thử thay bằng **1 trọng số vô hướng chung** (`w=0.0075`), `validation` RMSLE đạt **`0.387207`** (nhỉnh hơn `v13`) — chứng tỏ việc ước lượng 33 trọng số riêng trên 1 kỳ ngắn là nguyên nhân trực tiếp gây overfit vào `tuning`.
+
+### 7.3. Đối sánh trực diện GBDT (`Ensemble v6`) vs Deep Learning & Thử nghiệm Lai ghép Out-of-Sample
+
+- **Tương quan sai số log (Validation):** giữa `Ensemble v6 (GBDT)` và `TV3 DL v13` là **`0.9650`** (với `HistoricalAttention` là **`0.9292`** và `PeerNet` là **`0.9318`**) — thấp hơn rõ rệt so với tương quan nội bộ giữa các trụ cột GBDT global (`0.984–0.997`), xác nhận tính đa dạng sai số thực chất giữa mô hình cây và mạng nơ-ron.
+- **Phân tích theo 33 nhóm hàng & theo ngày:** trên `tuning` (`15–30/07`, không có ngày lễ quốc gia), `DL v13` (`0.380717`) vượt `Ensemble v6` (`0.382438`) và bản lai ghép hạ xuống **`0.379794`**. Tuy nhiên trên `validation` (`31/07–15/08`), `Ensemble v6` (`0.373881`) vượt trội `DL v13` (`0.387254`) nhờ hai yếu tố: (i) **mùa tựu trường Sierra tháng 8** trên `SCHOOL AND OFFICE SUPPLIES` (`GBDT 0.5465` vs `DL v13 0.6718`, chênh `-0.1253`) và (ii) **Quốc khánh `11/08/2017` (`h=12`) cùng ngày kế tiếp `12/08` (`h=13`)** (`GBDT 0.3861/0.3783` vs `DL v13 0.4127/0.4009`). Vì thế `w_DL=0.63` fit trên kỳ `tuning` (không có lễ) bị đặt quá cao cho `validation`. Dù vậy, ngay trên `validation`, `DL v13` vẫn thắng `Ensemble v6` trên **7/33** nhóm hàng (nổi bật: `CLEANING -0.0107`, `HOME APPLIANCES -0.0050`, `PERSONAL CARE -0.0044`, `BOOKS -0.0030`, `BEAUTY -0.0020`), và tổ hợp lai ghép thắng trên **10/33** nhóm hàng.
+
+| Cặp lai ghép (`log1p` blend) | Trọng số tối ưu `w_DL` trên `tuning` | Tuning RMSLE | **OOS Validation RMSLE** | **Chênh lệch vs GBDT v6 (Val)** | Oracle Best `w_DL` (Val) | Oracle Val RMSLE |
+|---|---:|---:|---:|---:|---:|---:|
+| `Ensemble v6 + DL v13` | `0.63` | 0.379794 | **0.379207** | **+0.005326** | `0.01` | 0.373881 |
+| `Ensemble v6 + DL v14` | `0.74` | 0.379052 | **0.384161** | **+0.010279** | `0.00` | 0.373881 |
+| `Ensemble v6 + HistoricalAttention` | `0.10` | 0.382285 | **0.374863** | **+0.000982** | `0.00` | 0.373881 |
+
+Hình tham khảo: `outputs/figures/tv4/10_gbdt_vs_dl_comparison_and_blend.png`.
+
+### 7.4. Giải thích mô hình Deep Learning (XAI — Attention, Gating, Permutation & Occlusion)
+
+- **XAI-1 (4-Head HistoricalAttention trên 26 tuần tham chiếu):** Độ phân tán hiệu dụng trung bình đạt **`22.15 / 26`** ngày tham chiếu (entropy `3.091` nats). Tổng khối lượng attention theo 4 cửa sổ thời gian:
+  - `recent_1_4w` (4 tuần): **30.05%** (4 heads: `[30.6, 31.3, 30.7, 27.6]%`).
+  - `mid_5_12w` (8 tuần): **33.45%** (4 heads: `[34.3, 33.9, 33.8, 31.8]%`).
+  - `far_13_20w` (8 tuần): **24.96%** (4 heads: `[25.0, 24.5, 24.7, 25.6]%`).
+  - `yoy_50_55w` (6 tuần): **11.55%** (4 heads: `[10.1, 10.3, 10.8, 15.0]%`).
+
+- **XAI-2 (Cơ chế cổng `BlendNet` & Leave-One-Branch-Out Ablation trên `v13`):**
+
+| Nhánh mạng PyTorch | Trọng số Gating TB (%) | Độ lệch chuẩn (%) | RMSLE `v13` khi bỏ nhánh | **ΔRMSLE khi bỏ nhánh** |
+|---|---:|---:|---:|---:|
+| `CampaignNet (2-seed)` | 58.88% | 13.59% | 0.391683 | **+0.004429** |
+| `PeerNet (Cross-Store)` | 9.28% | 5.16% | 0.387478 | **+0.000224** |
+| `ChainPanel (33-Family)` | 22.84% | 10.58% | 0.387512 | **+0.000258** |
+| `MissingPromoNet (Dual)` | 8.99% | 5.45% | 0.387372 | **+0.000118** |
+
+- **XAI-3 (Hoán vị 6 Trụ cột trên `HistoricalAttention` & Che cửa sổ lịch sử `Reference-Window Occlusion`):**
+
+| Trụ cột đặc trưng (Deep Learning) | Mean `|Δlog1p_pred|` | Tỷ trọng dịch chuyển (%) | ΔRMSLE trung bình (±std) |
+|---|---:|---:|---:|
+| Lịch sử bán & Đường nền | 2.6822 | **81.14%** | +2.93828 (±0.00317) |
+| Khuyến mãi (Promo) | 0.3005 | **9.09%** | +0.58579 (±0.00417) |
+| Embedding Cửa hàng & Nhóm | 0.0982 | **2.97%** | +0.05046 (±0.00281) |
+| Trạng thái 0 & Độ thưa | 0.0814 | **2.46%** | +0.02816 (±0.00030) |
+| Lịch, Lễ & Kỳ lương | 0.0762 | **2.31%** | +0.01059 (±0.00058) |
+| Giao dịch & Mùa vụ YoY | 0.0669 | **2.02%** | +0.02061 (±0.00136) |
+
+| Cửa sổ lịch sử bị che (`HistoricalAttention`) | Attention Mass (%) | Mask Occlusion (`valid=0`) ΔRMSLE | Permutation Occlusion ΔRMSLE |
+|---|---:|---:|---:|
+| `recent_1_4w` (4 tuần) | 30.05% | **+0.00285** | +0.51180 |
+| `mid_5_12w` (8 tuần) | 33.45% | **+0.00083** | +0.58665 |
+| `far_13_20w` (8 tuần) | 24.96% | **+0.00066** | +0.39765 |
+| `yoy_50_55w` (6 tuần) | 11.55% | **+0.00319** | +0.11750 |
+
+- **XAI-4 (4 ca giải thích cục bộ đối chiếu với TreeSHAP Fig 09):**
+
+| Trường hợp | Chuỗi & Ngày | Thực tế | GBDT v6 | DL v13 | DL Attn | GBDT+DL Blend | Top-1 Tuần Attention (Trọng số) |
+|---|---|---:|---:|---:|---:|---:|---|
+| Accurate High-Volume Staple | S1 · `BEVERAGES` (2017-07-31) | 2414.0 | 2458.3 | 2518.9 | 2115.7 | 2496.3 | `-1w` (2017-07-24, w=0.122, y=2158.0) |
+| 2017-08-11 National Holiday | S1 · `BEVERAGES` (2017-08-11) | 1006.0 | 1207.2 | 1488.6 | 2251.6 | 1377.6 | `-17w` (2017-04-07, w=0.105, y=2527.0) |
+| Major Promotion Surge | S49 · `PRODUCE` (2017-08-02) | 10732.6 | 11304.1 | 11709.6 | 11794.1 | 11557.9 | `-1w` (2017-07-26, w=0.098, y=10148.0) |
+| Worst SCHOOL AND OFFICE Row | S38 · `SCHOOL AND OFFICE SUPPLIES` (2017-08-12) | 48.0 | 0.1 | 0.0 | 0.1 | 0.0 | `-1w` (2017-07-29, w=0.086, y=0.0) |
+
+Hình tham khảo: `outputs/figures/tv4/11_dl_xai_attention_and_gating.png` và `outputs/figures/tv4/12_dl_xai_permutation_occlusion_and_cases.png`.
+
+### 7.5. Tổng kết so sánh XAI giữa GBDT (TreeSHAP) và Deep Learning (Attention / Gating / Permutation)
+- Cả hai trường phái đều xác nhận **`Lịch sử bán & Đường nền`** là động lực áp đảo nhất (`81.1%` dịch chuyển trên `HistoricalAttention`), tiếp đến là **`Khuyến mãi`** (`9.1%`), **`Embedding Cửa hàng & Nhóm`** (`3.0%`), **`Trạng thái 0 & Độ thưa`** (`2.5%`), **`Lịch/Lễ/Kỳ lương`** (`2.3%`) và **`Giao dịch & Mùa vụ YoY`** (`2.0%`).
+- **Chuyên biệt hóa nội tại trong mạng Deep Learning:** `Head 4` của `HistoricalAttention` chuyên biệt hóa rõ vào chu kỳ cùng mùa năm trước (`15.0%` mass cho `50–55w` so với `10.1–10.8%` ở 3 head còn lại); `BlendNet` điều phối linh hoạt từ `ChainPanel` sang `CampaignNet` khi `horizon` xa dần (`53% → 69%`) và tăng mạnh tỷ trọng `ChainPanel` cho các nhóm phụ thuộc ngữ cảnh cửa hàng (`MAGAZINES`, `SCHOOL AND OFFICE SUPPLIES`).
+- **Phát hiện phương pháp luận XAI (Attention vs Occlusion):** Cửa sổ năm trước `yoy_50_55w` chỉ nhận `11.55%` attention mass nhưng khi che cứng (`valid=0`) lại làm `RMSLE` tăng mạnh nhất (`+0.00320`, cao hơn cả `recent_1_4w` `+0.00285` và gấp `4–5×` cửa sổ `mid`/`far`) — minh họa rõ nguyên lý attention weight không đồng nhất hoàn toàn với độ quan trọng không thể thay thế, nên luôn cần kiểm chứng chéo bằng occlusion.
+- **Điểm mù chung của cả GBDT và Deep Learning:** trên ca `Store 38 · SCHOOL AND OFFICE SUPPLIES (2017-08-12)` (`True = 48.0`), cả `Ensemble v6` (`0.11`) lẫn `DL v13` (`0.01`) và `HistoricalAttention` (`0.06`) đều dự báo gần `0` vì các tuần gần nhất đều có doanh số `0` trước đột biến tựu trường — xác nhận cải tiến cấp dữ liệu (YoY 2 năm + tín hiệu kích hoạt theo cụm cửa hàng) mang tính quyết định với mọi họ mô hình.

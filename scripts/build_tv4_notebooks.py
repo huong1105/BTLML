@@ -1,4 +1,4 @@
-"""Generate and execute TV4 evaluation, error analysis, and XAI Jupyter notebooks."""
+"""Generate and execute TV4 evaluation, error analysis, TreeSHAP XAI, and Deep Learning XAI notebooks."""
 from __future__ import annotations
 
 import argparse
@@ -29,12 +29,13 @@ def build_nb05() -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.cells = [
         nbf.v4.new_markdown_cell(
-            "# TV4 — Baseline, So sánh mô hình & Kiểm toán Calibration (`v6 Clean`)\n\n"
+            "# TV4 — Baseline, So sánh mô hình (GBDT & Deep Learning) & Kiểm toán Calibration\n\n"
             "Notebook này tổng hợp kết quả đánh giá thống nhất trên cùng bộ ID (`28,512` dòng/giai đoạn) và hàm `RMSLE` cho:\n"
             "- Bậc thang Baseline `B0..B6` trên `tuning` (`15–30/07/2017`) và `validation` (`31/07–15/08/2017`);\n"
             "- 7 trụ cột GBDT (`XGBoost`, `LightGBM`, `CatBoost`) + tổ hợp theo thư viện + `Ensemble v6`;\n"
-            "- Kiểm toán trọng số ensemble (so sánh trọng số fit độc lập trên `tuning` rồi chấm trên `validation` với trọng số fit trên `validation` và điểm độc lập `Kaggle LB`);\n"
-            "- Ma trận tương quan sai số log giữa 7 trụ cột."
+            "- Hệ thống Deep Learning PyTorch của TV3 (`4` mạng nhánh + `BlendNet` `v13` + `HistoricalAttention` `v14`);\n"
+            "- Thử nghiệm lai ghép Out-of-Sample **GBDT (`Ensemble v6`) + Deep Learning (`v13`)**;\n"
+            "- Kiểm toán trọng số ensemble và ma trận tương quan sai số log."
         ),
         nbf.v4.new_code_cell(_root_setup_cell()),
         nbf.v4.new_code_cell(
@@ -55,7 +56,7 @@ def build_nb05() -> nbf.NotebookNode:
             "display(df_sb[cols].round(6))"
         ),
         nbf.v4.new_code_cell(
-            "print('=== Kiểm toán hiệu chỉnh trọng số Ensemble trên Validation ===')\n"
+            "print('=== Kiểm toán hiệu chỉnh trọng số Ensemble GBDT v6 trên Validation ===')\n"
             "audit = sb['calibration_audit']\n"
             "audit_rows = []\n"
             "for key in ('tuning_only_weights_oos_on_val', 'uniform_weights_on_val',\n"
@@ -64,13 +65,29 @@ def build_nb05() -> nbf.NotebookNode:
             "    audit_rows.append({'strategy': key, 'rmsle': item['rmsle'], 'rmse': item['rmse'],\n"
             "                       'mae': item['mae'], 'log_bias': item['log_bias']})\n"
             "display(pd.DataFrame(audit_rows).round(6))\n"
-            "print('Published Kaggle LB:', audit['kaggle_lb_published'])"
+            "print('Published Kaggle LB:', audit['kaggle_lb_published'])\n"
+            "if 'gbdt_dl_blend_audit' in sb:\n"
+            "    print('\\n=== Kiểm toán lai ghép Out-of-Sample GBDT v6 + Deep Learning TV3 ===')\n"
+            "    b_rows = []\n"
+            "    for bname, info in sb['gbdt_dl_blend_audit'].items():\n"
+            "        b_rows.append({\n"
+            "            'pair': bname,\n"
+            "            'tuning_opt_w_dl': info['tuning_optimal_w_dl'],\n"
+            "            'tuning_rmsle': info['tuning_optimal_rmsle'],\n"
+            "            'oos_val_rmsle': info['oos_validation_rmsle'],\n"
+            "            'oos_delta_vs_gbdt': info['oos_delta_vs_gbdt_val'],\n"
+            "            'oracle_val_w_dl': info['oracle_validation_w_dl'],\n"
+            "            'oracle_val_rmsle': info['oracle_validation_rmsle'],\n"
+            "        })\n"
+            "    display(pd.DataFrame(b_rows).round(6))"
         ),
         nbf.v4.new_code_cell(
-            "print('=== Ma trận tương quan sai số log1p giữa 7 trụ cột (Validation) ===')\n"
+            "print('=== Ma trận tương quan sai số log1p giữa 7 trụ cột GBDT (Validation) ===')\n"
             "df_corr = pd.DataFrame(sb['pillar_error_correlation_validation'])\n"
             "display(df_corr.round(4))\n"
-            "display(Image(filename=str(TV4_FIG / '01_model_comparison_and_error_corr.png')))"
+            "display(Image(filename=str(TV4_FIG / '01_model_comparison_and_error_corr.png')))\n"
+            "if (TV4_FIG / '10_gbdt_vs_dl_comparison_and_blend.png').is_file():\n"
+            "    display(Image(filename=str(TV4_FIG / '10_gbdt_vs_dl_comparison_and_blend.png')))"
         ),
     ]
     return nb
@@ -80,18 +97,22 @@ def build_nb06() -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.cells = [
         nbf.v4.new_markdown_cell(
-            "# TV4 — Phân tích lỗi đa chiều (`Error Analysis`)\n\n"
+            "# TV4 — Phân tích lỗi đa chiều (`Error Analysis`: GBDT vs Deep Learning)\n\n"
             "Phân rã `RMSLE`, tỷ trọng đóng góp vào tổng bình phương sai số log (`sle_share_pct`), và độ lệch `log_bias = mean(log1p(pred) - log1p(true))` trên `validation` (`31/07–15/08/2017`) theo:\n"
             "- Nhóm sản phẩm (`family`), cửa hàng (`store_nbr`), loại/cụm cửa hàng;\n"
             "- Khoảng cách dự báo (`horizon 1..16`), thứ trong tuần, ngày lễ (`2017-08-11`), kỳ lương;\n"
-            "- Chế độ doanh số (`sales == 0` vs `> 0`) và Top 15 chuỗi sai nặng nhất."
+            "- Chế độ doanh số (`sales == 0` vs `> 0`), Top 15 chuỗi sai nặng nhất, và đối sánh trực diện **GBDT (`Ensemble v6`) vs Deep Learning (`TV3 v13/v14`)**."
         ),
         nbf.v4.new_code_cell(_root_setup_cell()),
         nbf.v4.new_code_cell(
             "ea = json.loads((TV4_REP / 'error_analysis.json').read_text(encoding='utf-8'))\n"
             "val_ea = ea['validation']\n"
             "print(f\"Validation overall RMSLE ({val_ea['primary_model']}): {val_ea['overall_rmsle']:.6f} | n_rows={val_ea['n_rows']:,}\")\n"
-            "print('Zero vs Non-Zero diagnostics:', json.dumps(val_ea['zero_diagnostics'], indent=2))"
+            "print('Zero vs Non-Zero diagnostics (GBDT Ensemble v6):', json.dumps(val_ea['zero_diagnostics'], indent=2))\n"
+            "if 'validation_dl_v13' in ea:\n"
+            "    dl_ea = ea['validation_dl_v13']\n"
+            "    print(f\"Validation overall RMSLE (TV3 DL v13): {dl_ea['overall_rmsle']:.6f}\")\n"
+            "    print('Zero vs Non-Zero diagnostics (TV3 DL v13):', json.dumps(dl_ea['zero_diagnostics'], indent=2))"
         ),
         nbf.v4.new_code_cell(
             "print('=== Top 15 nhóm hàng đóng góp nhiều lỗi nhất (Validation) ===')\n"
@@ -128,7 +149,7 @@ def build_nb07() -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.cells = [
         nbf.v4.new_markdown_cell(
-            "# TV4 — Giải thích mô hình bằng TreeSHAP (`XAI`)\n\n"
+            "# TV4 — Giải thích mô hình GBDT bằng Exact Native TreeSHAP (`XAI`)\n\n"
             "Tính **Exact Native TreeSHAP** trên toàn bộ `28,512` dòng `validation` (trong không gian `log1p(sales)`) cho cả 3 thư viện:\n"
             "- `xgboost_global`\n"
             "- `lightgbm_global`\n"
@@ -181,32 +202,72 @@ def build_nb07() -> nbf.NotebookNode:
     return nb
 
 
-def build_nb08_template() -> nbf.NotebookNode:
+def build_nb08_dl() -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.cells = [
         nbf.v4.new_markdown_cell(
-            "# TV4 — Khung Đánh giá & XAI cho GRU (Chờ bàn giao từ TV3)\n\n"
-            "Notebook mẫu sẵn sàng chạy ngay khi TV3 bàn giao:\n"
-            "1. File dự báo `tuning_gru_dl_predictions.parquet` và `validation_gru_dl_predictions.parquet` (`id, sales_pred`);\n"
-            "2. Mô hình GRU, bộ tiền xử lý/scaler, tensor đầu vào `seq_inputs (N, 56, C_seq)` và `predict_fn(seq, fut)`."
+            "# TV4 — Đánh giá & Giải thích mô hình Deep Learning của TV3 (`store_sales_v14_deep.ipynb`)\n\n"
+            "Notebook này đánh giá đầy đủ và chạy **XAI chuyên sâu cho kiến trúc Deep Learning PyTorch của TV3** trên cùng bộ `28,512` dòng `tuning` (`15–30/07/2017`) và `validation` (`31/07–15/08/2017`):\n"
+            "1. **Đánh giá 4 mạng nhánh + kiểm toán hậu xử lý `v13` + `HistoricalAttention` (`v14`)**;\n"
+            "2. **Đối sánh trực diện GBDT (`Ensemble v6`) vs Deep Learning & Thử nghiệm lai ghép Out-of-Sample (`GBDT + DL`)**;\n"
+            "3. **XAI nội tại Deep Learning:** trọng số `4-head Attention` trên `26` tuần lịch sử cùng thứ (`1–20w` + `50–55w YoY`) & trọng số cổng `BlendNet` theo nhóm hàng / horizon / khuyến mãi;\n"
+            "4. **XAI nhiễu loạn & cắt bỏ:** `6-Pillar Feature-Group Permutation` (đối sánh trực tiếp với TreeSHAP), `Reference-Window Occlusion`, `Leave-One-Branch-Out Ablation`, `Input-Gradient Saliency`, và **4 ca cục bộ (Local Cases)** trùng khớp Fig 09 của TreeSHAP."
         ),
         nbf.v4.new_code_cell(_root_setup_cell()),
         nbf.v4.new_code_cell(
-            "from store_sales.tv4_eval import explain_gru_occlusion, validate_prediction_contract, compute_metrics_bundle\n"
-            "print('Ready to evaluate GRU predictions and run permutation/window-occlusion XAI.')"
+            "dl_rep = json.loads((TV4_REP / 'dl_eval_and_xai.json').read_text(encoding='utf-8'))\n"
+            "dl_ev = dl_rep['evaluation']\n"
+            "dl_xai = dl_rep['xai']\n"
+            "print('Device:', dl_ev['device_used'], '| Source:', dl_ev['notebook_source'])\n"
+            "print('TV3 notebook reported:', dl_ev['tv3_notebook_reported_metrics'])\n"
+            "print('\\n=== Bảng kết quả các mô hình Deep Learning & Lai ghép GBDT+DL ===')\n"
+            "display(pd.DataFrame(dl_ev['models'])[['model', 'family_type', 'tuning_rmsle', 'validation_rmsle', 'pct_improve_vs_b4_val', 'validation_log_bias']].round(6))\n"
+            "print('\\n=== Kiểm toán từng bước hậu xử lý của TV3 v13 ===')\n"
+            "display(pd.DataFrame(dl_ev['v13_postprocessing_ablation']).round(6))"
         ),
         nbf.v4.new_code_cell(
-            "# Điền hàm dự báo và tensor từ TV3 tại đây khi nhận bàn giao:\n"
-            "# labels_val = pd.read_parquet(ROOT / 'data/processed/features_step5_v6_clean/validation/labels.parquet').sort_values('id')\n"
-            "# gru_pred_df = validate_prediction_contract(pd.read_parquet('...'), labels_val['id'], name='gru_dl')\n"
-            "# print(compute_metrics_bundle(labels_val['sales'].to_numpy(), gru_pred_df['sales_pred'].to_numpy()))\n"
-            "# xai_gru = explain_gru_occlusion(\n"
-            "#     predict_fn=gru_predict_fn,\n"
-            "#     seq_inputs=seq_val,\n"
-            "#     static_or_future_inputs=fut_val,\n"
-            "#     y_true=labels_val['sales'].to_numpy(),\n"
-            "#     seq_feature_groups={'sales_history': [0], 'onpromotion': [1], 'calendar_holiday': [2, 3]},\n"
-            "# )\n"
+            "print('=== Đối sánh GBDT v6 vs Deep Learning v13 theo 33 nhóm hàng (Validation) ===')\n"
+            "df_fc = pd.DataFrame(dl_ev['gbdt_vs_dl_by_family'])\n"
+            "print(f\"Số nhóm hàng DL v13 thắng GBDT v6: {dl_ev['n_families_v13_beats_gbdt']}/33 | \"\n"
+            "      f\"Số nhóm hàng Blend OOS thắng GBDT v6: {dl_ev['n_families_blend_beats_gbdt']}/33\")\n"
+            "print('Top 8 nhóm hàng DL v13 cạnh tranh tốt nhất so với GBDT:')\n"
+            "display(df_fc.head(8).round(5))\n"
+            "print('Top 8 nhóm hàng GBDT v6 vượt trội mạnh nhất so với DL v13:')\n"
+            "display(df_fc.tail(8).iloc[::-1].round(5))\n"
+            "display(Image(filename=str(TV4_FIG / '10_gbdt_vs_dl_comparison_and_blend.png')))"
+        ),
+        nbf.v4.new_code_cell(
+            "print('=== XAI-1: Phân bố 4-Head Attention trên 26 tuần tham chiếu cùng thứ ===')\n"
+            "att = dl_xai['attention_xai']\n"
+            "print(f\"HistoricalAttention raw final-step Val RMSLE = {att['model_rmsle_final_step_raw']:.6f} | \"\n"
+            "      f\"Effective Reference Days = {att['mean_effective_reference_days']:.2f} / 26\")\n"
+            "display(pd.DataFrame(att['temporal_buckets_overall']).T)\n"
+            "display(pd.DataFrame(att['temporal_buckets_by_family']).T.round(4))\n"
+            "print('\\n=== XAI-2: Trọng số cổng BlendNet tổng thể & Leave-One-Branch-Out Ablation ===')\n"
+            "gate = dl_xai['gating_xai']\n"
+            "display(pd.DataFrame(gate['weights_overall']).T.round(4))\n"
+            "display(pd.DataFrame(gate['leave_one_branch_out']).round(6))\n"
+            "display(Image(filename=str(TV4_FIG / '11_dl_xai_attention_and_gating.png')))"
+        ),
+        nbf.v4.new_code_cell(
+            "print('=== XAI-3: 6-Pillar Permutation, Reference-Window Occlusion & Token Saliency ===')\n"
+            "display(pd.DataFrame(dl_xai['permutation_6pillars']).round(5))\n"
+            "display(pd.DataFrame(dl_xai['reference_window_occlusion']).round(5))\n"
+            "display(pd.DataFrame(dl_xai['token_gradient_saliency']).round(6))\n"
+            "display(Image(filename=str(TV4_FIG / '12_dl_xai_permutation_occlusion_and_cases.png')))"
+        ),
+        nbf.v4.new_code_cell(
+            "print('=== XAI-4: Giải thích cục bộ 4 ca đối chiếu với TreeSHAP Fig 09 ===')\n"
+            "for lc in dl_xai['local_cases']:\n"
+            "    print(f\"\\n--- {lc['case_title']} | Store {lc['store_nbr']} | {lc['family']} | {lc['date']} (promo={lc['onpromotion']}, hol={lc['is_holiday']}) ---\")\n"
+            "    print(f\"  True={lc['true_sales']} | GBDT v6={lc['pred_gbdt_v6']} | DL v13={lc['pred_dl_v13']} | DL Attn={lc['pred_dl_attention']} | Blend={lc['pred_gbdt_dl_blend']}\")\n"
+            "    print('  BlendNet weights:', lc['blendnet_gating_weights'], '| adj:', lc['blendnet_log_adjustment'])\n"
+            "    display(pd.DataFrame(lc['attention_top5_refs']))"
+        ),
+        nbf.v4.new_markdown_cell(
+            "### Giới hạn diễn giải XAI cho Deep Learning\n"
+            "- **Attention weight không đồng nhất tuyệt đối với độ quan trọng nhân quả** (Jain & Wallace, 2019): trọng số attention cho biết mô hình trích xuất tín hiệu từ những tuần lịch sử nào, cần đối chiếu chéo với **Reference-Window Occlusion (`valid=0`)** và **Permutation Importance** để xác nhận tác động thực tế lên RMSLE.\n"
+            "- **Tác động của phép hoán vị nhóm biến (Permutation):** khi hoán vị nhóm biến tương quan cao (như `Lịch sử bán & Đường nền`), mô hình nhận đầu vào ngoài phân phối (out-of-distribution), nên `ΔRMSLE` phản ánh tổng mức độ phụ thuộc cấu trúc của mạng vào kênh thông tin đó."
         ),
     ]
     return nb
@@ -218,11 +279,12 @@ def main() -> None:
     args = parser.parse_args()
     args.notebooks_dir.mkdir(parents=True, exist_ok=True)
 
+    has_dl = (ROOT / "reports/tv4/dl_eval_and_xai.json").is_file()
     specs = [
         ("05_tv4_baselines_and_comparison.ipynb", build_nb05(), True),
         ("06_tv4_error_analysis.ipynb", build_nb06(), True),
         ("07_tv4_xai_shap.ipynb", build_nb07(), True),
-        ("08_tv4_xai_gru.ipynb", build_nb08_template(), False),
+        ("08_tv4_xai_deep_learning.ipynb", build_nb08_dl(), has_dl),
     ]
     for fname, nb, should_exec in specs:
         out_path = args.notebooks_dir / fname

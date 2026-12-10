@@ -192,5 +192,52 @@ class TV4ErrorAndShapTests(unittest.TestCase):
         self.assertAlmostEqual(by_win["far_29_56d"], 0.0, places=6)
 
 
+class TV4DeepLearningHelpersTests(unittest.TestCase):
+    def test_grid_log1p_and_tensor_alignment_matches_id_order(self):
+        from store_sales.tv4_dl_eval import (
+            BRANCH_KEYS,
+            BRANCH_NAMES,
+            DL_PILLAR_LABELS_VI,
+            grid_log1p_to_id_frame,
+            grid_tensor_to_stage_order,
+        )
+
+        self.assertEqual(len(BRANCH_KEYS), 4)
+        self.assertEqual(len(BRANCH_NAMES), 4)
+        self.assertEqual(len(DL_PILLAR_LABELS_VI), 6)
+
+        dates = pd.date_range("2017-07-01", periods=40, freq="D")
+        series_mi = pd.MultiIndex.from_tuples([(1, "A"), (1, "B"), (2, "A")], names=["store_nbr", "family"])
+        ns = {
+            "test_origin": 36,
+            "series_count": 3,
+            "HORIZON": 2,
+            "series": series_mi,
+            "dates": dates,
+        }
+        # offset = 2 -> cutoff = 34 -> dates[34:36] = 2017-08-04, 2017-08-05
+        # Create known sales values: store*100 + fam_idx*10 + h
+        raw_sales = np.array([[100.0, 101.0], [110.0, 111.0], [200.0, 201.0]], dtype=np.float64)
+        pred_log1p = np.log1p(raw_sales)
+        # Intentionally scrambled fc_stage order
+        fc_stage = pd.DataFrame({
+            "id": [10, 20, 30, 40, 50, 60],
+            "date": [dates[35], dates[34], dates[35], dates[34], dates[34], dates[35]],
+            "store_nbr": [2, 1, 1, 2, 1, 1],
+            "family": ["A", "B", "A", "A", "A", "B"],
+        })
+        aligned = grid_log1p_to_id_frame(ns, offset=2, pred_log1p=pred_log1p, fc_stage=fc_stage, name="test_dl")
+        self.assertEqual(aligned["id"].tolist(), [10, 20, 30, 40, 50, 60])
+        np.testing.assert_allclose(aligned["sales_pred"].to_numpy(), [201.0, 110.0, 101.0, 200.0, 100.0, 111.0], rtol=1e-6)
+
+        weights = np.arange(3 * 2 * 4, dtype=np.float32).reshape(3, 2, 4)
+        w_aligned = grid_tensor_to_stage_order(ns, offset=2, grid_arr=weights, fc_stage=fc_stage)
+        self.assertEqual(w_aligned.shape, (6, 4))
+        # Row 0 in fc_stage is (store=2, family=A, h=1) -> series idx 2, h idx 1
+        np.testing.assert_array_equal(w_aligned[0], weights[2, 1])
+        # Row 4 in fc_stage is (store=1, family=A, h=0) -> series idx 0, h idx 0
+        np.testing.assert_array_equal(w_aligned[4], weights[0, 0])
+
+
 if __name__ == "__main__":
     unittest.main()

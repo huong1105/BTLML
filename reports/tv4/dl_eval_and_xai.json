@@ -1,0 +1,4032 @@
+{
+  "evaluation": {
+    "device_used": "cuda",
+    "notebook_source": "store_sales_v14_deep.ipynb",
+    "tv3_notebook_reported_metrics": {
+      "tuning_2017_07_15": {
+        "v13": 0.380989,
+        "v14": 0.379554
+      },
+      "validation_2017_07_31": {
+        "v13": 0.387983,
+        "v14": 0.392037
+      }
+    },
+    "v14_weight_analysis": {
+      "scalar_oos_weight_fit_on_tuning": 0.00751,
+      "per_family_weights_mean": 0.0712,
+      "per_family_weights_min": 0.0,
+      "per_family_weights_max": 0.65,
+      "per_family_weights_by_family": {
+        "AUTOMOTIVE": 0.0,
+        "BABY CARE": 0.0,
+        "BEAUTY": 0.0,
+        "BEVERAGES": 0.0,
+        "BOOKS": 0.0,
+        "BREAD/BAKERY": 0.0543,
+        "CELEBRATION": 0.0,
+        "CLEANING": 0.0,
+        "DAIRY": 0.0,
+        "DELI": 0.0639,
+        "EGGS": 0.0,
+        "FROZEN FOODS": 0.0507,
+        "GROCERY I": 0.0517,
+        "GROCERY II": 0.0,
+        "HARDWARE": 0.1931,
+        "HOME AND KITCHEN I": 0.0256,
+        "HOME AND KITCHEN II": 0.0,
+        "HOME APPLIANCES": 0.0,
+        "HOME CARE": 0.0,
+        "LADIESWEAR": 0.0467,
+        "LAWN AND GARDEN": 0.3578,
+        "LINGERIE": 0.0,
+        "LIQUOR,WINE,BEER": 0.0,
+        "MAGAZINES": 0.0996,
+        "MEATS": 0.0,
+        "PERSONAL CARE": 0.4573,
+        "PET SUPPLIES": 0.0694,
+        "PLAYERS AND ELECTRONICS": 0.1338,
+        "POULTRY": 0.0,
+        "PREPARED FOODS": 0.0942,
+        "PRODUCE": 0.0,
+        "SCHOOL AND OFFICE SUPPLIES": 0.65,
+        "SEAFOOD": 0.0
+      }
+    },
+    "models": [
+      {
+        "model": "dl_branch1_campaign_net",
+        "label": "TV3 Branch 1: CampaignNet (2-seed)",
+        "family_type": "deep_learning_branch",
+        "tuning_rmsle": 0.3830463733154098,
+        "validation_rmsle": 0.3871176501956682,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 27.114387348320353,
+        "pct_improve_vs_b4_tun": 13.471617480641813,
+        "validation_rmse": 194.73668934145357,
+        "validation_mae": 57.85246167437288,
+        "validation_log_bias": 0.020075891671858897,
+        "zero_pred_rate": 0.008663019079685747
+      },
+      {
+        "model": "dl_branch2_peer_net",
+        "label": "TV3 Branch 2: PeerNet",
+        "family_type": "deep_learning_branch",
+        "tuning_rmsle": 0.3830576890351272,
+        "validation_rmsle": 0.39816985061805305,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 25.03350470572446,
+        "pct_improve_vs_b4_tun": 13.46906131253163,
+        "validation_rmse": 225.13133603992839,
+        "validation_mae": 64.0341878766623,
+        "validation_log_bias": 0.044506066668045983,
+        "zero_pred_rate": 0.017326038159371494
+      },
+      {
+        "model": "dl_branch3_chain_panel",
+        "label": "TV3 Branch 3: ChainPanel (33-fam)",
+        "family_type": "deep_learning_branch",
+        "tuning_rmsle": 0.38530677907935,
+        "validation_rmsle": 0.3925958777530805,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 26.08295937916034,
+        "pct_improve_vs_b4_tun": 12.961002400545159,
+        "validation_rmse": 229.21454165762648,
+        "validation_mae": 64.55344740300187,
+        "validation_log_bias": 0.02712362347365118,
+        "zero_pred_rate": 0.027567340067340067
+      },
+      {
+        "model": "dl_branch4_missing_promo_net",
+        "label": "TV3 Branch 4: MissingPromoNet",
+        "family_type": "deep_learning_branch",
+        "tuning_rmsle": 0.3889868988858032,
+        "validation_rmsle": 0.39884875468099107,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 24.905682224538335,
+        "pct_improve_vs_b4_tun": 12.129680564565685,
+        "validation_rmse": 234.9076098147651,
+        "validation_mae": 66.48542805152711,
+        "validation_log_bias": 0.02252105849505385,
+        "zero_pred_rate": 0.014414983164983165
+      },
+      {
+        "model": "dl_v13_neural_blend",
+        "label": "TV3 DL v13 (BlendNet)",
+        "family_type": "deep_learning_ensemble",
+        "tuning_rmsle": 0.38071658104842865,
+        "validation_rmsle": 0.3872541320240727,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 27.08869086645222,
+        "pct_improve_vs_b4_tun": 13.997906646945946,
+        "validation_rmse": 197.09053186349735,
+        "validation_mae": 58.01389414180069,
+        "validation_log_bias": 0.024139366090380025,
+        "zero_pred_rate": 0.04822530864197531
+      },
+      {
+        "model": "dl_v14_attention_only",
+        "label": "TV3 HistoricalAttention (4-head)",
+        "family_type": "deep_learning_branch",
+        "tuning_rmsle": 0.39447404454412577,
+        "validation_rmsle": 0.4105953219576556,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 22.694065802292744,
+        "pct_improve_vs_b4_tun": 10.890160048150783,
+        "validation_rmse": 250.50024428507587,
+        "validation_mae": 69.21653345014465,
+        "validation_log_bias": -0.007336112007825354,
+        "zero_pred_rate": 0.05092592592592592
+      },
+      {
+        "model": "dl_v14_deep_ensemble",
+        "label": "TV3 DL v14 (v13 + Attn)",
+        "family_type": "deep_learning_ensemble",
+        "tuning_rmsle": 0.37947984755878594,
+        "validation_rmsle": 0.391764901796641,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 26.239413603485424,
+        "pct_improve_vs_b4_tun": 14.277278952549757,
+        "validation_rmse": 198.00848507225305,
+        "validation_mae": 58.2503851424928,
+        "validation_log_bias": 0.026146951907501735,
+        "zero_pred_rate": 0.04769921436588103
+      },
+      {
+        "model": "dl_v14_global_weight_oos",
+        "label": "TV3 v14 Scalar Weight (TV4 diag)",
+        "family_type": "deep_learning_diagnostic",
+        "tuning_rmsle": 0.3807157798942382,
+        "validation_rmsle": 0.3872068762791839,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 27.097588068416,
+        "pct_improve_vs_b4_tun": 13.998087623927,
+        "validation_rmse": 197.25210395178146,
+        "validation_mae": 58.00186932822527,
+        "validation_log_bias": 0.023903138651458714,
+        "zero_pred_rate": 0.04703282828282828
+      },
+      {
+        "model": "gbdt_v6_plus_dl_v13_oos_blend",
+        "label": "GBDT v6 + DL v13 OOS Blend (w=0.63)",
+        "family_type": "hybrid_gbdt_dl_ensemble",
+        "tuning_rmsle": 0.3797939817467056,
+        "validation_rmsle": 0.379206791042606,
+        "kaggle_lb": null,
+        "pct_improve_vs_b4_val": 28.60382554800111,
+        "pct_improve_vs_b4_tun": 14.206317510102325,
+        "validation_rmse": 193.33076921071444,
+        "validation_mae": 56.206761163989185,
+        "validation_log_bias": 0.022536321913945983,
+        "zero_pred_rate": 0.04815516273849607
+      }
+    ],
+    "v13_postprocessing_ablation": [
+      {
+        "stage_label": "1. Uniform Mean (4 neural branches)",
+        "key": "dl_v13_uniform_raw",
+        "tuning_rmsle": 0.381308,
+        "validation_rmsle": 0.386978,
+        "validation_log_bias": 0.02856
+      },
+      {
+        "stage_label": "2. BlendNet Softmax Gating (raw)",
+        "key": "dl_v13_blendnet_raw",
+        "tuning_rmsle": 0.380802,
+        "validation_rmsle": 0.387321,
+        "validation_log_bias": 0.02441
+      },
+      {
+        "stage_label": "3. + Store Promo-Gap Repair",
+        "key": "dl_v13_after_gap_repair",
+        "tuning_rmsle": 0.380731,
+        "validation_rmsle": 0.387298,
+        "validation_log_bias": 0.02451
+      },
+      {
+        "stage_label": "4. + 90d Inactive-Zero Rule",
+        "key": "dl_v13_after_inactive_zero",
+        "tuning_rmsle": 0.380727,
+        "validation_rmsle": 0.387279,
+        "validation_log_bias": 0.02413
+      },
+      {
+        "stage_label": "5. + Clean Promo Floor (TV3 v13 final)",
+        "key": "dl_v13_neural_blend",
+        "tuning_rmsle": 0.380717,
+        "validation_rmsle": 0.387254,
+        "validation_log_bias": 0.02414
+      }
+    ],
+    "gbdt_vs_dl_error_correlation": {
+      "xgb_global": {
+        "xgb_global": 1.0,
+        "lgb_global": 0.99378,
+        "cat_ctr": 0.98522,
+        "ensemble_v6": 0.99692,
+        "dl_campaign": 0.95588,
+        "dl_peer": 0.92632,
+        "dl_chain": 0.94844,
+        "dl_maskpromo": 0.93859,
+        "dl_v13": 0.95853,
+        "dl_attn": 0.92202,
+        "dl_v14": 0.9537
+      },
+      "lgb_global": {
+        "xgb_global": 0.99378,
+        "lgb_global": 1.0,
+        "cat_ctr": 0.98424,
+        "ensemble_v6": 0.99251,
+        "dl_campaign": 0.95004,
+        "dl_peer": 0.92312,
+        "dl_chain": 0.94291,
+        "dl_maskpromo": 0.93791,
+        "dl_v13": 0.95277,
+        "dl_attn": 0.92248,
+        "dl_v14": 0.95034
+      },
+      "cat_ctr": {
+        "xgb_global": 0.98522,
+        "lgb_global": 0.98424,
+        "cat_ctr": 1.0,
+        "ensemble_v6": 0.99166,
+        "dl_campaign": 0.95162,
+        "dl_peer": 0.9246,
+        "dl_chain": 0.94289,
+        "dl_maskpromo": 0.9367,
+        "dl_v13": 0.95404,
+        "dl_attn": 0.91976,
+        "dl_v14": 0.9486
+      },
+      "ensemble_v6": {
+        "xgb_global": 0.99692,
+        "lgb_global": 0.99251,
+        "cat_ctr": 0.99166,
+        "ensemble_v6": 1.0,
+        "dl_campaign": 0.96118,
+        "dl_peer": 0.93181,
+        "dl_chain": 0.95631,
+        "dl_maskpromo": 0.94464,
+        "dl_v13": 0.96496,
+        "dl_attn": 0.92916,
+        "dl_v14": 0.95952
+      },
+      "dl_campaign": {
+        "xgb_global": 0.95588,
+        "lgb_global": 0.95004,
+        "cat_ctr": 0.95162,
+        "ensemble_v6": 0.96118,
+        "dl_campaign": 1.0,
+        "dl_peer": 0.95247,
+        "dl_chain": 0.96371,
+        "dl_maskpromo": 0.95565,
+        "dl_v13": 0.9937,
+        "dl_attn": 0.92071,
+        "dl_v14": 0.98171
+      },
+      "dl_peer": {
+        "xgb_global": 0.92632,
+        "lgb_global": 0.92312,
+        "cat_ctr": 0.9246,
+        "ensemble_v6": 0.93181,
+        "dl_campaign": 0.95247,
+        "dl_peer": 1.0,
+        "dl_chain": 0.94095,
+        "dl_maskpromo": 0.94399,
+        "dl_v13": 0.96119,
+        "dl_attn": 0.89528,
+        "dl_v14": 0.95012
+      },
+      "dl_chain": {
+        "xgb_global": 0.94844,
+        "lgb_global": 0.94291,
+        "cat_ctr": 0.94289,
+        "ensemble_v6": 0.95631,
+        "dl_campaign": 0.96371,
+        "dl_peer": 0.94095,
+        "dl_chain": 1.0,
+        "dl_maskpromo": 0.95668,
+        "dl_v13": 0.97957,
+        "dl_attn": 0.93249,
+        "dl_v14": 0.97028
+      },
+      "dl_maskpromo": {
+        "xgb_global": 0.93859,
+        "lgb_global": 0.93791,
+        "cat_ctr": 0.9367,
+        "ensemble_v6": 0.94464,
+        "dl_campaign": 0.95565,
+        "dl_peer": 0.94399,
+        "dl_chain": 0.95668,
+        "dl_maskpromo": 1.0,
+        "dl_v13": 0.96577,
+        "dl_attn": 0.92901,
+        "dl_v14": 0.96331
+      },
+      "dl_v13": {
+        "xgb_global": 0.95853,
+        "lgb_global": 0.95277,
+        "cat_ctr": 0.95404,
+        "ensemble_v6": 0.96496,
+        "dl_campaign": 0.9937,
+        "dl_peer": 0.96119,
+        "dl_chain": 0.97957,
+        "dl_maskpromo": 0.96577,
+        "dl_v13": 1.0,
+        "dl_attn": 0.93033,
+        "dl_v14": 0.9885
+      },
+      "dl_attn": {
+        "xgb_global": 0.92202,
+        "lgb_global": 0.92248,
+        "cat_ctr": 0.91976,
+        "ensemble_v6": 0.92916,
+        "dl_campaign": 0.92071,
+        "dl_peer": 0.89528,
+        "dl_chain": 0.93249,
+        "dl_maskpromo": 0.92901,
+        "dl_v13": 0.93033,
+        "dl_attn": 1.0,
+        "dl_v14": 0.95646
+      },
+      "dl_v14": {
+        "xgb_global": 0.9537,
+        "lgb_global": 0.95034,
+        "cat_ctr": 0.9486,
+        "ensemble_v6": 0.95952,
+        "dl_campaign": 0.98171,
+        "dl_peer": 0.95012,
+        "dl_chain": 0.97028,
+        "dl_maskpromo": 0.96331,
+        "dl_v13": 0.9885,
+        "dl_attn": 0.95646,
+        "dl_v14": 1.0
+      }
+    },
+    "gbdt_dl_blend": {
+      "ensemble_v6_plus_v13": {
+        "tuning_optimal_w_dl": 0.63,
+        "tuning_optimal_rmsle": 0.379794,
+        "oos_validation_rmsle": 0.379207,
+        "oos_delta_vs_gbdt_val": 0.005326,
+        "oos_validation_metrics": {
+          "rmsle": 0.379206791042606,
+          "rmse": 193.33076921071444,
+          "mae": 56.206761163989185,
+          "log_bias": 0.022536321913945983,
+          "mean_pred": 474.01918960369335,
+          "zero_pred_rate": 0.04815516273849607
+        },
+        "oos_tuning_metrics": {
+          "rmsle": 0.3797939817467056,
+          "rmse": 209.34218512622817,
+          "mae": 53.76419804809387,
+          "log_bias": -0.019831109997308815,
+          "mean_pred": 456.99012542884356,
+          "zero_pred_rate": 0.048961840628507294
+        },
+        "oracle_validation_w_dl": 0.01,
+        "oracle_validation_rmsle": 0.373881,
+        "oracle_delta_vs_gbdt_val": -0.0,
+        "curve": [
+          {
+            "w_dl": 0.0,
+            "tuning_rmsle": 0.382438,
+            "validation_rmsle": 0.373881
+          },
+          {
+            "w_dl": 0.01,
+            "tuning_rmsle": 0.382355,
+            "validation_rmsle": 0.373881
+          },
+          {
+            "w_dl": 0.02,
+            "tuning_rmsle": 0.382273,
+            "validation_rmsle": 0.373883
+          },
+          {
+            "w_dl": 0.03,
+            "tuning_rmsle": 0.382193,
+            "validation_rmsle": 0.373889
+          },
+          {
+            "w_dl": 0.04,
+            "tuning_rmsle": 0.382114,
+            "validation_rmsle": 0.373897
+          },
+          {
+            "w_dl": 0.05,
+            "tuning_rmsle": 0.382036,
+            "validation_rmsle": 0.373907
+          },
+          {
+            "w_dl": 0.06,
+            "tuning_rmsle": 0.381959,
+            "validation_rmsle": 0.373921
+          },
+          {
+            "w_dl": 0.07,
+            "tuning_rmsle": 0.381884,
+            "validation_rmsle": 0.373937
+          },
+          {
+            "w_dl": 0.08,
+            "tuning_rmsle": 0.38181,
+            "validation_rmsle": 0.373956
+          },
+          {
+            "w_dl": 0.09,
+            "tuning_rmsle": 0.381737,
+            "validation_rmsle": 0.373978
+          },
+          {
+            "w_dl": 0.1,
+            "tuning_rmsle": 0.381666,
+            "validation_rmsle": 0.374002
+          },
+          {
+            "w_dl": 0.11,
+            "tuning_rmsle": 0.381596,
+            "validation_rmsle": 0.374029
+          },
+          {
+            "w_dl": 0.12,
+            "tuning_rmsle": 0.381527,
+            "validation_rmsle": 0.374059
+          },
+          {
+            "w_dl": 0.13,
+            "tuning_rmsle": 0.38146,
+            "validation_rmsle": 0.374092
+          },
+          {
+            "w_dl": 0.14,
+            "tuning_rmsle": 0.381394,
+            "validation_rmsle": 0.374128
+          },
+          {
+            "w_dl": 0.15,
+            "tuning_rmsle": 0.38133,
+            "validation_rmsle": 0.374166
+          },
+          {
+            "w_dl": 0.16,
+            "tuning_rmsle": 0.381266,
+            "validation_rmsle": 0.374207
+          },
+          {
+            "w_dl": 0.17,
+            "tuning_rmsle": 0.381204,
+            "validation_rmsle": 0.374251
+          },
+          {
+            "w_dl": 0.18,
+            "tuning_rmsle": 0.381143,
+            "validation_rmsle": 0.374297
+          },
+          {
+            "w_dl": 0.19,
+            "tuning_rmsle": 0.381084,
+            "validation_rmsle": 0.374346
+          },
+          {
+            "w_dl": 0.2,
+            "tuning_rmsle": 0.381026,
+            "validation_rmsle": 0.374398
+          },
+          {
+            "w_dl": 0.21,
+            "tuning_rmsle": 0.380969,
+            "validation_rmsle": 0.374453
+          },
+          {
+            "w_dl": 0.22,
+            "tuning_rmsle": 0.380914,
+            "validation_rmsle": 0.374511
+          },
+          {
+            "w_dl": 0.23,
+            "tuning_rmsle": 0.38086,
+            "validation_rmsle": 0.374571
+          },
+          {
+            "w_dl": 0.24,
+            "tuning_rmsle": 0.380807,
+            "validation_rmsle": 0.374634
+          },
+          {
+            "w_dl": 0.25,
+            "tuning_rmsle": 0.380756,
+            "validation_rmsle": 0.3747
+          },
+          {
+            "w_dl": 0.26,
+            "tuning_rmsle": 0.380706,
+            "validation_rmsle": 0.374768
+          },
+          {
+            "w_dl": 0.27,
+            "tuning_rmsle": 0.380657,
+            "validation_rmsle": 0.374839
+          },
+          {
+            "w_dl": 0.28,
+            "tuning_rmsle": 0.38061,
+            "validation_rmsle": 0.374913
+          },
+          {
+            "w_dl": 0.29,
+            "tuning_rmsle": 0.380564,
+            "validation_rmsle": 0.37499
+          },
+          {
+            "w_dl": 0.3,
+            "tuning_rmsle": 0.380519,
+            "validation_rmsle": 0.375069
+          },
+          {
+            "w_dl": 0.31,
+            "tuning_rmsle": 0.380476,
+            "validation_rmsle": 0.375151
+          },
+          {
+            "w_dl": 0.32,
+            "tuning_rmsle": 0.380434,
+            "validation_rmsle": 0.375236
+          },
+          {
+            "w_dl": 0.33,
+            "tuning_rmsle": 0.380393,
+            "validation_rmsle": 0.375324
+          },
+          {
+            "w_dl": 0.34,
+            "tuning_rmsle": 0.380354,
+            "validation_rmsle": 0.375414
+          },
+          {
+            "w_dl": 0.35,
+            "tuning_rmsle": 0.380315,
+            "validation_rmsle": 0.375507
+          },
+          {
+            "w_dl": 0.36,
+            "tuning_rmsle": 0.380279,
+            "validation_rmsle": 0.375603
+          },
+          {
+            "w_dl": 0.37,
+            "tuning_rmsle": 0.380243,
+            "validation_rmsle": 0.375701
+          },
+          {
+            "w_dl": 0.38,
+            "tuning_rmsle": 0.380209,
+            "validation_rmsle": 0.375802
+          },
+          {
+            "w_dl": 0.39,
+            "tuning_rmsle": 0.380177,
+            "validation_rmsle": 0.375906
+          },
+          {
+            "w_dl": 0.4,
+            "tuning_rmsle": 0.380145,
+            "validation_rmsle": 0.376013
+          },
+          {
+            "w_dl": 0.41,
+            "tuning_rmsle": 0.380115,
+            "validation_rmsle": 0.376122
+          },
+          {
+            "w_dl": 0.42,
+            "tuning_rmsle": 0.380087,
+            "validation_rmsle": 0.376234
+          },
+          {
+            "w_dl": 0.43,
+            "tuning_rmsle": 0.380059,
+            "validation_rmsle": 0.376349
+          },
+          {
+            "w_dl": 0.44,
+            "tuning_rmsle": 0.380033,
+            "validation_rmsle": 0.376466
+          },
+          {
+            "w_dl": 0.45,
+            "tuning_rmsle": 0.380009,
+            "validation_rmsle": 0.376586
+          },
+          {
+            "w_dl": 0.46,
+            "tuning_rmsle": 0.379985,
+            "validation_rmsle": 0.376709
+          },
+          {
+            "w_dl": 0.47,
+            "tuning_rmsle": 0.379963,
+            "validation_rmsle": 0.376835
+          },
+          {
+            "w_dl": 0.48,
+            "tuning_rmsle": 0.379943,
+            "validation_rmsle": 0.376963
+          },
+          {
+            "w_dl": 0.49,
+            "tuning_rmsle": 0.379923,
+            "validation_rmsle": 0.377094
+          },
+          {
+            "w_dl": 0.5,
+            "tuning_rmsle": 0.379905,
+            "validation_rmsle": 0.377227
+          },
+          {
+            "w_dl": 0.51,
+            "tuning_rmsle": 0.379889,
+            "validation_rmsle": 0.377364
+          },
+          {
+            "w_dl": 0.52,
+            "tuning_rmsle": 0.379874,
+            "validation_rmsle": 0.377502
+          },
+          {
+            "w_dl": 0.53,
+            "tuning_rmsle": 0.37986,
+            "validation_rmsle": 0.377644
+          },
+          {
+            "w_dl": 0.54,
+            "tuning_rmsle": 0.379847,
+            "validation_rmsle": 0.377788
+          },
+          {
+            "w_dl": 0.55,
+            "tuning_rmsle": 0.379836,
+            "validation_rmsle": 0.377935
+          },
+          {
+            "w_dl": 0.56,
+            "tuning_rmsle": 0.379826,
+            "validation_rmsle": 0.378085
+          },
+          {
+            "w_dl": 0.57,
+            "tuning_rmsle": 0.379817,
+            "validation_rmsle": 0.378237
+          },
+          {
+            "w_dl": 0.58,
+            "tuning_rmsle": 0.37981,
+            "validation_rmsle": 0.378392
+          },
+          {
+            "w_dl": 0.59,
+            "tuning_rmsle": 0.379804,
+            "validation_rmsle": 0.37855
+          },
+          {
+            "w_dl": 0.6,
+            "tuning_rmsle": 0.3798,
+            "validation_rmsle": 0.37871
+          },
+          {
+            "w_dl": 0.61,
+            "tuning_rmsle": 0.379796,
+            "validation_rmsle": 0.378873
+          },
+          {
+            "w_dl": 0.62,
+            "tuning_rmsle": 0.379795,
+            "validation_rmsle": 0.379039
+          },
+          {
+            "w_dl": 0.63,
+            "tuning_rmsle": 0.379794,
+            "validation_rmsle": 0.379207
+          },
+          {
+            "w_dl": 0.64,
+            "tuning_rmsle": 0.379795,
+            "validation_rmsle": 0.379378
+          },
+          {
+            "w_dl": 0.65,
+            "tuning_rmsle": 0.379797,
+            "validation_rmsle": 0.379551
+          },
+          {
+            "w_dl": 0.66,
+            "tuning_rmsle": 0.3798,
+            "validation_rmsle": 0.379727
+          },
+          {
+            "w_dl": 0.67,
+            "tuning_rmsle": 0.379805,
+            "validation_rmsle": 0.379906
+          },
+          {
+            "w_dl": 0.68,
+            "tuning_rmsle": 0.379811,
+            "validation_rmsle": 0.380087
+          },
+          {
+            "w_dl": 0.69,
+            "tuning_rmsle": 0.379819,
+            "validation_rmsle": 0.380271
+          },
+          {
+            "w_dl": 0.7,
+            "tuning_rmsle": 0.379828,
+            "validation_rmsle": 0.380458
+          },
+          {
+            "w_dl": 0.71,
+            "tuning_rmsle": 0.379838,
+            "validation_rmsle": 0.380647
+          },
+          {
+            "w_dl": 0.72,
+            "tuning_rmsle": 0.37985,
+            "validation_rmsle": 0.380839
+          },
+          {
+            "w_dl": 0.73,
+            "tuning_rmsle": 0.379863,
+            "validation_rmsle": 0.381034
+          },
+          {
+            "w_dl": 0.74,
+            "tuning_rmsle": 0.379877,
+            "validation_rmsle": 0.381231
+          },
+          {
+            "w_dl": 0.75,
+            "tuning_rmsle": 0.379892,
+            "validation_rmsle": 0.38143
+          },
+          {
+            "w_dl": 0.76,
+            "tuning_rmsle": 0.379909,
+            "validation_rmsle": 0.381633
+          },
+          {
+            "w_dl": 0.77,
+            "tuning_rmsle": 0.379927,
+            "validation_rmsle": 0.381837
+          },
+          {
+            "w_dl": 0.78,
+            "tuning_rmsle": 0.379947,
+            "validation_rmsle": 0.382045
+          },
+          {
+            "w_dl": 0.79,
+            "tuning_rmsle": 0.379968,
+            "validation_rmsle": 0.382255
+          },
+          {
+            "w_dl": 0.8,
+            "tuning_rmsle": 0.37999,
+            "validation_rmsle": 0.382467
+          },
+          {
+            "w_dl": 0.81,
+            "tuning_rmsle": 0.380014,
+            "validation_rmsle": 0.382683
+          },
+          {
+            "w_dl": 0.82,
+            "tuning_rmsle": 0.380039,
+            "validation_rmsle": 0.3829
+          },
+          {
+            "w_dl": 0.83,
+            "tuning_rmsle": 0.380065,
+            "validation_rmsle": 0.383121
+          },
+          {
+            "w_dl": 0.84,
+            "tuning_rmsle": 0.380093,
+            "validation_rmsle": 0.383344
+          },
+          {
+            "w_dl": 0.85,
+            "tuning_rmsle": 0.380122,
+            "validation_rmsle": 0.383569
+          },
+          {
+            "w_dl": 0.86,
+            "tuning_rmsle": 0.380152,
+            "validation_rmsle": 0.383797
+          },
+          {
+            "w_dl": 0.87,
+            "tuning_rmsle": 0.380184,
+            "validation_rmsle": 0.384028
+          },
+          {
+            "w_dl": 0.88,
+            "tuning_rmsle": 0.380217,
+            "validation_rmsle": 0.384261
+          },
+          {
+            "w_dl": 0.89,
+            "tuning_rmsle": 0.380251,
+            "validation_rmsle": 0.384496
+          },
+          {
+            "w_dl": 0.9,
+            "tuning_rmsle": 0.380287,
+            "validation_rmsle": 0.384734
+          },
+          {
+            "w_dl": 0.91,
+            "tuning_rmsle": 0.380324,
+            "validation_rmsle": 0.384975
+          },
+          {
+            "w_dl": 0.92,
+            "tuning_rmsle": 0.380362,
+            "validation_rmsle": 0.385218
+          },
+          {
+            "w_dl": 0.93,
+            "tuning_rmsle": 0.380402,
+            "validation_rmsle": 0.385464
+          },
+          {
+            "w_dl": 0.94,
+            "tuning_rmsle": 0.380443,
+            "validation_rmsle": 0.385712
+          },
+          {
+            "w_dl": 0.95,
+            "tuning_rmsle": 0.380485,
+            "validation_rmsle": 0.385963
+          },
+          {
+            "w_dl": 0.96,
+            "tuning_rmsle": 0.380529,
+            "validation_rmsle": 0.386216
+          },
+          {
+            "w_dl": 0.97,
+            "tuning_rmsle": 0.380574,
+            "validation_rmsle": 0.386472
+          },
+          {
+            "w_dl": 0.98,
+            "tuning_rmsle": 0.38062,
+            "validation_rmsle": 0.38673
+          },
+          {
+            "w_dl": 0.99,
+            "tuning_rmsle": 0.380668,
+            "validation_rmsle": 0.386991
+          },
+          {
+            "w_dl": 1.0,
+            "tuning_rmsle": 0.380717,
+            "validation_rmsle": 0.387254
+          }
+        ]
+      },
+      "ensemble_v6_plus_v14": {
+        "tuning_optimal_w_dl": 0.74,
+        "tuning_optimal_rmsle": 0.379052,
+        "oos_validation_rmsle": 0.384161,
+        "oos_delta_vs_gbdt_val": 0.010279,
+        "oos_validation_metrics": {
+          "rmsle": 0.38416060872609775,
+          "rmse": 194.58639793490804,
+          "mae": 56.78199754974262,
+          "log_bias": 0.024498516119718063,
+          "mean_pred": 473.06132237716673,
+          "zero_pred_rate": 0.047664141414141416
+        },
+        "oos_tuning_metrics": {
+          "rmsle": 0.3790522170532914,
+          "rmse": 211.08254151313452,
+          "mae": 54.22784077634973,
+          "log_bias": -0.019775966572262504,
+          "mean_pred": 456.53354742496674,
+          "zero_pred_rate": 0.048085016835016835
+        },
+        "oracle_validation_w_dl": 0.0,
+        "oracle_validation_rmsle": 0.373881,
+        "oracle_delta_vs_gbdt_val": 0.0,
+        "curve": [
+          {
+            "w_dl": 0.0,
+            "tuning_rmsle": 0.382438,
+            "validation_rmsle": 0.373881
+          },
+          {
+            "w_dl": 0.01,
+            "tuning_rmsle": 0.382347,
+            "validation_rmsle": 0.373903
+          },
+          {
+            "w_dl": 0.02,
+            "tuning_rmsle": 0.382258,
+            "validation_rmsle": 0.373929
+          },
+          {
+            "w_dl": 0.03,
+            "tuning_rmsle": 0.38217,
+            "validation_rmsle": 0.373957
+          },
+          {
+            "w_dl": 0.04,
+            "tuning_rmsle": 0.382083,
+            "validation_rmsle": 0.373989
+          },
+          {
+            "w_dl": 0.05,
+            "tuning_rmsle": 0.381997,
+            "validation_rmsle": 0.374024
+          },
+          {
+            "w_dl": 0.06,
+            "tuning_rmsle": 0.381912,
+            "validation_rmsle": 0.374062
+          },
+          {
+            "w_dl": 0.07,
+            "tuning_rmsle": 0.381829,
+            "validation_rmsle": 0.374104
+          },
+          {
+            "w_dl": 0.08,
+            "tuning_rmsle": 0.381746,
+            "validation_rmsle": 0.374149
+          },
+          {
+            "w_dl": 0.09,
+            "tuning_rmsle": 0.381666,
+            "validation_rmsle": 0.374197
+          },
+          {
+            "w_dl": 0.1,
+            "tuning_rmsle": 0.381586,
+            "validation_rmsle": 0.374248
+          },
+          {
+            "w_dl": 0.11,
+            "tuning_rmsle": 0.381507,
+            "validation_rmsle": 0.374303
+          },
+          {
+            "w_dl": 0.12,
+            "tuning_rmsle": 0.38143,
+            "validation_rmsle": 0.37436
+          },
+          {
+            "w_dl": 0.13,
+            "tuning_rmsle": 0.381354,
+            "validation_rmsle": 0.374422
+          },
+          {
+            "w_dl": 0.14,
+            "tuning_rmsle": 0.381279,
+            "validation_rmsle": 0.374486
+          },
+          {
+            "w_dl": 0.15,
+            "tuning_rmsle": 0.381205,
+            "validation_rmsle": 0.374553
+          },
+          {
+            "w_dl": 0.16,
+            "tuning_rmsle": 0.381133,
+            "validation_rmsle": 0.374624
+          },
+          {
+            "w_dl": 0.17,
+            "tuning_rmsle": 0.381062,
+            "validation_rmsle": 0.374698
+          },
+          {
+            "w_dl": 0.18,
+            "tuning_rmsle": 0.380992,
+            "validation_rmsle": 0.374775
+          },
+          {
+            "w_dl": 0.19,
+            "tuning_rmsle": 0.380923,
+            "validation_rmsle": 0.374856
+          },
+          {
+            "w_dl": 0.2,
+            "tuning_rmsle": 0.380856,
+            "validation_rmsle": 0.374939
+          },
+          {
+            "w_dl": 0.21,
+            "tuning_rmsle": 0.380789,
+            "validation_rmsle": 0.375026
+          },
+          {
+            "w_dl": 0.22,
+            "tuning_rmsle": 0.380724,
+            "validation_rmsle": 0.375116
+          },
+          {
+            "w_dl": 0.23,
+            "tuning_rmsle": 0.380661,
+            "validation_rmsle": 0.37521
+          },
+          {
+            "w_dl": 0.24,
+            "tuning_rmsle": 0.380598,
+            "validation_rmsle": 0.375306
+          },
+          {
+            "w_dl": 0.25,
+            "tuning_rmsle": 0.380537,
+            "validation_rmsle": 0.375406
+          },
+          {
+            "w_dl": 0.26,
+            "tuning_rmsle": 0.380477,
+            "validation_rmsle": 0.375509
+          },
+          {
+            "w_dl": 0.27,
+            "tuning_rmsle": 0.380418,
+            "validation_rmsle": 0.375615
+          },
+          {
+            "w_dl": 0.28,
+            "tuning_rmsle": 0.38036,
+            "validation_rmsle": 0.375724
+          },
+          {
+            "w_dl": 0.29,
+            "tuning_rmsle": 0.380304,
+            "validation_rmsle": 0.375837
+          },
+          {
+            "w_dl": 0.3,
+            "tuning_rmsle": 0.380249,
+            "validation_rmsle": 0.375953
+          },
+          {
+            "w_dl": 0.31,
+            "tuning_rmsle": 0.380195,
+            "validation_rmsle": 0.376072
+          },
+          {
+            "w_dl": 0.32,
+            "tuning_rmsle": 0.380142,
+            "validation_rmsle": 0.376194
+          },
+          {
+            "w_dl": 0.33,
+            "tuning_rmsle": 0.380091,
+            "validation_rmsle": 0.376319
+          },
+          {
+            "w_dl": 0.34,
+            "tuning_rmsle": 0.38004,
+            "validation_rmsle": 0.376448
+          },
+          {
+            "w_dl": 0.35,
+            "tuning_rmsle": 0.379992,
+            "validation_rmsle": 0.37658
+          },
+          {
+            "w_dl": 0.36,
+            "tuning_rmsle": 0.379944,
+            "validation_rmsle": 0.376715
+          },
+          {
+            "w_dl": 0.37,
+            "tuning_rmsle": 0.379897,
+            "validation_rmsle": 0.376853
+          },
+          {
+            "w_dl": 0.38,
+            "tuning_rmsle": 0.379852,
+            "validation_rmsle": 0.376994
+          },
+          {
+            "w_dl": 0.39,
+            "tuning_rmsle": 0.379808,
+            "validation_rmsle": 0.377139
+          },
+          {
+            "w_dl": 0.4,
+            "tuning_rmsle": 0.379765,
+            "validation_rmsle": 0.377286
+          },
+          {
+            "w_dl": 0.41,
+            "tuning_rmsle": 0.379724,
+            "validation_rmsle": 0.377437
+          },
+          {
+            "w_dl": 0.42,
+            "tuning_rmsle": 0.379684,
+            "validation_rmsle": 0.377591
+          },
+          {
+            "w_dl": 0.43,
+            "tuning_rmsle": 0.379645,
+            "validation_rmsle": 0.377748
+          },
+          {
+            "w_dl": 0.44,
+            "tuning_rmsle": 0.379607,
+            "validation_rmsle": 0.377908
+          },
+          {
+            "w_dl": 0.45,
+            "tuning_rmsle": 0.37957,
+            "validation_rmsle": 0.378072
+          },
+          {
+            "w_dl": 0.46,
+            "tuning_rmsle": 0.379535,
+            "validation_rmsle": 0.378238
+          },
+          {
+            "w_dl": 0.47,
+            "tuning_rmsle": 0.379501,
+            "validation_rmsle": 0.378408
+          },
+          {
+            "w_dl": 0.48,
+            "tuning_rmsle": 0.379468,
+            "validation_rmsle": 0.378581
+          },
+          {
+            "w_dl": 0.49,
+            "tuning_rmsle": 0.379436,
+            "validation_rmsle": 0.378757
+          },
+          {
+            "w_dl": 0.5,
+            "tuning_rmsle": 0.379406,
+            "validation_rmsle": 0.378936
+          },
+          {
+            "w_dl": 0.51,
+            "tuning_rmsle": 0.379377,
+            "validation_rmsle": 0.379118
+          },
+          {
+            "w_dl": 0.52,
+            "tuning_rmsle": 0.379349,
+            "validation_rmsle": 0.379304
+          },
+          {
+            "w_dl": 0.53,
+            "tuning_rmsle": 0.379323,
+            "validation_rmsle": 0.379492
+          },
+          {
+            "w_dl": 0.54,
+            "tuning_rmsle": 0.379297,
+            "validation_rmsle": 0.379684
+          },
+          {
+            "w_dl": 0.55,
+            "tuning_rmsle": 0.379273,
+            "validation_rmsle": 0.379878
+          },
+          {
+            "w_dl": 0.56,
+            "tuning_rmsle": 0.37925,
+            "validation_rmsle": 0.380076
+          },
+          {
+            "w_dl": 0.57,
+            "tuning_rmsle": 0.379229,
+            "validation_rmsle": 0.380277
+          },
+          {
+            "w_dl": 0.58,
+            "tuning_rmsle": 0.379208,
+            "validation_rmsle": 0.380481
+          },
+          {
+            "w_dl": 0.59,
+            "tuning_rmsle": 0.379189,
+            "validation_rmsle": 0.380688
+          },
+          {
+            "w_dl": 0.6,
+            "tuning_rmsle": 0.379171,
+            "validation_rmsle": 0.380898
+          },
+          {
+            "w_dl": 0.61,
+            "tuning_rmsle": 0.379155,
+            "validation_rmsle": 0.381111
+          },
+          {
+            "w_dl": 0.62,
+            "tuning_rmsle": 0.379139,
+            "validation_rmsle": 0.381328
+          },
+          {
+            "w_dl": 0.63,
+            "tuning_rmsle": 0.379125,
+            "validation_rmsle": 0.381547
+          },
+          {
+            "w_dl": 0.64,
+            "tuning_rmsle": 0.379112,
+            "validation_rmsle": 0.381769
+          },
+          {
+            "w_dl": 0.65,
+            "tuning_rmsle": 0.379101,
+            "validation_rmsle": 0.381995
+          },
+          {
+            "w_dl": 0.66,
+            "tuning_rmsle": 0.37909,
+            "validation_rmsle": 0.382223
+          },
+          {
+            "w_dl": 0.67,
+            "tuning_rmsle": 0.379081,
+            "validation_rmsle": 0.382455
+          },
+          {
+            "w_dl": 0.68,
+            "tuning_rmsle": 0.379073,
+            "validation_rmsle": 0.38269
+          },
+          {
+            "w_dl": 0.69,
+            "tuning_rmsle": 0.379067,
+            "validation_rmsle": 0.382927
+          },
+          {
+            "w_dl": 0.7,
+            "tuning_rmsle": 0.379061,
+            "validation_rmsle": 0.383168
+          },
+          {
+            "w_dl": 0.71,
+            "tuning_rmsle": 0.379057,
+            "validation_rmsle": 0.383412
+          },
+          {
+            "w_dl": 0.72,
+            "tuning_rmsle": 0.379054,
+            "validation_rmsle": 0.383658
+          },
+          {
+            "w_dl": 0.73,
+            "tuning_rmsle": 0.379053,
+            "validation_rmsle": 0.383908
+          },
+          {
+            "w_dl": 0.74,
+            "tuning_rmsle": 0.379052,
+            "validation_rmsle": 0.384161
+          },
+          {
+            "w_dl": 0.75,
+            "tuning_rmsle": 0.379053,
+            "validation_rmsle": 0.384416
+          },
+          {
+            "w_dl": 0.76,
+            "tuning_rmsle": 0.379055,
+            "validation_rmsle": 0.384675
+          },
+          {
+            "w_dl": 0.77,
+            "tuning_rmsle": 0.379059,
+            "validation_rmsle": 0.384937
+          },
+          {
+            "w_dl": 0.78,
+            "tuning_rmsle": 0.379063,
+            "validation_rmsle": 0.385201
+          },
+          {
+            "w_dl": 0.79,
+            "tuning_rmsle": 0.379069,
+            "validation_rmsle": 0.385469
+          },
+          {
+            "w_dl": 0.8,
+            "tuning_rmsle": 0.379076,
+            "validation_rmsle": 0.38574
+          },
+          {
+            "w_dl": 0.81,
+            "tuning_rmsle": 0.379084,
+            "validation_rmsle": 0.386013
+          },
+          {
+            "w_dl": 0.82,
+            "tuning_rmsle": 0.379094,
+            "validation_rmsle": 0.38629
+          },
+          {
+            "w_dl": 0.83,
+            "tuning_rmsle": 0.379105,
+            "validation_rmsle": 0.386569
+          },
+          {
+            "w_dl": 0.84,
+            "tuning_rmsle": 0.379117,
+            "validation_rmsle": 0.386852
+          },
+          {
+            "w_dl": 0.85,
+            "tuning_rmsle": 0.37913,
+            "validation_rmsle": 0.387137
+          },
+          {
+            "w_dl": 0.86,
+            "tuning_rmsle": 0.379145,
+            "validation_rmsle": 0.387425
+          },
+          {
+            "w_dl": 0.87,
+            "tuning_rmsle": 0.379161,
+            "validation_rmsle": 0.387716
+          },
+          {
+            "w_dl": 0.88,
+            "tuning_rmsle": 0.379178,
+            "validation_rmsle": 0.38801
+          },
+          {
+            "w_dl": 0.89,
+            "tuning_rmsle": 0.379196,
+            "validation_rmsle": 0.388308
+          },
+          {
+            "w_dl": 0.9,
+            "tuning_rmsle": 0.379216,
+            "validation_rmsle": 0.388607
+          },
+          {
+            "w_dl": 0.91,
+            "tuning_rmsle": 0.379236,
+            "validation_rmsle": 0.38891
+          },
+          {
+            "w_dl": 0.92,
+            "tuning_rmsle": 0.379258,
+            "validation_rmsle": 0.389216
+          },
+          {
+            "w_dl": 0.93,
+            "tuning_rmsle": 0.379282,
+            "validation_rmsle": 0.389525
+          },
+          {
+            "w_dl": 0.94,
+            "tuning_rmsle": 0.379306,
+            "validation_rmsle": 0.389836
+          },
+          {
+            "w_dl": 0.95,
+            "tuning_rmsle": 0.379332,
+            "validation_rmsle": 0.39015
+          },
+          {
+            "w_dl": 0.96,
+            "tuning_rmsle": 0.379359,
+            "validation_rmsle": 0.390468
+          },
+          {
+            "w_dl": 0.97,
+            "tuning_rmsle": 0.379388,
+            "validation_rmsle": 0.390788
+          },
+          {
+            "w_dl": 0.98,
+            "tuning_rmsle": 0.379417,
+            "validation_rmsle": 0.391111
+          },
+          {
+            "w_dl": 0.99,
+            "tuning_rmsle": 0.379448,
+            "validation_rmsle": 0.391436
+          },
+          {
+            "w_dl": 1.0,
+            "tuning_rmsle": 0.37948,
+            "validation_rmsle": 0.391765
+          }
+        ]
+      },
+      "ensemble_v6_plus_attention": {
+        "tuning_optimal_w_dl": 0.1,
+        "tuning_optimal_rmsle": 0.382285,
+        "oos_validation_rmsle": 0.374863,
+        "oos_delta_vs_gbdt_val": 0.000982,
+        "oos_validation_metrics": {
+          "rmsle": 0.3748627232284447,
+          "rmse": 199.92282814159287,
+          "mae": 55.95125664898527,
+          "log_bias": 0.017092521635179492,
+          "mean_pred": 472.5436244967628,
+          "zero_pred_rate": 0.049172278338945004
+        },
+        "oos_tuning_metrics": {
+          "rmsle": 0.3822845283462343,
+          "rmse": 202.6748368757101,
+          "mae": 51.995761774634225,
+          "log_bias": -0.014821500076628125,
+          "mean_pred": 460.9171442057804,
+          "zero_pred_rate": 0.04836560044893378
+        },
+        "oracle_validation_w_dl": 0.0,
+        "oracle_validation_rmsle": 0.373881,
+        "oracle_delta_vs_gbdt_val": 0.0,
+        "curve": [
+          {
+            "w_dl": 0.0,
+            "tuning_rmsle": 0.382438,
+            "validation_rmsle": 0.373881
+          },
+          {
+            "w_dl": 0.01,
+            "tuning_rmsle": 0.382409,
+            "validation_rmsle": 0.373951
+          },
+          {
+            "w_dl": 0.02,
+            "tuning_rmsle": 0.382383,
+            "validation_rmsle": 0.374027
+          },
+          {
+            "w_dl": 0.03,
+            "tuning_rmsle": 0.38236,
+            "validation_rmsle": 0.374109
+          },
+          {
+            "w_dl": 0.04,
+            "tuning_rmsle": 0.38234,
+            "validation_rmsle": 0.374198
+          },
+          {
+            "w_dl": 0.05,
+            "tuning_rmsle": 0.382323,
+            "validation_rmsle": 0.374293
+          },
+          {
+            "w_dl": 0.06,
+            "tuning_rmsle": 0.382309,
+            "validation_rmsle": 0.374394
+          },
+          {
+            "w_dl": 0.07,
+            "tuning_rmsle": 0.382299,
+            "validation_rmsle": 0.374502
+          },
+          {
+            "w_dl": 0.08,
+            "tuning_rmsle": 0.382291,
+            "validation_rmsle": 0.374616
+          },
+          {
+            "w_dl": 0.09,
+            "tuning_rmsle": 0.382286,
+            "validation_rmsle": 0.374736
+          },
+          {
+            "w_dl": 0.1,
+            "tuning_rmsle": 0.382285,
+            "validation_rmsle": 0.374863
+          },
+          {
+            "w_dl": 0.11,
+            "tuning_rmsle": 0.382286,
+            "validation_rmsle": 0.374996
+          },
+          {
+            "w_dl": 0.12,
+            "tuning_rmsle": 0.382291,
+            "validation_rmsle": 0.375135
+          },
+          {
+            "w_dl": 0.13,
+            "tuning_rmsle": 0.382298,
+            "validation_rmsle": 0.375281
+          },
+          {
+            "w_dl": 0.14,
+            "tuning_rmsle": 0.382309,
+            "validation_rmsle": 0.375432
+          },
+          {
+            "w_dl": 0.15,
+            "tuning_rmsle": 0.382322,
+            "validation_rmsle": 0.375591
+          },
+          {
+            "w_dl": 0.16,
+            "tuning_rmsle": 0.382339,
+            "validation_rmsle": 0.375755
+          },
+          {
+            "w_dl": 0.17,
+            "tuning_rmsle": 0.382359,
+            "validation_rmsle": 0.375926
+          },
+          {
+            "w_dl": 0.18,
+            "tuning_rmsle": 0.382382,
+            "validation_rmsle": 0.376103
+          },
+          {
+            "w_dl": 0.19,
+            "tuning_rmsle": 0.382408,
+            "validation_rmsle": 0.376286
+          },
+          {
+            "w_dl": 0.2,
+            "tuning_rmsle": 0.382437,
+            "validation_rmsle": 0.376475
+          },
+          {
+            "w_dl": 0.21,
+            "tuning_rmsle": 0.382469,
+            "validation_rmsle": 0.376671
+          },
+          {
+            "w_dl": 0.22,
+            "tuning_rmsle": 0.382504,
+            "validation_rmsle": 0.376873
+          },
+          {
+            "w_dl": 0.23,
+            "tuning_rmsle": 0.382542,
+            "validation_rmsle": 0.377081
+          },
+          {
+            "w_dl": 0.24,
+            "tuning_rmsle": 0.382583,
+            "validation_rmsle": 0.377295
+          },
+          {
+            "w_dl": 0.25,
+            "tuning_rmsle": 0.382627,
+            "validation_rmsle": 0.377516
+          },
+          {
+            "w_dl": 0.26,
+            "tuning_rmsle": 0.382675,
+            "validation_rmsle": 0.377743
+          },
+          {
+            "w_dl": 0.27,
+            "tuning_rmsle": 0.382725,
+            "validation_rmsle": 0.377976
+          },
+          {
+            "w_dl": 0.28,
+            "tuning_rmsle": 0.382779,
+            "validation_rmsle": 0.378215
+          },
+          {
+            "w_dl": 0.29,
+            "tuning_rmsle": 0.382835,
+            "validation_rmsle": 0.37846
+          },
+          {
+            "w_dl": 0.3,
+            "tuning_rmsle": 0.382894,
+            "validation_rmsle": 0.378711
+          },
+          {
+            "w_dl": 0.31,
+            "tuning_rmsle": 0.382957,
+            "validation_rmsle": 0.378968
+          },
+          {
+            "w_dl": 0.32,
+            "tuning_rmsle": 0.383023,
+            "validation_rmsle": 0.379232
+          },
+          {
+            "w_dl": 0.33,
+            "tuning_rmsle": 0.383091,
+            "validation_rmsle": 0.379502
+          },
+          {
+            "w_dl": 0.34,
+            "tuning_rmsle": 0.383163,
+            "validation_rmsle": 0.379777
+          },
+          {
+            "w_dl": 0.35,
+            "tuning_rmsle": 0.383238,
+            "validation_rmsle": 0.380059
+          },
+          {
+            "w_dl": 0.36,
+            "tuning_rmsle": 0.383315,
+            "validation_rmsle": 0.380347
+          },
+          {
+            "w_dl": 0.37,
+            "tuning_rmsle": 0.383396,
+            "validation_rmsle": 0.380641
+          },
+          {
+            "w_dl": 0.38,
+            "tuning_rmsle": 0.38348,
+            "validation_rmsle": 0.380941
+          },
+          {
+            "w_dl": 0.39,
+            "tuning_rmsle": 0.383567,
+            "validation_rmsle": 0.381247
+          },
+          {
+            "w_dl": 0.4,
+            "tuning_rmsle": 0.383657,
+            "validation_rmsle": 0.381559
+          },
+          {
+            "w_dl": 0.41,
+            "tuning_rmsle": 0.38375,
+            "validation_rmsle": 0.381877
+          },
+          {
+            "w_dl": 0.42,
+            "tuning_rmsle": 0.383845,
+            "validation_rmsle": 0.382201
+          },
+          {
+            "w_dl": 0.43,
+            "tuning_rmsle": 0.383944,
+            "validation_rmsle": 0.382531
+          },
+          {
+            "w_dl": 0.44,
+            "tuning_rmsle": 0.384046,
+            "validation_rmsle": 0.382866
+          },
+          {
+            "w_dl": 0.45,
+            "tuning_rmsle": 0.384151,
+            "validation_rmsle": 0.383208
+          },
+          {
+            "w_dl": 0.46,
+            "tuning_rmsle": 0.384259,
+            "validation_rmsle": 0.383556
+          },
+          {
+            "w_dl": 0.47,
+            "tuning_rmsle": 0.38437,
+            "validation_rmsle": 0.383909
+          },
+          {
+            "w_dl": 0.48,
+            "tuning_rmsle": 0.384484,
+            "validation_rmsle": 0.384269
+          },
+          {
+            "w_dl": 0.49,
+            "tuning_rmsle": 0.384601,
+            "validation_rmsle": 0.384634
+          },
+          {
+            "w_dl": 0.5,
+            "tuning_rmsle": 0.384721,
+            "validation_rmsle": 0.385005
+          },
+          {
+            "w_dl": 0.51,
+            "tuning_rmsle": 0.384844,
+            "validation_rmsle": 0.385382
+          },
+          {
+            "w_dl": 0.52,
+            "tuning_rmsle": 0.38497,
+            "validation_rmsle": 0.385765
+          },
+          {
+            "w_dl": 0.53,
+            "tuning_rmsle": 0.385099,
+            "validation_rmsle": 0.386153
+          },
+          {
+            "w_dl": 0.54,
+            "tuning_rmsle": 0.385231,
+            "validation_rmsle": 0.386548
+          },
+          {
+            "w_dl": 0.55,
+            "tuning_rmsle": 0.385366,
+            "validation_rmsle": 0.386948
+          },
+          {
+            "w_dl": 0.56,
+            "tuning_rmsle": 0.385504,
+            "validation_rmsle": 0.387354
+          },
+          {
+            "w_dl": 0.57,
+            "tuning_rmsle": 0.385645,
+            "validation_rmsle": 0.387765
+          },
+          {
+            "w_dl": 0.58,
+            "tuning_rmsle": 0.385789,
+            "validation_rmsle": 0.388182
+          },
+          {
+            "w_dl": 0.59,
+            "tuning_rmsle": 0.385936,
+            "validation_rmsle": 0.388605
+          },
+          {
+            "w_dl": 0.6,
+            "tuning_rmsle": 0.386086,
+            "validation_rmsle": 0.389034
+          },
+          {
+            "w_dl": 0.61,
+            "tuning_rmsle": 0.386239,
+            "validation_rmsle": 0.389468
+          },
+          {
+            "w_dl": 0.62,
+            "tuning_rmsle": 0.386395,
+            "validation_rmsle": 0.389908
+          },
+          {
+            "w_dl": 0.63,
+            "tuning_rmsle": 0.386554,
+            "validation_rmsle": 0.390354
+          },
+          {
+            "w_dl": 0.64,
+            "tuning_rmsle": 0.386716,
+            "validation_rmsle": 0.390805
+          },
+          {
+            "w_dl": 0.65,
+            "tuning_rmsle": 0.38688,
+            "validation_rmsle": 0.391261
+          },
+          {
+            "w_dl": 0.66,
+            "tuning_rmsle": 0.387048,
+            "validation_rmsle": 0.391724
+          },
+          {
+            "w_dl": 0.67,
+            "tuning_rmsle": 0.387219,
+            "validation_rmsle": 0.392191
+          },
+          {
+            "w_dl": 0.68,
+            "tuning_rmsle": 0.387392,
+            "validation_rmsle": 0.392665
+          },
+          {
+            "w_dl": 0.69,
+            "tuning_rmsle": 0.387569,
+            "validation_rmsle": 0.393143
+          },
+          {
+            "w_dl": 0.7,
+            "tuning_rmsle": 0.387748,
+            "validation_rmsle": 0.393627
+          },
+          {
+            "w_dl": 0.71,
+            "tuning_rmsle": 0.38793,
+            "validation_rmsle": 0.394117
+          },
+          {
+            "w_dl": 0.72,
+            "tuning_rmsle": 0.388116,
+            "validation_rmsle": 0.394612
+          },
+          {
+            "w_dl": 0.73,
+            "tuning_rmsle": 0.388304,
+            "validation_rmsle": 0.395113
+          },
+          {
+            "w_dl": 0.74,
+            "tuning_rmsle": 0.388495,
+            "validation_rmsle": 0.395619
+          },
+          {
+            "w_dl": 0.75,
+            "tuning_rmsle": 0.388689,
+            "validation_rmsle": 0.39613
+          },
+          {
+            "w_dl": 0.76,
+            "tuning_rmsle": 0.388886,
+            "validation_rmsle": 0.396647
+          },
+          {
+            "w_dl": 0.77,
+            "tuning_rmsle": 0.389086,
+            "validation_rmsle": 0.397169
+          },
+          {
+            "w_dl": 0.78,
+            "tuning_rmsle": 0.389289,
+            "validation_rmsle": 0.397696
+          },
+          {
+            "w_dl": 0.79,
+            "tuning_rmsle": 0.389494,
+            "validation_rmsle": 0.398228
+          },
+          {
+            "w_dl": 0.8,
+            "tuning_rmsle": 0.389703,
+            "validation_rmsle": 0.398766
+          },
+          {
+            "w_dl": 0.81,
+            "tuning_rmsle": 0.389914,
+            "validation_rmsle": 0.399309
+          },
+          {
+            "w_dl": 0.82,
+            "tuning_rmsle": 0.390129,
+            "validation_rmsle": 0.399858
+          },
+          {
+            "w_dl": 0.83,
+            "tuning_rmsle": 0.390346,
+            "validation_rmsle": 0.400411
+          },
+          {
+            "w_dl": 0.84,
+            "tuning_rmsle": 0.390566,
+            "validation_rmsle": 0.40097
+          },
+          {
+            "w_dl": 0.85,
+            "tuning_rmsle": 0.390789,
+            "validation_rmsle": 0.401534
+          },
+          {
+            "w_dl": 0.86,
+            "tuning_rmsle": 0.391015,
+            "validation_rmsle": 0.402103
+          },
+          {
+            "w_dl": 0.87,
+            "tuning_rmsle": 0.391243,
+            "validation_rmsle": 0.402677
+          },
+          {
+            "w_dl": 0.88,
+            "tuning_rmsle": 0.391475,
+            "validation_rmsle": 0.403256
+          },
+          {
+            "w_dl": 0.89,
+            "tuning_rmsle": 0.391709,
+            "validation_rmsle": 0.40384
+          },
+          {
+            "w_dl": 0.9,
+            "tuning_rmsle": 0.391947,
+            "validation_rmsle": 0.404429
+          },
+          {
+            "w_dl": 0.91,
+            "tuning_rmsle": 0.392187,
+            "validation_rmsle": 0.405024
+          },
+          {
+            "w_dl": 0.92,
+            "tuning_rmsle": 0.39243,
+            "validation_rmsle": 0.405623
+          },
+          {
+            "w_dl": 0.93,
+            "tuning_rmsle": 0.392675,
+            "validation_rmsle": 0.406227
+          },
+          {
+            "w_dl": 0.94,
+            "tuning_rmsle": 0.392924,
+            "validation_rmsle": 0.406837
+          },
+          {
+            "w_dl": 0.95,
+            "tuning_rmsle": 0.393175,
+            "validation_rmsle": 0.407451
+          },
+          {
+            "w_dl": 0.96,
+            "tuning_rmsle": 0.393429,
+            "validation_rmsle": 0.40807
+          },
+          {
+            "w_dl": 0.97,
+            "tuning_rmsle": 0.393686,
+            "validation_rmsle": 0.408694
+          },
+          {
+            "w_dl": 0.98,
+            "tuning_rmsle": 0.393946,
+            "validation_rmsle": 0.409323
+          },
+          {
+            "w_dl": 0.99,
+            "tuning_rmsle": 0.394209,
+            "validation_rmsle": 0.409957
+          },
+          {
+            "w_dl": 1.0,
+            "tuning_rmsle": 0.394474,
+            "validation_rmsle": 0.410595
+          }
+        ]
+      }
+    },
+    "gbdt_vs_dl_by_family": [
+      {
+        "family": "CLEANING",
+        "n_rows": 864,
+        "ensemble_v6": 0.26341,
+        "dl_v13_neural_blend": 0.25276,
+        "dl_v14_attention_only": 0.30169,
+        "dl_v14_deep_ensemble": 0.25276,
+        "gbdt_dl_oos_blend": 0.25465,
+        "v13_minus_gbdt": -0.01065,
+        "blend_minus_gbdt": -0.00875,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "HOME APPLIANCES",
+        "n_rows": 864,
+        "ensemble_v6": 0.31493,
+        "dl_v13_neural_blend": 0.30989,
+        "dl_v14_attention_only": 0.32546,
+        "dl_v14_deep_ensemble": 0.30989,
+        "gbdt_dl_oos_blend": 0.31062,
+        "v13_minus_gbdt": -0.00504,
+        "blend_minus_gbdt": -0.00431,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "PERSONAL CARE",
+        "n_rows": 864,
+        "ensemble_v6": 0.18595,
+        "dl_v13_neural_blend": 0.18151,
+        "dl_v14_attention_only": 0.234,
+        "dl_v14_deep_ensemble": 0.19509,
+        "gbdt_dl_oos_blend": 0.17972,
+        "v13_minus_gbdt": -0.00444,
+        "blend_minus_gbdt": -0.00623,
+        "tv3_v14_family_weight": 0.4573
+      },
+      {
+        "family": "BOOKS",
+        "n_rows": 864,
+        "ensemble_v6": 0.08154,
+        "dl_v13_neural_blend": 0.07851,
+        "dl_v14_attention_only": 0.07706,
+        "dl_v14_deep_ensemble": 0.07851,
+        "gbdt_dl_oos_blend": 0.07907,
+        "v13_minus_gbdt": -0.00303,
+        "blend_minus_gbdt": -0.00247,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "BEAUTY",
+        "n_rows": 864,
+        "ensemble_v6": 0.45899,
+        "dl_v13_neural_blend": 0.45697,
+        "dl_v14_attention_only": 0.48627,
+        "dl_v14_deep_ensemble": 0.45697,
+        "gbdt_dl_oos_blend": 0.45342,
+        "v13_minus_gbdt": -0.00202,
+        "blend_minus_gbdt": -0.00558,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "HOME AND KITCHEN II",
+        "n_rows": 864,
+        "ensemble_v6": 0.4383,
+        "dl_v13_neural_blend": 0.43738,
+        "dl_v14_attention_only": 0.45391,
+        "dl_v14_deep_ensemble": 0.43738,
+        "gbdt_dl_oos_blend": 0.43543,
+        "v13_minus_gbdt": -0.00091,
+        "blend_minus_gbdt": -0.00287,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "CELEBRATION",
+        "n_rows": 864,
+        "ensemble_v6": 0.53339,
+        "dl_v13_neural_blend": 0.53258,
+        "dl_v14_attention_only": 0.54205,
+        "dl_v14_deep_ensemble": 0.53258,
+        "gbdt_dl_oos_blend": 0.53158,
+        "v13_minus_gbdt": -0.0008,
+        "blend_minus_gbdt": -0.00181,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "BABY CARE",
+        "n_rows": 864,
+        "ensemble_v6": 0.2769,
+        "dl_v13_neural_blend": 0.27796,
+        "dl_v14_attention_only": 0.28098,
+        "dl_v14_deep_ensemble": 0.27796,
+        "gbdt_dl_oos_blend": 0.27688,
+        "v13_minus_gbdt": 0.00106,
+        "blend_minus_gbdt": -1e-05,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "BEVERAGES",
+        "n_rows": 864,
+        "ensemble_v6": 0.20124,
+        "dl_v13_neural_blend": 0.20267,
+        "dl_v14_attention_only": 0.24412,
+        "dl_v14_deep_ensemble": 0.20267,
+        "gbdt_dl_oos_blend": 0.20011,
+        "v13_minus_gbdt": 0.00143,
+        "blend_minus_gbdt": -0.00113,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "SEAFOOD",
+        "n_rows": 864,
+        "ensemble_v6": 0.47606,
+        "dl_v13_neural_blend": 0.47777,
+        "dl_v14_attention_only": 0.49185,
+        "dl_v14_deep_ensemble": 0.47777,
+        "gbdt_dl_oos_blend": 0.47535,
+        "v13_minus_gbdt": 0.00171,
+        "blend_minus_gbdt": -0.00071,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "AUTOMOTIVE",
+        "n_rows": 864,
+        "ensemble_v6": 0.49507,
+        "dl_v13_neural_blend": 0.49774,
+        "dl_v14_attention_only": 0.51211,
+        "dl_v14_deep_ensemble": 0.49774,
+        "gbdt_dl_oos_blend": 0.49581,
+        "v13_minus_gbdt": 0.00267,
+        "blend_minus_gbdt": 0.00074,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "HARDWARE",
+        "n_rows": 864,
+        "ensemble_v6": 0.51871,
+        "dl_v13_neural_blend": 0.52256,
+        "dl_v14_attention_only": 0.52723,
+        "dl_v14_deep_ensemble": 0.52231,
+        "gbdt_dl_oos_blend": 0.52052,
+        "v13_minus_gbdt": 0.00385,
+        "blend_minus_gbdt": 0.00181,
+        "tv3_v14_family_weight": 0.1931
+      },
+      {
+        "family": "PLAYERS AND ELECTRONICS",
+        "n_rows": 864,
+        "ensemble_v6": 0.44975,
+        "dl_v13_neural_blend": 0.45395,
+        "dl_v14_attention_only": 0.46901,
+        "dl_v14_deep_ensemble": 0.4543,
+        "gbdt_dl_oos_blend": 0.45075,
+        "v13_minus_gbdt": 0.0042,
+        "blend_minus_gbdt": 0.001,
+        "tv3_v14_family_weight": 0.1338
+      },
+      {
+        "family": "MEATS",
+        "n_rows": 864,
+        "ensemble_v6": 0.19499,
+        "dl_v13_neural_blend": 0.2004,
+        "dl_v14_attention_only": 0.21791,
+        "dl_v14_deep_ensemble": 0.2004,
+        "gbdt_dl_oos_blend": 0.19645,
+        "v13_minus_gbdt": 0.00541,
+        "blend_minus_gbdt": 0.00146,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "PREPARED FOODS",
+        "n_rows": 864,
+        "ensemble_v6": 0.25741,
+        "dl_v13_neural_blend": 0.26295,
+        "dl_v14_attention_only": 0.27458,
+        "dl_v14_deep_ensemble": 0.26333,
+        "gbdt_dl_oos_blend": 0.25948,
+        "v13_minus_gbdt": 0.00554,
+        "blend_minus_gbdt": 0.00208,
+        "tv3_v14_family_weight": 0.0942
+      },
+      {
+        "family": "PET SUPPLIES",
+        "n_rows": 864,
+        "ensemble_v6": 0.46003,
+        "dl_v13_neural_blend": 0.46638,
+        "dl_v14_attention_only": 0.47392,
+        "dl_v14_deep_ensemble": 0.46609,
+        "gbdt_dl_oos_blend": 0.4626,
+        "v13_minus_gbdt": 0.00636,
+        "blend_minus_gbdt": 0.00257,
+        "tv3_v14_family_weight": 0.0694
+      },
+      {
+        "family": "HOME AND KITCHEN I",
+        "n_rows": 864,
+        "ensemble_v6": 0.47536,
+        "dl_v13_neural_blend": 0.48179,
+        "dl_v14_attention_only": 0.49493,
+        "dl_v14_deep_ensemble": 0.48153,
+        "gbdt_dl_oos_blend": 0.47773,
+        "v13_minus_gbdt": 0.00642,
+        "blend_minus_gbdt": 0.00236,
+        "tv3_v14_family_weight": 0.0256
+      },
+      {
+        "family": "LIQUOR,WINE,BEER",
+        "n_rows": 864,
+        "ensemble_v6": 0.41354,
+        "dl_v13_neural_blend": 0.42023,
+        "dl_v14_attention_only": 0.453,
+        "dl_v14_deep_ensemble": 0.42023,
+        "gbdt_dl_oos_blend": 0.41534,
+        "v13_minus_gbdt": 0.00668,
+        "blend_minus_gbdt": 0.0018,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "EGGS",
+        "n_rows": 864,
+        "ensemble_v6": 0.27928,
+        "dl_v13_neural_blend": 0.28888,
+        "dl_v14_attention_only": 0.30322,
+        "dl_v14_deep_ensemble": 0.28888,
+        "gbdt_dl_oos_blend": 0.2836,
+        "v13_minus_gbdt": 0.0096,
+        "blend_minus_gbdt": 0.00432,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "FROZEN FOODS",
+        "n_rows": 864,
+        "ensemble_v6": 0.24712,
+        "dl_v13_neural_blend": 0.25707,
+        "dl_v14_attention_only": 0.27606,
+        "dl_v14_deep_ensemble": 0.25712,
+        "gbdt_dl_oos_blend": 0.25166,
+        "v13_minus_gbdt": 0.00996,
+        "blend_minus_gbdt": 0.00455,
+        "tv3_v14_family_weight": 0.0507
+      },
+      {
+        "family": "LAWN AND GARDEN",
+        "n_rows": 864,
+        "ensemble_v6": 0.40436,
+        "dl_v13_neural_blend": 0.41446,
+        "dl_v14_attention_only": 0.4187,
+        "dl_v14_deep_ensemble": 0.41144,
+        "gbdt_dl_oos_blend": 0.40815,
+        "v13_minus_gbdt": 0.01011,
+        "blend_minus_gbdt": 0.00379,
+        "tv3_v14_family_weight": 0.3578
+      },
+      {
+        "family": "LINGERIE",
+        "n_rows": 864,
+        "ensemble_v6": 0.60876,
+        "dl_v13_neural_blend": 0.6191,
+        "dl_v14_attention_only": 0.61935,
+        "dl_v14_deep_ensemble": 0.6191,
+        "gbdt_dl_oos_blend": 0.61076,
+        "v13_minus_gbdt": 0.01034,
+        "blend_minus_gbdt": 0.002,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "POULTRY",
+        "n_rows": 864,
+        "ensemble_v6": 0.1823,
+        "dl_v13_neural_blend": 0.19275,
+        "dl_v14_attention_only": 0.20205,
+        "dl_v14_deep_ensemble": 0.19275,
+        "gbdt_dl_oos_blend": 0.18673,
+        "v13_minus_gbdt": 0.01045,
+        "blend_minus_gbdt": 0.00443,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "MAGAZINES",
+        "n_rows": 864,
+        "ensemble_v6": 0.50201,
+        "dl_v13_neural_blend": 0.51391,
+        "dl_v14_attention_only": 0.53764,
+        "dl_v14_deep_ensemble": 0.51396,
+        "gbdt_dl_oos_blend": 0.50752,
+        "v13_minus_gbdt": 0.0119,
+        "blend_minus_gbdt": 0.00551,
+        "tv3_v14_family_weight": 0.0996
+      },
+      {
+        "family": "GROCERY II",
+        "n_rows": 864,
+        "ensemble_v6": 0.54944,
+        "dl_v13_neural_blend": 0.56255,
+        "dl_v14_attention_only": 0.58388,
+        "dl_v14_deep_ensemble": 0.56255,
+        "gbdt_dl_oos_blend": 0.55519,
+        "v13_minus_gbdt": 0.01311,
+        "blend_minus_gbdt": 0.00575,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "BREAD/BAKERY",
+        "n_rows": 864,
+        "ensemble_v6": 0.15706,
+        "dl_v13_neural_blend": 0.17019,
+        "dl_v14_attention_only": 0.19681,
+        "dl_v14_deep_ensemble": 0.17031,
+        "gbdt_dl_oos_blend": 0.16305,
+        "v13_minus_gbdt": 0.01312,
+        "blend_minus_gbdt": 0.00599,
+        "tv3_v14_family_weight": 0.0543
+      },
+      {
+        "family": "DELI",
+        "n_rows": 864,
+        "ensemble_v6": 0.15114,
+        "dl_v13_neural_blend": 0.16596,
+        "dl_v14_attention_only": 0.1909,
+        "dl_v14_deep_ensemble": 0.16532,
+        "gbdt_dl_oos_blend": 0.15798,
+        "v13_minus_gbdt": 0.01482,
+        "blend_minus_gbdt": 0.00684,
+        "tv3_v14_family_weight": 0.0639
+      },
+      {
+        "family": "DAIRY",
+        "n_rows": 864,
+        "ensemble_v6": 0.11751,
+        "dl_v13_neural_blend": 0.13255,
+        "dl_v14_attention_only": 0.15517,
+        "dl_v14_deep_ensemble": 0.13255,
+        "gbdt_dl_oos_blend": 0.12403,
+        "v13_minus_gbdt": 0.01504,
+        "blend_minus_gbdt": 0.00652,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "GROCERY I",
+        "n_rows": 864,
+        "ensemble_v6": 0.12436,
+        "dl_v13_neural_blend": 0.13957,
+        "dl_v14_attention_only": 0.19868,
+        "dl_v14_deep_ensemble": 0.14094,
+        "gbdt_dl_oos_blend": 0.1314,
+        "v13_minus_gbdt": 0.01521,
+        "blend_minus_gbdt": 0.00703,
+        "tv3_v14_family_weight": 0.0517
+      },
+      {
+        "family": "PRODUCE",
+        "n_rows": 864,
+        "ensemble_v6": 0.11008,
+        "dl_v13_neural_blend": 0.12922,
+        "dl_v14_attention_only": 0.17835,
+        "dl_v14_deep_ensemble": 0.12922,
+        "gbdt_dl_oos_blend": 0.11939,
+        "v13_minus_gbdt": 0.01914,
+        "blend_minus_gbdt": 0.00931,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "HOME CARE",
+        "n_rows": 864,
+        "ensemble_v6": 0.20353,
+        "dl_v13_neural_blend": 0.23502,
+        "dl_v14_attention_only": 0.22604,
+        "dl_v14_deep_ensemble": 0.23502,
+        "gbdt_dl_oos_blend": 0.22017,
+        "v13_minus_gbdt": 0.03149,
+        "blend_minus_gbdt": 0.01664,
+        "tv3_v14_family_weight": 0.0
+      },
+      {
+        "family": "LADIESWEAR",
+        "n_rows": 864,
+        "ensemble_v6": 0.50349,
+        "dl_v13_neural_blend": 0.56387,
+        "dl_v14_attention_only": 0.5409,
+        "dl_v14_deep_ensemble": 0.56162,
+        "gbdt_dl_oos_blend": 0.53385,
+        "v13_minus_gbdt": 0.06039,
+        "blend_minus_gbdt": 0.03037,
+        "tv3_v14_family_weight": 0.0467
+      },
+      {
+        "family": "SCHOOL AND OFFICE SUPPLIES",
+        "n_rows": 864,
+        "ensemble_v6": 0.54648,
+        "dl_v13_neural_blend": 0.67179,
+        "dl_v14_attention_only": 0.848,
+        "dl_v14_deep_ensemble": 0.75309,
+        "gbdt_dl_oos_blend": 0.60698,
+        "v13_minus_gbdt": 0.12531,
+        "blend_minus_gbdt": 0.0605,
+        "tv3_v14_family_weight": 0.65
+      }
+    ],
+    "n_families_v13_beats_gbdt": 7,
+    "n_families_blend_beats_gbdt": 10,
+    "gbdt_vs_dl_by_horizon": [
+      {
+        "horizon": 1,
+        "date": "2017-07-31",
+        "is_holiday": false,
+        "ensemble_v6": 0.38176,
+        "dl_v13_neural_blend": 0.38326,
+        "dl_v14_attention_only": 0.40436,
+        "dl_v14_deep_ensemble": 0.38522,
+        "gbdt_dl_oos_blend": 0.38021
+      },
+      {
+        "horizon": 2,
+        "date": "2017-08-01",
+        "is_holiday": false,
+        "ensemble_v6": 0.36303,
+        "dl_v13_neural_blend": 0.36621,
+        "dl_v14_attention_only": 0.39874,
+        "dl_v14_deep_ensemble": 0.36802,
+        "gbdt_dl_oos_blend": 0.36246
+      },
+      {
+        "horizon": 3,
+        "date": "2017-08-02",
+        "is_holiday": false,
+        "ensemble_v6": 0.36553,
+        "dl_v13_neural_blend": 0.3744,
+        "dl_v14_attention_only": 0.40091,
+        "dl_v14_deep_ensemble": 0.3781,
+        "gbdt_dl_oos_blend": 0.3689
+      },
+      {
+        "horizon": 4,
+        "date": "2017-08-03",
+        "is_holiday": false,
+        "ensemble_v6": 0.36182,
+        "dl_v13_neural_blend": 0.37251,
+        "dl_v14_attention_only": 0.39616,
+        "dl_v14_deep_ensemble": 0.37889,
+        "gbdt_dl_oos_blend": 0.36636
+      },
+      {
+        "horizon": 5,
+        "date": "2017-08-04",
+        "is_holiday": false,
+        "ensemble_v6": 0.38599,
+        "dl_v13_neural_blend": 0.39315,
+        "dl_v14_attention_only": 0.41171,
+        "dl_v14_deep_ensemble": 0.4001,
+        "gbdt_dl_oos_blend": 0.38844
+      },
+      {
+        "horizon": 6,
+        "date": "2017-08-05",
+        "is_holiday": true,
+        "ensemble_v6": 0.34493,
+        "dl_v13_neural_blend": 0.35628,
+        "dl_v14_attention_only": 0.37583,
+        "dl_v14_deep_ensemble": 0.36835,
+        "gbdt_dl_oos_blend": 0.34922
+      },
+      {
+        "horizon": 7,
+        "date": "2017-08-06",
+        "is_holiday": false,
+        "ensemble_v6": 0.36048,
+        "dl_v13_neural_blend": 0.37765,
+        "dl_v14_attention_only": 0.40151,
+        "dl_v14_deep_ensemble": 0.38769,
+        "gbdt_dl_oos_blend": 0.3681
+      },
+      {
+        "horizon": 8,
+        "date": "2017-08-07",
+        "is_holiday": false,
+        "ensemble_v6": 0.37667,
+        "dl_v13_neural_blend": 0.39066,
+        "dl_v14_attention_only": 0.40104,
+        "dl_v14_deep_ensemble": 0.3948,
+        "gbdt_dl_oos_blend": 0.38273
+      },
+      {
+        "horizon": 9,
+        "date": "2017-08-08",
+        "is_holiday": false,
+        "ensemble_v6": 0.38733,
+        "dl_v13_neural_blend": 0.40631,
+        "dl_v14_attention_only": 0.40853,
+        "dl_v14_deep_ensemble": 0.40472,
+        "gbdt_dl_oos_blend": 0.39668
+      },
+      {
+        "horizon": 10,
+        "date": "2017-08-09",
+        "is_holiday": false,
+        "ensemble_v6": 0.36067,
+        "dl_v13_neural_blend": 0.37161,
+        "dl_v14_attention_only": 0.39033,
+        "dl_v14_deep_ensemble": 0.37517,
+        "gbdt_dl_oos_blend": 0.36518
+      },
+      {
+        "horizon": 11,
+        "date": "2017-08-10",
+        "is_holiday": false,
+        "ensemble_v6": 0.36986,
+        "dl_v13_neural_blend": 0.38557,
+        "dl_v14_attention_only": 0.42465,
+        "dl_v14_deep_ensemble": 0.38858,
+        "gbdt_dl_oos_blend": 0.37595
+      },
+      {
+        "horizon": 12,
+        "date": "2017-08-11",
+        "is_holiday": true,
+        "ensemble_v6": 0.38606,
+        "dl_v13_neural_blend": 0.41274,
+        "dl_v14_attention_only": 0.4542,
+        "dl_v14_deep_ensemble": 0.41994,
+        "gbdt_dl_oos_blend": 0.39647
+      },
+      {
+        "horizon": 13,
+        "date": "2017-08-12",
+        "is_holiday": false,
+        "ensemble_v6": 0.3783,
+        "dl_v13_neural_blend": 0.40089,
+        "dl_v14_attention_only": 0.42053,
+        "dl_v14_deep_ensemble": 0.40473,
+        "gbdt_dl_oos_blend": 0.38885
+      },
+      {
+        "horizon": 14,
+        "date": "2017-08-13",
+        "is_holiday": false,
+        "ensemble_v6": 0.38332,
+        "dl_v13_neural_blend": 0.3958,
+        "dl_v14_attention_only": 0.4255,
+        "dl_v14_deep_ensemble": 0.40409,
+        "gbdt_dl_oos_blend": 0.38809
+      },
+      {
+        "horizon": 15,
+        "date": "2017-08-14",
+        "is_holiday": false,
+        "ensemble_v6": 0.38907,
+        "dl_v13_neural_blend": 0.40464,
+        "dl_v14_attention_only": 0.42203,
+        "dl_v14_deep_ensemble": 0.40591,
+        "gbdt_dl_oos_blend": 0.39549
+      },
+      {
+        "horizon": 16,
+        "date": "2017-08-15",
+        "is_holiday": true,
+        "ensemble_v6": 0.38388,
+        "dl_v13_neural_blend": 0.39931,
+        "dl_v14_attention_only": 0.42729,
+        "dl_v14_deep_ensemble": 0.39955,
+        "gbdt_dl_oos_blend": 0.39017
+      }
+    ],
+    "comparison_bar_models": [
+      {
+        "label": "B4 Baseline (28d arith)",
+        "validation_rmsle": 0.53113,
+        "category": "baseline"
+      },
+      {
+        "label": "B6 Baseline (56d log nohol)",
+        "validation_rmsle": 0.528593,
+        "category": "baseline"
+      },
+      {
+        "label": "TV3 Branch 1: CampaignNet",
+        "validation_rmsle": 0.387118,
+        "category": "dl_branch"
+      },
+      {
+        "label": "TV3 Branch 2: PeerNet",
+        "validation_rmsle": 0.39817,
+        "category": "dl_branch"
+      },
+      {
+        "label": "TV3 Branch 3: ChainPanel",
+        "validation_rmsle": 0.392596,
+        "category": "dl_branch"
+      },
+      {
+        "label": "TV3 Branch 4: MissingPromoNet",
+        "validation_rmsle": 0.398849,
+        "category": "dl_branch"
+      },
+      {
+        "label": "TV3 HistoricalAttention (4-head)",
+        "validation_rmsle": 0.410595,
+        "category": "dl_branch"
+      },
+      {
+        "label": "TV3 DL v14 (v13 + Attn)",
+        "validation_rmsle": 0.391765,
+        "category": "dl_ensemble"
+      },
+      {
+        "label": "TV3 DL v13 (BlendNet)",
+        "validation_rmsle": 0.387254,
+        "category": "dl_ensemble"
+      },
+      {
+        "label": "LightGBM Global (v6)",
+        "validation_rmsle": 0.377287,
+        "category": "gbdt"
+      },
+      {
+        "label": "CatBoost CTR (v6)",
+        "validation_rmsle": 0.37673,
+        "category": "gbdt"
+      },
+      {
+        "label": "XGBoost Global (v6)",
+        "validation_rmsle": 0.374812,
+        "category": "gbdt"
+      },
+      {
+        "label": "Ensemble v6 (7-Pillar GBDT)",
+        "validation_rmsle": 0.373881,
+        "category": "gbdt"
+      },
+      {
+        "label": "GBDT v6 + DL v13 OOS (w=0.63)",
+        "validation_rmsle": 0.379207,
+        "category": "hybrid"
+      }
+    ],
+    "training_timings": {
+      "v13_branches": {},
+      "attention_tuning_sec": 22.41,
+      "attention_validation_sec": 21.82,
+      "total_script_sec": 118.17
+    }
+  },
+  "xai": {
+    "attention_xai": {
+      "model_rmsle_final_step_raw": 0.412177,
+      "n_rows": 28512,
+      "n_reference_lags": 26,
+      "week_lags_weeks_ago": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "mean_effective_reference_days": 22.15,
+      "mean_entropy_nats": 3.0911,
+      "per_lag_mean_weight": [
+        0.097669,
+        0.071803,
+        0.068673,
+        0.062353,
+        0.050682,
+        0.042743,
+        0.044818,
+        0.046996,
+        0.043038,
+        0.033535,
+        0.035273,
+        0.037373,
+        0.035778,
+        0.030652,
+        0.029545,
+        0.031536,
+        0.035614,
+        0.030349,
+        0.026786,
+        0.029297,
+        0.019098,
+        0.020951,
+        0.021521,
+        0.017965,
+        0.01701,
+        0.018941
+      ],
+      "per_lag_per_head_weight": [
+        [
+          0.098681,
+          0.102846,
+          0.100359,
+          0.08879
+        ],
+        [
+          0.072976,
+          0.074326,
+          0.073694,
+          0.066219
+        ],
+        [
+          0.069457,
+          0.071267,
+          0.069745,
+          0.064221
+        ],
+        [
+          0.065024,
+          0.065041,
+          0.063013,
+          0.056336
+        ],
+        [
+          0.051842,
+          0.051462,
+          0.05128,
+          0.048146
+        ],
+        [
+          0.043888,
+          0.042976,
+          0.043499,
+          0.04061
+        ],
+        [
+          0.045499,
+          0.045391,
+          0.045197,
+          0.043187
+        ],
+        [
+          0.04661,
+          0.047374,
+          0.046903,
+          0.047098
+        ],
+        [
+          0.043076,
+          0.043045,
+          0.042835,
+          0.043196
+        ],
+        [
+          0.035928,
+          0.034148,
+          0.034526,
+          0.02954
+        ],
+        [
+          0.038072,
+          0.036031,
+          0.035865,
+          0.031124
+        ],
+        [
+          0.038514,
+          0.038315,
+          0.037829,
+          0.034835
+        ],
+        [
+          0.037653,
+          0.036497,
+          0.035744,
+          0.033217
+        ],
+        [
+          0.032605,
+          0.030784,
+          0.031018,
+          0.028202
+        ],
+        [
+          0.030476,
+          0.029295,
+          0.029724,
+          0.028685
+        ],
+        [
+          0.03064,
+          0.031165,
+          0.031341,
+          0.032998
+        ],
+        [
+          0.032749,
+          0.033999,
+          0.034348,
+          0.04136
+        ],
+        [
+          0.029553,
+          0.02908,
+          0.029715,
+          0.033047
+        ],
+        [
+          0.027003,
+          0.025735,
+          0.02666,
+          0.027745
+        ],
+        [
+          0.029024,
+          0.028197,
+          0.028851,
+          0.031117
+        ],
+        [
+          0.017727,
+          0.017534,
+          0.017898,
+          0.023233
+        ],
+        [
+          0.017895,
+          0.018865,
+          0.019572,
+          0.027471
+        ],
+        [
+          0.018416,
+          0.019027,
+          0.019843,
+          0.028798
+        ],
+        [
+          0.015456,
+          0.015781,
+          0.016762,
+          0.023861
+        ],
+        [
+          0.014714,
+          0.014933,
+          0.016021,
+          0.02237
+        ],
+        [
+          0.016525,
+          0.016887,
+          0.017756,
+          0.024595
+        ]
+      ],
+      "temporal_buckets_overall": {
+        "recent_1_4w": {
+          "mean_mass": 0.3005,
+          "per_head_mass": [
+            0.30614,
+            0.31348,
+            0.30681,
+            0.27557
+          ],
+          "n_refs": 4,
+          "week_lags_actual": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "mid_5_12w": {
+          "mean_mass": 0.33446,
+          "per_head_mass": [
+            0.34343,
+            0.33874,
+            0.33793,
+            0.31774
+          ],
+          "n_refs": 8,
+          "week_lags_actual": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "far_13_20w": {
+          "mean_mass": 0.24956,
+          "per_head_mass": [
+            0.2497,
+            0.24475,
+            0.2474,
+            0.25637
+          ],
+          "n_refs": 8,
+          "week_lags_actual": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "yoy_50_55w": {
+          "mean_mass": 0.11548,
+          "per_head_mass": [
+            0.10073,
+            0.10303,
+            0.10785,
+            0.15033
+          ],
+          "n_refs": 6,
+          "week_lags_actual": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      },
+      "temporal_buckets_by_family": {
+        "GROCERY I": {
+          "recent_1_4w": 0.28129,
+          "mid_5_12w": 0.34476,
+          "far_13_20w": 0.24924,
+          "yoy_50_55w": 0.12471,
+          "effective_refs": 23.33
+        },
+        "BEVERAGES": {
+          "recent_1_4w": 0.24356,
+          "mid_5_12w": 0.34025,
+          "far_13_20w": 0.28231,
+          "yoy_50_55w": 0.13388,
+          "effective_refs": 22.73
+        },
+        "PRODUCE": {
+          "recent_1_4w": 0.30173,
+          "mid_5_12w": 0.34205,
+          "far_13_20w": 0.25438,
+          "yoy_50_55w": 0.10183,
+          "effective_refs": 22.05
+        },
+        "DAIRY": {
+          "recent_1_4w": 0.2863,
+          "mid_5_12w": 0.32616,
+          "far_13_20w": 0.25596,
+          "yoy_50_55w": 0.13158,
+          "effective_refs": 21.89
+        },
+        "CLEANING": {
+          "recent_1_4w": 0.29339,
+          "mid_5_12w": 0.29901,
+          "far_13_20w": 0.25551,
+          "yoy_50_55w": 0.15208,
+          "effective_refs": 22.26
+        },
+        "SCHOOL AND OFFICE SUPPLIES": {
+          "recent_1_4w": 0.29013,
+          "mid_5_12w": 0.3197,
+          "far_13_20w": 0.23809,
+          "yoy_50_55w": 0.15209,
+          "effective_refs": 19.83
+        },
+        "CELEBRATION": {
+          "recent_1_4w": 0.30412,
+          "mid_5_12w": 0.33698,
+          "far_13_20w": 0.24603,
+          "yoy_50_55w": 0.11287,
+          "effective_refs": 22.61
+        },
+        "MAGAZINES": {
+          "recent_1_4w": 0.29154,
+          "mid_5_12w": 0.34187,
+          "far_13_20w": 0.25147,
+          "yoy_50_55w": 0.11512,
+          "effective_refs": 23.21
+        },
+        "BABY CARE": {
+          "recent_1_4w": 0.28718,
+          "mid_5_12w": 0.34077,
+          "far_13_20w": 0.25275,
+          "yoy_50_55w": 0.1193,
+          "effective_refs": 23.43
+        }
+      },
+      "temporal_buckets_holiday_vs_normal": {
+        "holiday_2017_08_11": {
+          "recent_1_4w": 0.30495,
+          "mid_5_12w": 0.3418,
+          "far_13_20w": 0.24694,
+          "yoy_50_55w": 0.1063,
+          "effective_refs": 22.23
+        },
+        "non_holiday": {
+          "recent_1_4w": 0.3002,
+          "mid_5_12w": 0.33397,
+          "far_13_20w": 0.24973,
+          "yoy_50_55w": 0.1161,
+          "effective_refs": 22.14
+        }
+      }
+    },
+    "gating_xai": {
+      "raw_blendnet_rmsle": 0.387321,
+      "post_v13_rmsle": 0.387254,
+      "weights_overall": {
+        "CampaignNet (2-seed)": {
+          "mean_weight": 0.58884,
+          "std_weight": 0.13591,
+          "min_weight": 0.05402,
+          "max_weight": 0.95333
+        },
+        "PeerNet (Cross-Store)": {
+          "mean_weight": 0.09281,
+          "std_weight": 0.05156,
+          "min_weight": 0.00683,
+          "max_weight": 0.2722
+        },
+        "ChainPanel (33-Family)": {
+          "mean_weight": 0.22841,
+          "std_weight": 0.10581,
+          "min_weight": 0.02537,
+          "max_weight": 0.83018
+        },
+        "MissingPromoNet (Dual)": {
+          "mean_weight": 0.08994,
+          "std_weight": 0.05449,
+          "min_weight": 0.00346,
+          "max_weight": 0.34263
+        }
+      },
+      "adjustment_stats": {
+        "mean": 0.00566,
+        "std": 0.01651,
+        "mean_abs": 0.01315,
+        "min": -0.04406,
+        "max": 0.06478
+      },
+      "by_horizon": [
+        {
+          "horizon": 1,
+          "CampaignNet (2-seed)": 0.52722,
+          "PeerNet (Cross-Store)": 0.10745,
+          "ChainPanel (33-Family)": 0.2593,
+          "MissingPromoNet (Dual)": 0.10604,
+          "mean_adj": 0.00932
+        },
+        {
+          "horizon": 2,
+          "CampaignNet (2-seed)": 0.5291,
+          "PeerNet (Cross-Store)": 0.10476,
+          "ChainPanel (33-Family)": 0.2625,
+          "MissingPromoNet (Dual)": 0.10363,
+          "mean_adj": 0.01022
+        },
+        {
+          "horizon": 3,
+          "CampaignNet (2-seed)": 0.53262,
+          "PeerNet (Cross-Store)": 0.10539,
+          "ChainPanel (33-Family)": 0.25496,
+          "MissingPromoNet (Dual)": 0.10703,
+          "mean_adj": 0.00981
+        },
+        {
+          "horizon": 4,
+          "CampaignNet (2-seed)": 0.53542,
+          "PeerNet (Cross-Store)": 0.10494,
+          "ChainPanel (33-Family)": 0.25527,
+          "MissingPromoNet (Dual)": 0.10437,
+          "mean_adj": 0.00954
+        },
+        {
+          "horizon": 5,
+          "CampaignNet (2-seed)": 0.54346,
+          "PeerNet (Cross-Store)": 0.10633,
+          "ChainPanel (33-Family)": 0.2346,
+          "MissingPromoNet (Dual)": 0.11561,
+          "mean_adj": 0.00892
+        },
+        {
+          "horizon": 6,
+          "CampaignNet (2-seed)": 0.57036,
+          "PeerNet (Cross-Store)": 0.09402,
+          "ChainPanel (33-Family)": 0.24254,
+          "MissingPromoNet (Dual)": 0.09309,
+          "mean_adj": 0.00763
+        },
+        {
+          "horizon": 7,
+          "CampaignNet (2-seed)": 0.58966,
+          "PeerNet (Cross-Store)": 0.09055,
+          "ChainPanel (33-Family)": 0.23058,
+          "MissingPromoNet (Dual)": 0.08921,
+          "mean_adj": 0.00592
+        },
+        {
+          "horizon": 8,
+          "CampaignNet (2-seed)": 0.58243,
+          "PeerNet (Cross-Store)": 0.09335,
+          "ChainPanel (33-Family)": 0.23694,
+          "MissingPromoNet (Dual)": 0.08728,
+          "mean_adj": 0.00569
+        },
+        {
+          "horizon": 9,
+          "CampaignNet (2-seed)": 0.58731,
+          "PeerNet (Cross-Store)": 0.09362,
+          "ChainPanel (33-Family)": 0.23123,
+          "MissingPromoNet (Dual)": 0.08784,
+          "mean_adj": 0.00576
+        },
+        {
+          "horizon": 10,
+          "CampaignNet (2-seed)": 0.58774,
+          "PeerNet (Cross-Store)": 0.09355,
+          "ChainPanel (33-Family)": 0.22936,
+          "MissingPromoNet (Dual)": 0.08934,
+          "mean_adj": 0.00559
+        },
+        {
+          "horizon": 11,
+          "CampaignNet (2-seed)": 0.59305,
+          "PeerNet (Cross-Store)": 0.092,
+          "ChainPanel (33-Family)": 0.22751,
+          "MissingPromoNet (Dual)": 0.08744,
+          "mean_adj": 0.00591
+        },
+        {
+          "horizon": 12,
+          "CampaignNet (2-seed)": 0.61522,
+          "PeerNet (Cross-Store)": 0.08832,
+          "ChainPanel (33-Family)": 0.20426,
+          "MissingPromoNet (Dual)": 0.09221,
+          "mean_adj": 0.00417
+        },
+        {
+          "horizon": 13,
+          "CampaignNet (2-seed)": 0.64406,
+          "PeerNet (Cross-Store)": 0.07961,
+          "ChainPanel (33-Family)": 0.20514,
+          "MissingPromoNet (Dual)": 0.0712,
+          "mean_adj": 0.00139
+        },
+        {
+          "horizon": 14,
+          "CampaignNet (2-seed)": 0.68547,
+          "PeerNet (Cross-Store)": 0.07275,
+          "ChainPanel (33-Family)": 0.17693,
+          "MissingPromoNet (Dual)": 0.06486,
+          "mean_adj": -0.00209
+        },
+        {
+          "horizon": 15,
+          "CampaignNet (2-seed)": 0.65816,
+          "PeerNet (Cross-Store)": 0.07798,
+          "ChainPanel (33-Family)": 0.19547,
+          "MissingPromoNet (Dual)": 0.06839,
+          "mean_adj": 0.00043
+        },
+        {
+          "horizon": 16,
+          "CampaignNet (2-seed)": 0.6401,
+          "PeerNet (Cross-Store)": 0.08042,
+          "ChainPanel (33-Family)": 0.20803,
+          "MissingPromoNet (Dual)": 0.07146,
+          "mean_adj": 0.00237
+        }
+      ],
+      "by_promo_bucket": [
+        {
+          "promo_bucket": "promo_0",
+          "n_rows": 15989,
+          "CampaignNet (2-seed)": 0.56885,
+          "PeerNet (Cross-Store)": 0.11001,
+          "ChainPanel (33-Family)": 0.23898,
+          "MissingPromoNet (Dual)": 0.08216,
+          "mean_adj": 0.0041
+        },
+        {
+          "promo_bucket": "promo_1_5",
+          "n_rows": 5065,
+          "CampaignNet (2-seed)": 0.61258,
+          "PeerNet (Cross-Store)": 0.08547,
+          "ChainPanel (33-Family)": 0.20696,
+          "MissingPromoNet (Dual)": 0.09499,
+          "mean_adj": 0.01384
+        },
+        {
+          "promo_bucket": "promo_6_20",
+          "n_rows": 5103,
+          "CampaignNet (2-seed)": 0.62315,
+          "PeerNet (Cross-Store)": 0.06002,
+          "ChainPanel (33-Family)": 0.22066,
+          "MissingPromoNet (Dual)": 0.09617,
+          "mean_adj": 0.00632
+        },
+        {
+          "promo_bucket": "promo_gt_20",
+          "n_rows": 2355,
+          "CampaignNet (2-seed)": 0.59909,
+          "PeerNet (Cross-Store)": 0.06295,
+          "ChainPanel (33-Family)": 0.21959,
+          "MissingPromoNet (Dual)": 0.11836,
+          "mean_adj": -0.00272
+        }
+      ],
+      "by_family": [
+        {
+          "family": "AUTOMOTIVE",
+          "CampaignNet (2-seed)": 0.54304,
+          "PeerNet (Cross-Store)": 0.12175,
+          "ChainPanel (33-Family)": 0.23971,
+          "MissingPromoNet (Dual)": 0.0955,
+          "mean_adj": 0.01136
+        },
+        {
+          "family": "BABY CARE",
+          "CampaignNet (2-seed)": 0.44263,
+          "PeerNet (Cross-Store)": 0.17085,
+          "ChainPanel (33-Family)": 0.20241,
+          "MissingPromoNet (Dual)": 0.1841,
+          "mean_adj": -0.01028
+        },
+        {
+          "family": "BEAUTY",
+          "CampaignNet (2-seed)": 0.52427,
+          "PeerNet (Cross-Store)": 0.13595,
+          "ChainPanel (33-Family)": 0.22653,
+          "MissingPromoNet (Dual)": 0.11325,
+          "mean_adj": 0.02178
+        },
+        {
+          "family": "BEVERAGES",
+          "CampaignNet (2-seed)": 0.65796,
+          "PeerNet (Cross-Store)": 0.04172,
+          "ChainPanel (33-Family)": 0.24833,
+          "MissingPromoNet (Dual)": 0.05199,
+          "mean_adj": -0.00021
+        },
+        {
+          "family": "BOOKS",
+          "CampaignNet (2-seed)": 0.29862,
+          "PeerNet (Cross-Store)": 0.21851,
+          "ChainPanel (33-Family)": 0.3157,
+          "MissingPromoNet (Dual)": 0.16716,
+          "mean_adj": -0.00659
+        },
+        {
+          "family": "BREAD/BAKERY",
+          "CampaignNet (2-seed)": 0.60657,
+          "PeerNet (Cross-Store)": 0.06506,
+          "ChainPanel (33-Family)": 0.14606,
+          "MissingPromoNet (Dual)": 0.18231,
+          "mean_adj": 0.00671
+        },
+        {
+          "family": "CELEBRATION",
+          "CampaignNet (2-seed)": 0.68294,
+          "PeerNet (Cross-Store)": 0.08033,
+          "ChainPanel (33-Family)": 0.16465,
+          "MissingPromoNet (Dual)": 0.07208,
+          "mean_adj": 0.00485
+        },
+        {
+          "family": "CLEANING",
+          "CampaignNet (2-seed)": 0.579,
+          "PeerNet (Cross-Store)": 0.06359,
+          "ChainPanel (33-Family)": 0.22893,
+          "MissingPromoNet (Dual)": 0.12847,
+          "mean_adj": 0.01701
+        },
+        {
+          "family": "DAIRY",
+          "CampaignNet (2-seed)": 0.56658,
+          "PeerNet (Cross-Store)": 0.05933,
+          "ChainPanel (33-Family)": 0.2489,
+          "MissingPromoNet (Dual)": 0.12519,
+          "mean_adj": -0.00686
+        },
+        {
+          "family": "DELI",
+          "CampaignNet (2-seed)": 0.70756,
+          "PeerNet (Cross-Store)": 0.06864,
+          "ChainPanel (33-Family)": 0.15247,
+          "MissingPromoNet (Dual)": 0.07133,
+          "mean_adj": 0.00768
+        },
+        {
+          "family": "EGGS",
+          "CampaignNet (2-seed)": 0.62024,
+          "PeerNet (Cross-Store)": 0.06987,
+          "ChainPanel (33-Family)": 0.23668,
+          "MissingPromoNet (Dual)": 0.07321,
+          "mean_adj": 0.01407
+        },
+        {
+          "family": "FROZEN FOODS",
+          "CampaignNet (2-seed)": 0.56065,
+          "PeerNet (Cross-Store)": 0.06957,
+          "ChainPanel (33-Family)": 0.30505,
+          "MissingPromoNet (Dual)": 0.06473,
+          "mean_adj": 0.01902
+        },
+        {
+          "family": "GROCERY I",
+          "CampaignNet (2-seed)": 0.60448,
+          "PeerNet (Cross-Store)": 0.05528,
+          "ChainPanel (33-Family)": 0.25807,
+          "MissingPromoNet (Dual)": 0.08217,
+          "mean_adj": -0.01163
+        },
+        {
+          "family": "GROCERY II",
+          "CampaignNet (2-seed)": 0.5745,
+          "PeerNet (Cross-Store)": 0.15763,
+          "ChainPanel (33-Family)": 0.16565,
+          "MissingPromoNet (Dual)": 0.10222,
+          "mean_adj": 0.0568
+        },
+        {
+          "family": "HARDWARE",
+          "CampaignNet (2-seed)": 0.47336,
+          "PeerNet (Cross-Store)": 0.15488,
+          "ChainPanel (33-Family)": 0.30505,
+          "MissingPromoNet (Dual)": 0.06671,
+          "mean_adj": 0.01717
+        },
+        {
+          "family": "HOME AND KITCHEN I",
+          "CampaignNet (2-seed)": 0.57309,
+          "PeerNet (Cross-Store)": 0.07675,
+          "ChainPanel (33-Family)": 0.27578,
+          "MissingPromoNet (Dual)": 0.07437,
+          "mean_adj": -0.0072
+        },
+        {
+          "family": "HOME AND KITCHEN II",
+          "CampaignNet (2-seed)": 0.59427,
+          "PeerNet (Cross-Store)": 0.11966,
+          "ChainPanel (33-Family)": 0.1367,
+          "MissingPromoNet (Dual)": 0.14937,
+          "mean_adj": 0.03354
+        },
+        {
+          "family": "HOME APPLIANCES",
+          "CampaignNet (2-seed)": 0.57965,
+          "PeerNet (Cross-Store)": 0.16899,
+          "ChainPanel (33-Family)": 0.12541,
+          "MissingPromoNet (Dual)": 0.12595,
+          "mean_adj": 0.00933
+        },
+        {
+          "family": "HOME CARE",
+          "CampaignNet (2-seed)": 0.60099,
+          "PeerNet (Cross-Store)": 0.05161,
+          "ChainPanel (33-Family)": 0.31977,
+          "MissingPromoNet (Dual)": 0.02763,
+          "mean_adj": 0.02969
+        },
+        {
+          "family": "LADIESWEAR",
+          "CampaignNet (2-seed)": 0.6654,
+          "PeerNet (Cross-Store)": 0.10489,
+          "ChainPanel (33-Family)": 0.1542,
+          "MissingPromoNet (Dual)": 0.0755,
+          "mean_adj": 0.00923
+        },
+        {
+          "family": "LAWN AND GARDEN",
+          "CampaignNet (2-seed)": 0.65988,
+          "PeerNet (Cross-Store)": 0.10078,
+          "ChainPanel (33-Family)": 0.16344,
+          "MissingPromoNet (Dual)": 0.07589,
+          "mean_adj": -0.006
+        },
+        {
+          "family": "LINGERIE",
+          "CampaignNet (2-seed)": 0.76328,
+          "PeerNet (Cross-Store)": 0.09161,
+          "ChainPanel (33-Family)": 0.08517,
+          "MissingPromoNet (Dual)": 0.05993,
+          "mean_adj": 0.0192
+        },
+        {
+          "family": "LIQUOR,WINE,BEER",
+          "CampaignNet (2-seed)": 0.70216,
+          "PeerNet (Cross-Store)": 0.08601,
+          "ChainPanel (33-Family)": 0.07678,
+          "MissingPromoNet (Dual)": 0.13506,
+          "mean_adj": 0.01711
+        },
+        {
+          "family": "MAGAZINES",
+          "CampaignNet (2-seed)": 0.36813,
+          "PeerNet (Cross-Store)": 0.07652,
+          "ChainPanel (33-Family)": 0.52091,
+          "MissingPromoNet (Dual)": 0.03444,
+          "mean_adj": -0.01546
+        },
+        {
+          "family": "MEATS",
+          "CampaignNet (2-seed)": 0.6035,
+          "PeerNet (Cross-Store)": 0.04909,
+          "ChainPanel (33-Family)": 0.29693,
+          "MissingPromoNet (Dual)": 0.05047,
+          "mean_adj": 0.00099
+        },
+        {
+          "family": "PERSONAL CARE",
+          "CampaignNet (2-seed)": 0.58393,
+          "PeerNet (Cross-Store)": 0.05986,
+          "ChainPanel (33-Family)": 0.27164,
+          "MissingPromoNet (Dual)": 0.08457,
+          "mean_adj": -0.01101
+        },
+        {
+          "family": "PET SUPPLIES",
+          "CampaignNet (2-seed)": 0.69568,
+          "PeerNet (Cross-Store)": 0.0992,
+          "ChainPanel (33-Family)": 0.14202,
+          "MissingPromoNet (Dual)": 0.0631,
+          "mean_adj": 0.00178
+        },
+        {
+          "family": "PLAYERS AND ELECTRONICS",
+          "CampaignNet (2-seed)": 0.78455,
+          "PeerNet (Cross-Store)": 0.05398,
+          "ChainPanel (33-Family)": 0.13693,
+          "MissingPromoNet (Dual)": 0.02454,
+          "mean_adj": -0.0098
+        },
+        {
+          "family": "POULTRY",
+          "CampaignNet (2-seed)": 0.6105,
+          "PeerNet (Cross-Store)": 0.03851,
+          "ChainPanel (33-Family)": 0.30557,
+          "MissingPromoNet (Dual)": 0.04541,
+          "mean_adj": -0.00569
+        },
+        {
+          "family": "PREPARED FOODS",
+          "CampaignNet (2-seed)": 0.54637,
+          "PeerNet (Cross-Store)": 0.05266,
+          "ChainPanel (33-Family)": 0.3529,
+          "MissingPromoNet (Dual)": 0.04808,
+          "mean_adj": -0.00887
+        },
+        {
+          "family": "PRODUCE",
+          "CampaignNet (2-seed)": 0.76182,
+          "PeerNet (Cross-Store)": 0.03823,
+          "ChainPanel (33-Family)": 0.13488,
+          "MissingPromoNet (Dual)": 0.06508,
+          "mean_adj": 0.00121
+        },
+        {
+          "family": "SCHOOL AND OFFICE SUPPLIES",
+          "CampaignNet (2-seed)": 0.3376,
+          "PeerNet (Cross-Store)": 0.13932,
+          "ChainPanel (33-Family)": 0.38129,
+          "MissingPromoNet (Dual)": 0.14179,
+          "mean_adj": -0.00989
+        },
+        {
+          "family": "SEAFOOD",
+          "CampaignNet (2-seed)": 0.55836,
+          "PeerNet (Cross-Store)": 0.12224,
+          "ChainPanel (33-Family)": 0.2131,
+          "MissingPromoNet (Dual)": 0.1063,
+          "mean_adj": -0.00221
+        }
+      ],
+      "leave_one_branch_out": [
+        {
+          "dropped_branch": "CampaignNet (2-seed)",
+          "branch_key": "dl_branch1_campaign_net",
+          "raw_blend_rmsle_without": 0.391764,
+          "delta_raw_rmsle": 0.004442,
+          "post_v13_rmsle_without": 0.391683,
+          "delta_post_v13_rmsle": 0.004429,
+          "mean_abs_log_shift": 0.03582
+        },
+        {
+          "dropped_branch": "ChainPanel (33-Family)",
+          "branch_key": "dl_branch3_chain_panel",
+          "raw_blend_rmsle_without": 0.387592,
+          "delta_raw_rmsle": 0.000271,
+          "post_v13_rmsle_without": 0.387512,
+          "delta_post_v13_rmsle": 0.000258,
+          "mean_abs_log_shift": 0.01488
+        },
+        {
+          "dropped_branch": "PeerNet (Cross-Store)",
+          "branch_key": "dl_branch2_peer_net",
+          "raw_blend_rmsle_without": 0.387547,
+          "delta_raw_rmsle": 0.000225,
+          "post_v13_rmsle_without": 0.387478,
+          "delta_post_v13_rmsle": 0.000224,
+          "mean_abs_log_shift": 0.00642
+        },
+        {
+          "dropped_branch": "MissingPromoNet (Dual)",
+          "branch_key": "dl_branch4_missing_promo_net",
+          "raw_blend_rmsle_without": 0.387449,
+          "delta_raw_rmsle": 0.000127,
+          "post_v13_rmsle_without": 0.387372,
+          "delta_post_v13_rmsle": 0.000118,
+          "mean_abs_log_shift": 0.0062
+        }
+      ]
+    },
+    "permutation_6pillars": [
+      {
+        "pillar": "sales_history_baseline",
+        "label_vi": "Lịch sử bán & Đường nền",
+        "delta_rmsle_mean": 2.938277,
+        "delta_rmsle_std": 0.003166,
+        "mean_abs_log_shift": 2.68217,
+        "shift_share_pct": 81.14,
+        "delta_rmsle_share_pct": 80.86
+      },
+      {
+        "pillar": "promotions",
+        "label_vi": "Khuyến mãi (Promo)",
+        "delta_rmsle_mean": 0.585789,
+        "delta_rmsle_std": 0.004173,
+        "mean_abs_log_shift": 0.30049,
+        "shift_share_pct": 9.09,
+        "delta_rmsle_share_pct": 16.12
+      },
+      {
+        "pillar": "store_family_embeddings",
+        "label_vi": "Embedding Cửa hàng & Nhóm",
+        "delta_rmsle_mean": 0.050458,
+        "delta_rmsle_std": 0.002808,
+        "mean_abs_log_shift": 0.09823,
+        "shift_share_pct": 2.97,
+        "delta_rmsle_share_pct": 1.39
+      },
+      {
+        "pillar": "zero_sparsity_state",
+        "label_vi": "Trạng thái 0 & Độ thưa",
+        "delta_rmsle_mean": 0.028163,
+        "delta_rmsle_std": 0.000299,
+        "mean_abs_log_shift": 0.08143,
+        "shift_share_pct": 2.46,
+        "delta_rmsle_share_pct": 0.78
+      },
+      {
+        "pillar": "calendar_holiday_payday",
+        "label_vi": "Lịch, Lễ & Kỳ lương",
+        "delta_rmsle_mean": 0.010594,
+        "delta_rmsle_std": 0.000577,
+        "mean_abs_log_shift": 0.07625,
+        "shift_share_pct": 2.31,
+        "delta_rmsle_share_pct": 0.29
+      },
+      {
+        "pillar": "transactions_yoy",
+        "label_vi": "Giao dịch & Mùa vụ YoY",
+        "delta_rmsle_mean": 0.020608,
+        "delta_rmsle_std": 0.001361,
+        "mean_abs_log_shift": 0.06688,
+        "shift_share_pct": 2.02,
+        "delta_rmsle_share_pct": 0.57
+      }
+    ],
+    "reference_window_occlusion": [
+      {
+        "window": "recent_1_4w",
+        "n_refs": 4,
+        "attention_mass": 0.3005,
+        "mask_occluded_rmsle": 0.415025,
+        "mask_delta_rmsle": 0.002848,
+        "mask_mean_abs_log_shift": 0.03623,
+        "perm_occluded_rmsle": 0.92398,
+        "perm_delta_rmsle": 0.511803,
+        "perm_mean_abs_log_shift": 0.57899
+      },
+      {
+        "window": "mid_5_12w",
+        "n_refs": 8,
+        "attention_mass": 0.33446,
+        "mask_occluded_rmsle": 0.413011,
+        "mask_delta_rmsle": 0.000834,
+        "mask_mean_abs_log_shift": 0.03184,
+        "perm_occluded_rmsle": 0.998825,
+        "perm_delta_rmsle": 0.586648,
+        "perm_mean_abs_log_shift": 0.64146
+      },
+      {
+        "window": "far_13_20w",
+        "n_refs": 8,
+        "attention_mass": 0.24956,
+        "mask_occluded_rmsle": 0.412835,
+        "mask_delta_rmsle": 0.000658,
+        "mask_mean_abs_log_shift": 0.02718,
+        "perm_occluded_rmsle": 0.809833,
+        "perm_delta_rmsle": 0.397655,
+        "perm_mean_abs_log_shift": 0.47604
+      },
+      {
+        "window": "yoy_50_55w",
+        "n_refs": 6,
+        "attention_mass": 0.11548,
+        "mask_occluded_rmsle": 0.415373,
+        "mask_delta_rmsle": 0.003195,
+        "mask_mean_abs_log_shift": 0.01632,
+        "perm_occluded_rmsle": 0.529682,
+        "perm_delta_rmsle": 0.117505,
+        "perm_mean_abs_log_shift": 0.21117
+      }
+    ],
+    "token_gradient_saliency": [
+      {
+        "channel": "log_lag_distance",
+        "mean_abs_grad": 0.011441
+      },
+      {
+        "channel": "holiday_diff",
+        "mean_abs_grad": 0.003684
+      },
+      {
+        "channel": "day_of_month_diff",
+        "mean_abs_grad": 0.003131
+      },
+      {
+        "channel": "promo_diff",
+        "mean_abs_grad": 0.002735
+      },
+      {
+        "channel": "level_drift",
+        "mean_abs_grad": 0.00177
+      },
+      {
+        "channel": "national_promo_diff",
+        "mean_abs_grad": 0.001225
+      },
+      {
+        "channel": "observed_sales_dev",
+        "mean_abs_grad": 0.001046
+      },
+      {
+        "channel": "ref_is_zero",
+        "mean_abs_grad": 0.000268
+      }
+    ],
+    "local_cases": [
+      {
+        "case_title": "Accurate High-Volume Staple",
+        "row_idx": 3,
+        "id": 2972379,
+        "date": "2017-07-31",
+        "store_nbr": 1,
+        "family": "BEVERAGES",
+        "onpromotion": 24,
+        "is_holiday": false,
+        "true_sales": 2414.0,
+        "pred_gbdt_v6": 2458.33,
+        "pred_dl_v13": 2518.89,
+        "pred_dl_attention": 2115.71,
+        "pred_dl_v14": 2518.89,
+        "pred_gbdt_dl_blend": 2496.31,
+        "blendnet_branch_preds": {
+          "CampaignNet (2-seed)": 2522.25,
+          "PeerNet (Cross-Store)": 2570.65,
+          "ChainPanel (33-Family)": 2455.29,
+          "MissingPromoNet (Dual)": 2494.48
+        },
+        "blendnet_gating_weights": {
+          "CampaignNet (2-seed)": 0.5368,
+          "PeerNet (Cross-Store)": 0.0629,
+          "ChainPanel (33-Family)": 0.312,
+          "MissingPromoNet (Dual)": 0.0883
+        },
+        "blendnet_log_adjustment": 0.0068,
+        "attention_effective_refs": 22.34,
+        "attention_top5_refs": [
+          {
+            "lag_weeks": 1,
+            "ref_date": "2017-07-24",
+            "attention_weight": 0.1218,
+            "ref_sales": 2158.0,
+            "promo_diff_log1p": 0.083,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 4,
+            "ref_date": "2017-07-03",
+            "attention_weight": 0.0732,
+            "ref_sales": 2526.0,
+            "promo_diff_log1p": -0.113,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 5,
+            "ref_date": "2017-06-26",
+            "attention_weight": 0.0655,
+            "ref_sales": 2242.0,
+            "promo_diff_log1p": -0.039,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 8,
+            "ref_date": "2017-06-05",
+            "attention_weight": 0.0548,
+            "ref_sales": 2616.0,
+            "promo_diff_log1p": 0.174,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 2,
+            "ref_date": "2017-07-17",
+            "attention_weight": 0.0499,
+            "ref_sales": 2381.0,
+            "promo_diff_log1p": -0.47,
+            "holiday_diff": 0.0
+          }
+        ],
+        "attention_lag_weights_26": [
+          0.12177,
+          0.04987,
+          0.04962,
+          0.07324,
+          0.06548,
+          0.04781,
+          0.04655,
+          0.0548,
+          0.04656,
+          0.04281,
+          0.02951,
+          0.03899,
+          0.02159,
+          0.02995,
+          0.03066,
+          0.02756,
+          0.03277,
+          0.03988,
+          0.03029,
+          0.0244,
+          0.01191,
+          0.01918,
+          0.01968,
+          0.01432,
+          0.0143,
+          0.01648
+        ]
+      },
+      {
+        "case_title": "2017-08-11 National Holiday",
+        "row_idx": 19605,
+        "id": 2991981,
+        "date": "2017-08-11",
+        "store_nbr": 1,
+        "family": "BEVERAGES",
+        "onpromotion": 3,
+        "is_holiday": true,
+        "true_sales": 1006.0,
+        "pred_gbdt_v6": 1207.22,
+        "pred_dl_v13": 1488.64,
+        "pred_dl_attention": 2251.59,
+        "pred_dl_v14": 1488.64,
+        "pred_gbdt_dl_blend": 1377.59,
+        "blendnet_branch_preds": {
+          "CampaignNet (2-seed)": 1452.81,
+          "PeerNet (Cross-Store)": 1903.7,
+          "ChainPanel (33-Family)": 1793.56,
+          "MissingPromoNet (Dual)": 1875.79
+        },
+        "blendnet_gating_weights": {
+          "CampaignNet (2-seed)": 0.8124,
+          "PeerNet (Cross-Store)": 0.0156,
+          "ChainPanel (33-Family)": 0.1626,
+          "MissingPromoNet (Dual)": 0.0094
+        },
+        "blendnet_log_adjustment": -0.0165,
+        "attention_effective_refs": 22.37,
+        "attention_top5_refs": [
+          {
+            "lag_weeks": 17,
+            "ref_date": "2017-04-07",
+            "attention_weight": 0.1049,
+            "ref_sales": 2527.0,
+            "promo_diff_log1p": -0.693,
+            "holiday_diff": 1.0
+          },
+          {
+            "lag_weeks": 18,
+            "ref_date": "2017-03-31",
+            "attention_weight": 0.0838,
+            "ref_sales": 2351.0,
+            "promo_diff_log1p": -0.693,
+            "holiday_diff": 1.0
+          },
+          {
+            "lag_weeks": 7,
+            "ref_date": "2017-06-16",
+            "attention_weight": 0.0665,
+            "ref_sales": 2532.0,
+            "promo_diff_log1p": -1.504,
+            "holiday_diff": 1.0
+          },
+          {
+            "lag_weeks": 55,
+            "ref_date": "2016-07-15",
+            "attention_weight": 0.0594,
+            "ref_sales": 2162.0,
+            "promo_diff_log1p": -0.811,
+            "holiday_diff": 1.0
+          },
+          {
+            "lag_weeks": 1,
+            "ref_date": "2017-07-28",
+            "attention_weight": 0.0593,
+            "ref_sales": 2358.0,
+            "promo_diff_log1p": -1.91,
+            "holiday_diff": 1.0
+          }
+        ],
+        "attention_lag_weights_26": [
+          0.05931,
+          0.0436,
+          0.03311,
+          0.02661,
+          0.02952,
+          0.03489,
+          0.06655,
+          0.04687,
+          0.02958,
+          0.01463,
+          0.02489,
+          0.035,
+          0.04951,
+          0.01891,
+          0.0233,
+          0.02934,
+          0.10487,
+          0.08378,
+          0.02886,
+          0.02188,
+          0.01568,
+          0.01164,
+          0.01356,
+          0.05903,
+          0.03573,
+          0.05936
+        ]
+      },
+      {
+        "case_title": "Major Promotion Surge",
+        "row_idx": 5013,
+        "id": 2977389,
+        "date": "2017-08-02",
+        "store_nbr": 49,
+        "family": "PRODUCE",
+        "onpromotion": 244,
+        "is_holiday": false,
+        "true_sales": 10732.58,
+        "pred_gbdt_v6": 11304.1,
+        "pred_dl_v13": 11709.56,
+        "pred_dl_attention": 11794.07,
+        "pred_dl_v14": 11709.56,
+        "pred_gbdt_dl_blend": 11557.87,
+        "blendnet_branch_preds": {
+          "CampaignNet (2-seed)": 11550.45,
+          "PeerNet (Cross-Store)": 12223.82,
+          "ChainPanel (33-Family)": 11101.36,
+          "MissingPromoNet (Dual)": 12081.16
+        },
+        "blendnet_gating_weights": {
+          "CampaignNet (2-seed)": 0.6968,
+          "PeerNet (Cross-Store)": 0.0496,
+          "ChainPanel (33-Family)": 0.0799,
+          "MissingPromoNet (Dual)": 0.1737
+        },
+        "blendnet_log_adjustment": 0.0062,
+        "attention_effective_refs": 23.47,
+        "attention_top5_refs": [
+          {
+            "lag_weeks": 1,
+            "ref_date": "2017-07-26",
+            "attention_weight": 0.0978,
+            "ref_sales": 10148.01,
+            "promo_diff_log1p": -0.004,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 2,
+            "ref_date": "2017-07-19",
+            "attention_weight": 0.0642,
+            "ref_sales": 10229.09,
+            "promo_diff_log1p": 0.012,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 4,
+            "ref_date": "2017-07-05",
+            "attention_weight": 0.0625,
+            "ref_sales": 12169.13,
+            "promo_diff_log1p": -0.016,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 3,
+            "ref_date": "2017-07-12",
+            "attention_weight": 0.0597,
+            "ref_sales": 9978.66,
+            "promo_diff_log1p": -0.004,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 5,
+            "ref_date": "2017-06-28",
+            "attention_weight": 0.0556,
+            "ref_sales": 11089.59,
+            "promo_diff_log1p": -0.032,
+            "holiday_diff": 0.0
+          }
+        ],
+        "attention_lag_weights_26": [
+          0.09776,
+          0.06417,
+          0.05973,
+          0.06253,
+          0.05564,
+          0.04505,
+          0.04201,
+          0.04532,
+          0.04735,
+          0.03861,
+          0.03254,
+          0.03739,
+          0.04185,
+          0.03526,
+          0.02921,
+          0.03091,
+          0.03546,
+          0.03395,
+          0.02887,
+          0.02669,
+          0.01629,
+          0.01855,
+          0.02194,
+          0.01924,
+          0.01649,
+          0.0172
+        ]
+      },
+      {
+        "case_title": "Worst SCHOOL AND OFFICE Row",
+        "row_idx": 22438,
+        "id": 2994814,
+        "date": "2017-08-12",
+        "store_nbr": 38,
+        "family": "SCHOOL AND OFFICE SUPPLIES",
+        "onpromotion": 0,
+        "is_holiday": false,
+        "true_sales": 48.0,
+        "pred_gbdt_v6": 0.11,
+        "pred_dl_v13": 0.01,
+        "pred_dl_attention": 0.06,
+        "pred_dl_v14": 0.04,
+        "pred_gbdt_dl_blend": 0.04,
+        "blendnet_branch_preds": {
+          "CampaignNet (2-seed)": 0.03,
+          "PeerNet (Cross-Store)": 0.04,
+          "ChainPanel (33-Family)": 0.0,
+          "MissingPromoNet (Dual)": 0.05
+        },
+        "blendnet_gating_weights": {
+          "CampaignNet (2-seed)": 0.3261,
+          "PeerNet (Cross-Store)": 0.1666,
+          "ChainPanel (33-Family)": 0.3612,
+          "MissingPromoNet (Dual)": 0.1461
+        },
+        "blendnet_log_adjustment": -0.0127,
+        "attention_effective_refs": 23.88,
+        "attention_top5_refs": [
+          {
+            "lag_weeks": 1,
+            "ref_date": "2017-07-29",
+            "attention_weight": 0.0857,
+            "ref_sales": 0.0,
+            "promo_diff_log1p": 0.0,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 2,
+            "ref_date": "2017-07-22",
+            "attention_weight": 0.0695,
+            "ref_sales": 0.0,
+            "promo_diff_log1p": 0.0,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 3,
+            "ref_date": "2017-07-15",
+            "attention_weight": 0.0667,
+            "ref_sales": 0.0,
+            "promo_diff_log1p": 0.0,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 4,
+            "ref_date": "2017-07-08",
+            "attention_weight": 0.0585,
+            "ref_sales": 0.0,
+            "promo_diff_log1p": 0.0,
+            "holiday_diff": 0.0
+          },
+          {
+            "lag_weeks": 8,
+            "ref_date": "2017-06-10",
+            "attention_weight": 0.0508,
+            "ref_sales": 1.0,
+            "promo_diff_log1p": 0.0,
+            "holiday_diff": 0.0
+          }
+        ],
+        "attention_lag_weights_26": [
+          0.08569,
+          0.06951,
+          0.06666,
+          0.05847,
+          0.04735,
+          0.04327,
+          0.04636,
+          0.05076,
+          0.03934,
+          0.03434,
+          0.03796,
+          0.02803,
+          0.03882,
+          0.03014,
+          0.03216,
+          0.03683,
+          0.03659,
+          0.03138,
+          0.02835,
+          0.03511,
+          0.02055,
+          0.02307,
+          0.02241,
+          0.01763,
+          0.0183,
+          0.0209
+        ]
+      }
+    ]
+  }
+}
